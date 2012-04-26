@@ -143,8 +143,8 @@ of the last visited directories.
  Take advantage of the second, third and 4th actions
 in helm. Instead of opening action menu with TAB, just hit:
 
-C-e for 2th action
- C-j for 3th action
+`C-e` for 2th action
+`C-j` for 3th action
 
 You can bind 4th action to some key like this:
 
@@ -200,7 +200,7 @@ files will be moved or symlinked to current one.
 TIP: If you have more than 100 files to serial rename, start at 100
 instead of one to have your directory sorted correctly.
 
-You have to ways to serial rename:
+You have three ways to serial rename:
 
 -   By renaming: All the file of others directories are moved in
     directory where renaming happen.
@@ -318,13 +318,13 @@ extensions of the marked files except if those are one of
 
 ## Grep Directory recursively
 
- From helm-find-files, reach the root of the
+ From `helm-find-files`, reach the root of the
 directory where you want to search in, then hit TAB to open the action
 menu and choose grep with a prefix arg (i.e C-u RET).
 
-if you want to use grep directly from helm-do-grep, do:
+if you want to launch helm-do-grep recursively without starting `helm-find-files`, do:
 
-    C-u f5 a M-g s
+    C-u helm-command-prefix-key M-g s
 
 You will be prompted for selecting in which category of files to search:
 Use the wilcard syntax like \*.el for example (search in only `.el`
@@ -461,13 +461,13 @@ Or run interactively:
 This will replace in dired C, R, S, and H commands. That is copy,
 rename, symlink, hardlink. When creating a symlink, you will find
 relsymlink in actions menu.(TAB).
-NOTE: This is deprecated for Emacs24 users, use instead `ac-mode`.
+NOTE: This is deprecated for Emacs24 users, use instead `helm-mode`.
 
 * * * * *
 
 ## Copy Files
 
- It is a powerfull feature of helm-find-files as you can
+ It is a powerful feature of helm-find-files as you can
 mark files in very different places in your file system and copy them in
 one place.
 
@@ -506,8 +506,8 @@ enable recursive-minibuffer
     (setq enable-recursive-minibuffers t)
 
 You can have completion with C-x C-f and then hit tab to choose action
-Complete at point 
- once you have found the filename you want. {Create File}
+`Complete at point` 
+ once you have found the filename you want. `Create File`
  Navigate to the directory where you want to create
 your new file, then 
  continue typing the name of your file and type enter. 
@@ -530,8 +530,10 @@ directory (possibly with parents).
 
  Well, that is easy to use, move cursor to a file, hit
 ediff in action menu, you will jump in another helm-find-files to choose
-second file. {Ediff merge files} {sec:ediff-merge-files} move cursor to
-a file, hit ediff merge in action menu, you will jump in another
+second file. 
+
+## Ediff merge files
+move cursor to a file, hit ediff merge in action menu, you will jump in another
 helm-find-files to choose second file.
 
 * * * * *
@@ -550,37 +552,23 @@ inside as usual.
 
 * * * * *
 
-## Display with icons
-
-
-
-You can have a more fancy display showing icons for files and
-directories. Just add in .emacs:
-
-    (setq helm-c-find-files-show-icons t)
-
-NOTE: This will slowdown helm-find-files unless you have a fast
-computer.
-
-* * * * *
-
 # Helm write buffer
 
- That is a replacement of standard write-buffer
+ That is a replacement of standard `write-buffer`
 Emacs command with helm completion.
 
 * * * * *
 
 # Helm insert file
 
- That is a replacement of standard insert-file
+ That is a replacement of standard `insert-file`
 Emacs command with helm completion.
 
 * * * * *
 
 # Helm M-x
 
- It is binded to f5 a M-x, you should bind it to M-x.
+ It is binded to `helm-command-prefix-key` `M-x`, you should bind it to `M-x`.
 
 Features:
 
@@ -597,7 +585,6 @@ Features:
  This is a replacement of regexp-builder. The groups
 are shown in a convenient way.
 
-* * * * *
 
 ## Query replace regexp
 
@@ -608,7 +595,6 @@ will narrow this region automatically. {Save regexp as sexp}
  When you use this, it will save your regexp for
 further use in lisp code, with backslash duplicated.
 
-* * * * *
 
 ## Save regexp as string
 
@@ -622,7 +608,6 @@ further use in lisp code, with backslash duplicated.
 your system. Most GNU/Linux distro come with locate included, you update
 or create the data base with `updatedb` command.
 
-* * * * *
 
 ## Search files
 
@@ -630,7 +615,7 @@ or create the data base with `updatedb` command.
 
 To use, just launch
 
-    M-x helm-locate (f5 a l)
+    M-x helm-locate
 
 Then enter filename at prompt. It will search this pattern entered also
 in directory and subdirectory names, to limit your search to basename,
@@ -644,7 +629,9 @@ Example:
 
     Pattern: emacs -b -e -n 12
 
-* * * * *
+
+You can also launch `helm-locate` from `helm-find-files`, just do `C-x C-f`.
+(With a prefix arg it will let you choose a local DB file)
 
 ## Launch grep
 
@@ -713,17 +700,17 @@ For more infos see the man page of etags.
 
 
 
-Now just using f5 a e will show you all entries. If the project is big
+Now just using `helm-command-prefix-key` `e` will show you all entries. If the project is big
 it take some time to load tag file but when it is done, next search will
 be very fast. If you modify the TAGS file, use
 
-    C-u C-u f5 a e
+    C-u C-u helm-command-prefix-key e
 
 to refresh the tag cache.
 
 To search the definition at point use just
 
-    C-u f5 a e
+    C-u helm-command-prefix-key e
 
 * * * * *
 
@@ -787,15 +774,10 @@ documentation.
 
 # Helm for buffers
 
-
-
     M-x helm-buffers-list
 
-* * * * *
 
 ## Borring buffers
-
-
 
 Will show you your buffers list without borring buffers defined by
 regexp in `helm-c-boring-buffer-regexp`. Just use customize to set that
@@ -813,18 +795,24 @@ Example:
 
 I want to show all my buffer that are in emacs-lisp mode:
 
-Pattern: lisp 
+    Pattern: lisp 
 
 will show all emacs-lisp and lisp related buffers.
 
 Now i want to limit these buffers to the one that match `any`
 
-Pattern: lisp any 
+    Pattern: lisp any 
+
+Now i want to limit these buffers to the one that match `any` but end with `foo`:
+
+    Pattern: lisp any foo
+
+Note the space between any and foo.
 
 I want to match buffers that match `any` but not limited to lisp
 buffers:
 
-Pattern: any 
+    Pattern: any 
 
 * * * * *
 
@@ -864,15 +852,15 @@ Not complete.
 # Helm mode
 
  `helm-mode` will enable
-helm completion in all Emacs commands using `completing-read` or
-`read-file-name`.
+helm completion in all Emacs commands using `completing-read` or `read-file-name`.
+
  To use it:
 
     M-x helm-mode
 
 Turn it on in .emacs with:
 
-    (ac-mode 1)
+    (helm-mode 1)
 
 Customize with:
  `helm-completing-read-handlers-alist`

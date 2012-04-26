@@ -327,10 +327,6 @@ and `grep-find-ignored-directories`.
 It have full tramp integration. (you can grep file on a remote host or
 in su/sudo methods).
 
--   NOTE: You will find a file named helm-grep.el in extensions. It is
-    DEPRECATED and NOT needed to use with what is described here. It is
-    another implementation of grep but not incremental.
-
 -   NOTE: When using it recursively, `grep-find-ignored-files` is not
     used unless you don`t specify the only extensions of files where you
     want to search (you will have a prompt). You can now specify more
@@ -338,12 +334,8 @@ in su/sudo methods).
      e.g \*.el \*.py \*.tex 
      will search only in files with these extensions.
 
--   NOTE: Windows users need grep version
-
-    > 2.5.4
-
-    of Gnuwin32 on windoze. This version should accept the –exclude-dir
-    option.
+-   NOTE: Windows users need grep version `2.5.4` of Gnuwin32 on windoze. 
+This version should accept the `--exclude-dir` option.
 
 * * * * *
 

@@ -293,18 +293,26 @@ You have three ways to serial rename:
 Example of Use:
  I want to create a directory with many symlinked images coming from
 various directories.
- 1) C-x C-f (launch helm-find-files)
- 2) Navigate to the place of your choice and write new directory name
-ending with `/` and press RET.
- 3) Navigate and browse images, when you want an image mark it, you can
-mark all in a directory with M-a.
- 4) When you have marked all files, choose `serial rename by symlinking`
-in action menu.
- 5) Choose new name and start number.
- 6) Navigate to initial directory (where files will be
-renamed/symlinked) and RET.
- 7) Say yes to confirm, that`s done.
- 8) Start viewing your pictures.
+
+1) C-x C-f (launch helm-find-files)
+ 
+2) Navigate to the place of your choice and write new directory name
+    ending with `/` and press RET.
+ 
+3) Navigate and browse images, when you want an image mark it, you can
+    mark all in a directory with M-a.
+ 
+4) When you have marked all files, choose `serial rename by symlinking`
+    in action menu.
+ 
+5) Choose new name and start number.
+
+6) Navigate to initial directory (where files will be
+    renamed/symlinked) and RET.
+
+7) Say yes to confirm, that`s done.
+
+8) Start viewing your pictures.
 
 * * * * *
 

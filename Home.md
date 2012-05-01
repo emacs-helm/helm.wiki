@@ -57,13 +57,14 @@ Welcome to the Emacs-helm wiki!
 12.3\.  [Different colors for buffers](#differentcolorsforbuffers)  
 13\.  [Special commands](#specialcommands)  
 14\.  [Helm Resume](#helmresume)  
-15\.  [Helm mode](#helmmode)  
-16\.  [Helm Eshell completion](#helmeshellcompletion)  
-16.1\.  [Enable helm pcomplete](#enablehelmpcomplete)  
-16.2\.  [Write your own pcomplete functions](#writeyourownpcompletefunctions)  
-16.3\.  [Enable helm Eshell history](#enablehelmeshellhistory)  
-17\.  [Usefuls extensions](#usefulsextensions)  
-18\.  [Usefuls links](#usefulslinks)  
+15\.  [Other tools](#othertools)  
+16\.  [Helm mode](#helmmode)  
+17\.  [Helm Eshell completion](#helmeshellcompletion)  
+17.1\.  [Enable helm pcomplete](#enablehelmpcomplete)  
+17.2\.  [Write your own pcomplete functions](#writeyourownpcompletefunctions)  
+17.3\.  [Enable helm Eshell history](#enablehelmeshellhistory)  
+18\.  [Usefuls extensions](#usefulsextensions)  
+19\.  [Usefuls links](#usefulslinks)  
 
 <a name="install"></a>
 
@@ -1123,11 +1124,9 @@ You can resume an helm session at any moment.
 When called with a prefix arg allow choosing among different sessions.
 
 
+<a name="othertools"></a>
 
-
- Other tools
-
-
+# 15\. Other tools
 
 In addition of what is described above, you will find a bunch of
 powerfull tools that come with helm-config.el. Just browse the helm
@@ -1136,12 +1135,9 @@ commands availables with helm-M-x.
 Not complete.
 
 
-
-
-
 <a name="helmmode"></a>
 
-# 15\. Helm mode
+# 16\. Helm mode
 
  `helm-mode` will enable
 helm completion in all Emacs commands using `completing-read` or `read-file-name`.
@@ -1167,7 +1163,7 @@ Not complete.
 
 <a name="helmeshellcompletion"></a>
 
-# 16\. Helm Eshell completion
+# 17\. Helm Eshell completion
 
 
 
@@ -1175,7 +1171,7 @@ Not complete.
 
 <a name="enablehelmpcomplete"></a>
 
-## 16.1\. Enable helm pcomplete
+## 17.1\. Enable helm pcomplete
 
 
 
@@ -1197,7 +1193,7 @@ Now when hitting `TAB`, you should have helm pcompletion.
 
 <a name="writeyourownpcompletefunctions"></a>
 
-## 16.2\. Write your own pcomplete functions
+## 17.2\. Write your own pcomplete functions
 
 
 
@@ -1245,7 +1241,7 @@ functions.
 
 <a name="enablehelmeshellhistory"></a>
 
-## 16.3\. Enable helm Eshell history
+## 17.3\. Enable helm Eshell history
 
 
 
@@ -1263,7 +1259,7 @@ Add this to `.emacs.el`
 
 <a name="usefulsextensions"></a>
 
-# 17\. Usefuls extensions
+# 18\. Usefuls extensions
 
  Not complete.
 
@@ -1273,7 +1269,7 @@ Add this to `.emacs.el`
 
 <a name="usefulslinks"></a>
 
-# 18\. Usefuls links
+# 19\. Usefuls links
 
 
 

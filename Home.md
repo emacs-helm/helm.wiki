@@ -413,16 +413,19 @@ extensions of the marked files except if those are one of
 directory where you want to search in, then hit TAB to open the action
 menu and choose grep with a prefix arg (i.e C-u RET).
 
-if you want to launch helm-do-grep recursively without starting `helm-find-files`, do:
+If you want to launch helm-do-grep recursively without starting `helm-find-files`, do:
 
     C-u helm-command-prefix-key M-g s
 
+NOTE: If you forget to hit `C-u` before `M-g s` you can do it after file selection.
+
 You will be prompted for selecting in which category of files to search:
 Use the wilcard syntax like \*.el for example (search in only `.el`
-files). 
+files).
 
--   NOTE: Be sure to be at the root of directory, of course grepping
-    recursively with cursor on a filename candidate will find nothing.
+By default, the extension of the file at point is used when cursor is on a filename.
+If cursor is at root of directory, all the filename extensions found in directory and not
+matching `grep-find-ignored-files` are inserted in prompt.
 
 * * * * *
 
@@ -475,6 +478,10 @@ the tool section.
 
  If you want to save the results of your grep
 session, doing `C-x C-s` will save your grep results in a `helm-grep-mode` buffer.
+
+NOTE: You can save differents named helm grep buffers.
+      If you haven't saved your grep session in a named buffer, you can anyway retrieve
+      the last session with `helm-resume`.
 
 * * * * *
 

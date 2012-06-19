@@ -1,11 +1,11 @@
 Welcome to the Emacs-helm wiki!
 
 
-1\.  [Install](#install)  
-2\.  [General helm commands](#generalhelmcommands)  
-2.1\ [Yanking text](#yankingtext)  
-3\.  [Overview of preconfigured helm commands](#overviewofpreconfiguredhelmcommands)  
-4\.  [Helm Find Files](#helmfindfiles)  
+1\.    [Install](#install)  
+2\.    [General helm commands](#generalhelmcommands)  
+2.1\.  [Yanking text](#yankingtext)  
+3\.    [Overview of preconfigured helm commands](#overviewofpreconfiguredhelmcommands)  
+4\.    [Helm Find Files](#helmfindfiles)  
 4.1\.  [Navigation](#navigation)  
 4.2\.  [Jump with nth commands](#jumpwithnthcommands)  
 4.3\.  [Helm find files action shortcuts](#helmfindfilesactionshortcuts)  

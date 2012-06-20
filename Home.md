@@ -3,7 +3,8 @@ Welcome to the Emacs-helm wiki!
 
 1\.  [Install](#install)  
 2\.  [General helm commands](#generalhelmcommands)  
-3\.  [Overview of preconfigured helm commands](#overviewofpreconfiguredhelmcommands)  
+2.1\ [Yanking text](#yankingtext)
+3\.  [Overview of preconfigured helm commands](#overviewofpreconfiguredhelmcommands)
 4\.  [Helm Find Files](#helmfindfiles)  
 4.1\.  [Navigation](#navigation)  
 4.2\.  [Jump with nth commands](#jumpwithnthcommands)  
@@ -123,12 +124,22 @@ while in helm session will show you all other bindings.
  NOTE: Some helm commands have a special keymap, you can access infos on
 these keymap with `C-c ?`, it should be documented in mode-line.
 
+<a name="yankingtext"></a>
 
+# 2.1\ Yanking text
 
+To yank the symbol at point from `helm-current-buffer` (i.e. buffer where a
+helm command originated):
 
+        M-n
+
+Alternatively, customize `helm-yank-symbol-first` to enable
+
+        C-w
+
+to always yank the whole symbol on first invocation.
 
 <a name="overviewofpreconfiguredhelmcommands"></a>
-
 # 3\. Overview of preconfigured helm commands
 
  For starting with helm, a set of commands have

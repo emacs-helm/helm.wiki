@@ -633,6 +633,11 @@ in su/sudo methods).
 -   NOTE: Windows users need grep version `2.5.4` of Gnuwin32 on windoze. 
 This version should accept the `--exclude-dir` option.
 
+-   NOTE: Apple OS X users also need a version of grep that accepts `--exclude-dir`
+
+    This is installable from homebrew with:
+
+         brew install https://raw.github.com/Homebrew/homebrew-dupes/master/grep.rb
 
 
 
@@ -925,7 +930,7 @@ On Windows you should use Everything program that mimic locate, is very
 fast and don`t need to update database manually. To use with
 helm-locate, you will need his command line named `es`. Be sure to
 modify the PATH environment variable, to include path to the directory
-that contain `es`. The arguments are the same than the ones in `locate`.
+that contain `es`.
 
 
 
@@ -1293,5 +1298,5 @@ You can have infos about helm on Github.
 You can ask on the helm mailing-list by subscribing at:
  <https://groups.google.com/group/emacs-helm?hl=en>
 
-Or at gmane: gmane.emacs.helm
+Or at gmane: [gmane.emacs.helm.user](http://dir.gmane.org/gmane.emacs.helm.user)
 

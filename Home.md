@@ -80,12 +80,10 @@ welcomed by submitting a Pull Request for [Home.mdpp][1].
 # 1\. Wiki maintainer instructions
 
 1. Checkout wiki repo at https://github.com/emacs-helm/helm.wiki.git
-       
-2. Install https://github.com/thierryvolpiatto/markdown-pp.git
-   (Run the setup.py I wrote)
-3. Edit on helm wiki repo Home.mdpp
-4. Run markdown.pp:
-   `$ path/to/markdown-pp.py foo.mdpp foo.md`
+2. Install https://github.com/thierryvolpiatto/markdown-pp.git (Run the setup.py)
+3. Edit on helm wiki repo `Home.mdpp` NOT `Home.md`!
+4. Run markdown.pp.py: (This will create the table of contents)
+   `$ path/to/markdown-pp.py Home.mdpp Home.md`
    See the readme for more details.
 
 <a name="install"></a>

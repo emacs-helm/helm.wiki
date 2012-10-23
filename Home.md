@@ -3,7 +3,7 @@ Welcome to the Emacs-helm wiki!
 ------
 
 This wiki hosts helm documentation but is not User editable.  Changes are
-welcomed by submitting a Pull Request for [doc/Home.mdpp][1].
+welcomed by submitting a Pull Request for [Home.mdpp][1].
 
 ------
 
@@ -79,18 +79,14 @@ welcomed by submitting a Pull Request for [doc/Home.mdpp][1].
 
 # 1\. Wiki maintainer instructions
 
-1. Install wiki submodule
-   
-       git submodule init && git submodule update
-
+1. Checkout wiki repo at https://github.com/emacs-helm/helm.wiki.git
+       
 2. Install https://github.com/thierryvolpiatto/markdown-pp.git
    (Run the setup.py I wrote)
-3. Edit on helm repo doc/Home.mdpp
+3. Edit on helm wiki repo Home.mdpp
 4. Run markdown.pp:
    `$ path/to/markdown-pp.py foo.mdpp foo.md`
    See the readme for more details.
-5. Copy the resulting Home.md to 1)
-
 
 <a name="install"></a>
 

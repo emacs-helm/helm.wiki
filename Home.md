@@ -9,71 +9,72 @@ welcomed by submitting a Pull Request for [Home.mdpp][1].
 
 1\.  [Wiki maintainer instructions](#wikimaintainerinstructions)  
 2\.  [Install](#install)  
-3\.  [General helm commands](#generalhelmcommands)  
-3.1\.  [Yanking text](#yankingtext)  
-4\.  [Overview of preconfigured helm commands](#overviewofpreconfiguredhelmcommands)  
-5\.  [Helm Find Files](#helmfindfiles)  
-5.1\.  [Navigation](#navigation)  
-5.2\.  [Jump with nth commands](#jumpwithnthcommands)  
-5.3\.  [Helm find files action shortcuts](#helmfindfilesactionshortcuts)  
-5.4\.  [Turn in image viewer](#turninimageviewer)  
-5.5\.  [Serial rename](#serialrename)  
-5.6\.  [Open Files Externally](#openfilesexternally)  
-5.7\.  [Eshell command on files](#eshellcommandonfiles)  
-5.8\.  [Why Eshell](#whyeshell)  
-5.9\.  [Setup Aliases](#setupaliases)  
-5.10\.  [Problem starting Eshell](#problemstartingeshell)  
-5.11\.  [Dired Commands](#diredcommands)  
-5.12\.  [Copy Files](#copyfiles)  
-5.13\.  [Rename Files](#renamefiles)  
-5.14\.  [Symlink Files](#symlinkfiles)  
-5.15\.  [Hardlink](#hardlink)  
-5.16\.  [Follow file after action](#followfileafteraction)  
-5.17\.  [In Buffer File Completion](#inbufferfilecompletion)  
-5.18\.  [Create Directory](#createdirectory)  
-5.19\.  [Ediff files](#edifffiles)  
-5.20\.  [Ediff merge files](#ediffmergefiles)  
-5.21\.  [Browse archive with avfs](#browsearchivewithavfs)  
-5.22\.  [Helm write buffer](#helmwritebuffer)  
-5.23\.  [Helm insert file](#helminsertfile)  
-6\.  [Grep](#grep)  
-6.1\.  [Helm do grep](#helmdogrep)  
-6.2\.  [Grep from helm-find-files](#grepfromhelm-find-files)  
-6.3\.  [Grep One file](#greponefile)  
-6.4\.  [Grep Marked files](#grepmarkedfiles)  
-6.5\.  [Grep marked files from differents directories](#grepmarkedfilesfromdifferentsdirectories)  
-6.6\.  [Grep Directory recursively](#grepdirectoryrecursively)  
-6.7\.  [Grep Using Wildcard](#grepusingwildcard)  
-6.8\.  [Grep thing at point](#grepthingatpoint)  
-6.9\.  [Grep persistent action](#greppersistentaction)  
-6.10\.  [Save grep session](#savegrepsession)  
-7\.  [Helm M-x](#helmm-x)  
-8\.  [Helm regexp](#helmregexp)  
-9\.  [Query replace regexp](#queryreplaceregexp)  
-9.1\.  [Save regexp as string](#saveregexpasstring)  
-9.2\.  [Helm locate](#helmlocate)  
-9.3\.  [Search files](#searchfiles)  
-9.4\.  [Launch grep](#launchgrep)  
-9.5\.  [Use a local locate DB](#usealocallocatedb)  
-10\.  [Windows specificity](#windowsspecificity)  
-11\.  [Helm Etags](#helmetags)  
-11.1\.  [Create the tag file](#createthetagfile)  
-11.2\.  [Start helm etags](#starthelmetags)  
-12\.  [Firefox bookmarks](#firefoxbookmarks)  
-13\.  [Helm for buffers](#helmforbuffers)  
-13.1\.  [Boring buffers](#boringbuffers)  
-13.2\.  [Search buffers by major-mode](#searchbuffersbymajor-mode)  
-13.3\.  [Different colors for buffers](#differentcolorsforbuffers)  
-14\.  [Special commands](#specialcommands)  
-15\.  [Helm Resume](#helmresume)  
-16\.  [Other tools](#othertools)  
-17\.  [Helm mode](#helmmode)  
-18\.  [Helm Eshell completion](#helmeshellcompletion)  
-18.1\.  [Enable helm pcomplete](#enablehelmpcomplete)  
-18.2\.  [Write your own pcomplete functions](#writeyourownpcompletefunctions)  
-18.3\.  [Enable helm Eshell history](#enablehelmeshellhistory)  
-19\.  [Usefuls extensions](#usefulsextensions)  
-20\.  [Usefuls links](#usefulslinks)  
+3\.  [Debugging](#debugging)  
+4\.  [General helm commands](#generalhelmcommands)  
+4.1\.  [Yanking text](#yankingtext)  
+5\.  [Overview of preconfigured helm commands](#overviewofpreconfiguredhelmcommands)  
+6\.  [Helm Find Files](#helmfindfiles)  
+6.1\.  [Navigation](#navigation)  
+6.2\.  [Jump with nth commands](#jumpwithnthcommands)  
+6.3\.  [Helm find files action shortcuts](#helmfindfilesactionshortcuts)  
+6.4\.  [Turn in image viewer](#turninimageviewer)  
+6.5\.  [Serial rename](#serialrename)  
+6.6\.  [Open Files Externally](#openfilesexternally)  
+6.7\.  [Eshell command on files](#eshellcommandonfiles)  
+6.8\.  [Why Eshell](#whyeshell)  
+6.9\.  [Setup Aliases](#setupaliases)  
+6.10\.  [Problem starting Eshell](#problemstartingeshell)  
+6.11\.  [Dired Commands](#diredcommands)  
+6.12\.  [Copy Files](#copyfiles)  
+6.13\.  [Rename Files](#renamefiles)  
+6.14\.  [Symlink Files](#symlinkfiles)  
+6.15\.  [Hardlink](#hardlink)  
+6.16\.  [Follow file after action](#followfileafteraction)  
+6.17\.  [In Buffer File Completion](#inbufferfilecompletion)  
+6.18\.  [Create Directory](#createdirectory)  
+6.19\.  [Ediff files](#edifffiles)  
+6.20\.  [Ediff merge files](#ediffmergefiles)  
+6.21\.  [Browse archive with avfs](#browsearchivewithavfs)  
+6.22\.  [Helm write buffer](#helmwritebuffer)  
+6.23\.  [Helm insert file](#helminsertfile)  
+7\.  [Grep](#grep)  
+7.1\.  [Helm do grep](#helmdogrep)  
+7.2\.  [Grep from helm-find-files](#grepfromhelm-find-files)  
+7.3\.  [Grep One file](#greponefile)  
+7.4\.  [Grep Marked files](#grepmarkedfiles)  
+7.5\.  [Grep marked files from differents directories](#grepmarkedfilesfromdifferentsdirectories)  
+7.6\.  [Grep Directory recursively](#grepdirectoryrecursively)  
+7.7\.  [Grep Using Wildcard](#grepusingwildcard)  
+7.8\.  [Grep thing at point](#grepthingatpoint)  
+7.9\.  [Grep persistent action](#greppersistentaction)  
+7.10\.  [Save grep session](#savegrepsession)  
+8\.  [Helm M-x](#helmm-x)  
+9\.  [Helm regexp](#helmregexp)  
+10\.  [Query replace regexp](#queryreplaceregexp)  
+10.1\.  [Save regexp as string](#saveregexpasstring)  
+10.2\.  [Helm locate](#helmlocate)  
+10.3\.  [Search files](#searchfiles)  
+10.4\.  [Launch grep](#launchgrep)  
+10.5\.  [Use a local locate DB](#usealocallocatedb)  
+11\.  [Windows specificity](#windowsspecificity)  
+12\.  [Helm Etags](#helmetags)  
+12.1\.  [Create the tag file](#createthetagfile)  
+12.2\.  [Start helm etags](#starthelmetags)  
+13\.  [Firefox bookmarks](#firefoxbookmarks)  
+14\.  [Helm for buffers](#helmforbuffers)  
+14.1\.  [Boring buffers](#boringbuffers)  
+14.2\.  [Search buffers by major-mode](#searchbuffersbymajor-mode)  
+14.3\.  [Different colors for buffers](#differentcolorsforbuffers)  
+15\.  [Special commands](#specialcommands)  
+16\.  [Helm Resume](#helmresume)  
+17\.  [Other tools](#othertools)  
+18\.  [Helm mode](#helmmode)  
+19\.  [Helm Eshell completion](#helmeshellcompletion)  
+19.1\.  [Enable helm pcomplete](#enablehelmpcomplete)  
+19.2\.  [Write your own pcomplete functions](#writeyourownpcompletefunctions)  
+19.3\.  [Enable helm Eshell history](#enablehelmeshellhistory)  
+20\.  [Usefuls extensions](#usefulsextensions)  
+21\.  [Usefuls links](#usefulslinks)  
 
 <a name="wikimaintainerinstructions"></a>
 
@@ -107,7 +108,7 @@ First get the files from the git repo:
 
 The Helm git repo is at:
  <https://github.com/emacs-helm/helm>
- There, you will find tarballs of differents versions.
+ There, you will find tarballs of differents versions in the `Tags` section.
 
 To get it with git:
 
@@ -119,9 +120,26 @@ Edit your `init.el` file and add:
     (add-to-list 'load-path "/path/to/helm/directory")
     (require 'helm-config)
 
+For a quick try, you can also run the shell script provided with helm if your system support it:
+
+    ./emacs-helm.sh
+    
+NOTE: If you install Helm in a different way using your own autoloads and personal configuration,
+      be sure to know and understand what you are doing, otherwise expect diverses bugs and failures.
+      You are warned!
+    
+<a name="debugging"></a>
+
+# 3\. Debugging
+
+If you experiment problems with helm, be sure to reproduce the problem starting with `emacs -Q`
+and then installing Helm as described in the Install section.
+You can also run `emacs-helm.sh` directly if supported by your system.
+
+
 <a name="generalhelmcommands"></a>
 
-# 3\. General helm commands
+# 4\. General helm commands
 
  Helm needs you to remember only a few binding unlike all others Emacs
 applications. Thus, all bindings are auto documented.
@@ -155,7 +173,7 @@ these keymap with `C-c ?`, it should be documented in the mode-line.
 
 <a name="yankingtext"></a>
 
-## 3.1\. Yanking text
+## 4.1\. Yanking text
 
 To yank the symbol at point from `helm-current-buffer` (i.e. buffer where a
 helm command originated):
@@ -170,7 +188,7 @@ to always yank the whole symbol on first invocation.
 
 <a name="overviewofpreconfiguredhelmcommands"></a>
 
-# 4\. Overview of preconfigured helm commands
+# 5\. Overview of preconfigured helm commands
 
  To start with helm, a set of commands have
 been set for you in the helm menu. The bindings of all these commands are
@@ -184,7 +202,7 @@ more convenient like M-x to replace the Emacs original keybinding.
 
 <a name="helmfindfiles"></a>
 
-# 5\. Helm Find Files
+# 6\. Helm Find Files
 
  `helm-find-files` provides you with a way to navigate in your file
 hierarchy easily. All the actions you can apply to files from here are
@@ -205,7 +223,7 @@ of the last visited directories.
 
 <a name="navigation"></a>
 
-## 5.1\. Navigation
+## 6.1\. Navigation
 
  Helm-find-files is not by default on / but on
 default-directory or thing-at-point as it uses ffap. If you are on a url,
@@ -247,7 +265,7 @@ instead of C-l and `right` instead of C-z.
 
 <a name="jumpwithnthcommands"></a>
 
-## 5.2\. Jump with nth commands
+## 6.2\. Jump with nth commands
 
  Take advantage of the second, third and 4th actions
 in helm. Instead of opening action menu with TAB, just hit:
@@ -261,7 +279,7 @@ You can bind 4th action to some key like this:
 
 <a name="helmfindfilesactionshortcuts"></a>
 
-## 5.3\. Helm find files action shortcuts
+## 6.3\. Helm find files action shortcuts
 
  Instead of having to open action pannel with
 TAB, you have some convenients shortcuts to quickly run actions. Use C-c
@@ -269,7 +287,7 @@ TAB, you have some convenients shortcuts to quickly run actions. Use C-c
 
 <a name="turninimageviewer"></a>
 
-## 5.4\. Turn in image viewer
+## 6.4\. Turn in image viewer
 
  You can turn helm-find-files in a nice
 image-viewer.
@@ -296,7 +314,7 @@ installed.
 
 <a name="serialrename"></a>
 
-## 5.5\. Serial rename
+## 6.5\. Serial rename
 
  You can rename files with a new prefix name and by
 incremental number. The marked files will be renamed with a new prefix
@@ -346,7 +364,7 @@ various directories.
 
 <a name="openfilesexternally"></a>
 
-## 5.6\. Open Files Externally
+## 6.6\. Open Files Externally
 
  In action menu of helm-find-files, you will find an action to open
 a file with an external program. If you have no entry in .mailcap or
@@ -361,7 +379,7 @@ helm-find-files.
 
 <a name="eshellcommandonfiles"></a>
 
-## 5.7\. Eshell command on files
+## 6.7\. Eshell command on files
 
  You can run eshell-command on files or marked files, the command you
 use has to accept one file as argument. The completion is made on
@@ -370,7 +388,7 @@ your eshell aliases. This allow you creating personal actions for
 
 <a name="whyeshell"></a>
 
-## 5.8\. Why Eshell
+## 6.8\. Why Eshell
 
 -   Because eshell allow you to create aliases.
 
@@ -383,7 +401,7 @@ helm-find-files).
 
 <a name="setupaliases"></a>
 
-## 5.9\. Setup Aliases
+## 6.9\. Setup Aliases
 
  Go in eshell, an enter at prompt:
 
@@ -395,7 +413,7 @@ See the documentation of Eshell for more info.
 
 <a name="problemstartingeshell"></a>
 
-## 5.10\. Problem starting Eshell
+## 6.10\. Problem starting Eshell
 
  Eshell code is available (autoloaded) only when you have started once
 eshell. That`s annoying like many autoloaded stuff in Emacs.
@@ -411,7 +429,7 @@ Add this to your `init.el`:
 
 <a name="diredcommands"></a>
 
-## 5.11\. Dired Commands
+## 6.11\. Dired Commands
 
 To enable some of the usual commands of dired, put in `init.el`:
 
@@ -428,7 +446,7 @@ NOTE: This is deprecated for Emacs24 users, use instead `helm-mode`.
 
 <a name="copyfiles"></a>
 
-## 5.12\. Copy Files
+## 6.12\. Copy Files
 
  It is a powerful feature of helm-find-files as you can
 mark files in very different places in your file system and copy them in
@@ -443,7 +461,7 @@ destination.
 
 <a name="renamefiles"></a>
 
-## 5.13\. Rename Files
+## 6.13\. Rename Files
 
 Just mark some files, and
 hit rename files in the action menu. That will open a new
@@ -451,7 +469,7 @@ helm-find-files where you can choose destination.
 
 <a name="symlinkfiles"></a>
 
-## 5.14\. Symlink Files
+## 6.14\. Symlink Files
 
 Just mark some files, and hit symlink or relsymlink
 files in the action menu. That will open a new helm-find-files where you
@@ -459,7 +477,7 @@ can choose destination.
 
 <a name="hardlink"></a>
 
-## 5.15\. Hardlink
+## 6.15\. Hardlink
 
 Just mark some files,
 and hit hardlink files in the action menu. That will open a new
@@ -467,7 +485,7 @@ helm-find-files where you can choose destination.
 
 <a name="followfileafteraction"></a>
 
-## 5.16\. Follow file after action
+## 6.16\. Follow file after action
 
  A prefix arg on any of the action above, copy,
 rename, symlink, hardlink, will allow you to follow the file. For
@@ -478,7 +496,7 @@ compile it.
 
 <a name="inbufferfilecompletion"></a>
 
-## 5.17\. In Buffer File Completion
+## 6.17\. In Buffer File Completion
 
  In any buffer and even in minibuffer if you have
 enabled recursive-minibuffer
@@ -496,7 +514,7 @@ directory.
 
 <a name="createdirectory"></a>
 
-## 5.18\. Create Directory
+## 6.18\. Create Directory
 
  Navigate to the directory where you want to
 create your new directory, 
@@ -506,7 +524,7 @@ directory (possibly with parents).
 
 <a name="edifffiles"></a>
 
-## 5.19\. Ediff files
+## 6.19\. Ediff files
 
  Well, that is easy to use, move cursor to a file, hit
 ediff in action menu, you will jump in another helm-find-files to choose
@@ -514,13 +532,13 @@ second file.
 
 <a name="ediffmergefiles"></a>
 
-## 5.20\. Ediff merge files
+## 6.20\. Ediff merge files
 move cursor to a file, hit ediff merge in action menu, you will jump in another
 helm-find-files to choose second file.
 
 <a name="browsearchivewithavfs"></a>
 
-## 5.21\. Browse archive with avfs
+## 6.21\. Browse archive with avfs
 
 If you have installed avfs (See: http://sourceforge.net/projects/avf)
 you can browse archives in your directory .avfs once it is mounted with
@@ -532,21 +550,21 @@ inside as usual.
 
 <a name="helmwritebuffer"></a>
 
-## 5.22\. Helm write buffer
+## 6.22\. Helm write buffer
 
  That is a replacement of standard `write-buffer`
 Emacs command with helm completion.
 
 <a name="helminsertfile"></a>
 
-## 5.23\. Helm insert file
+## 6.23\. Helm insert file
 
  That is a replacement of standard `insert-file`
 Emacs command with helm completion.
 
 <a name="grep"></a>
 
-# 6\. Grep
+# 7\. Grep
 
  We describe here helm-do-grep, an incremental grep. It is
 really convenient as you can start a search just after finding the directories
@@ -581,13 +599,13 @@ This version should accept the `--exclude-dir` option.
 
 <a name="helmdogrep"></a>
 
-## 6.1\. Helm do grep
+## 7.1\. Helm do grep
 
  Start with M-x helm-do-grep bound to `helm-command-prefix-key` `M-g s` (A prefix arg will launch recursive grep).
 
 <a name="grepfromhelm-find-files"></a>
 
-## 6.2\. Grep from helm-find-files
+## 7.2\. Grep from helm-find-files
 
  From helm-find-files (`helm-command-prefix-key` `C-x C-f`) Open the action
 menu with tab and choose grep. A prefix arg will launch recursive grep.
@@ -597,7 +615,7 @@ menu with tab and choose grep. A prefix arg will launch recursive grep.
 
 <a name="greponefile"></a>
 
-## 6.3\. Grep One file
+## 7.3\. Grep One file
 
  Just launch grep, it will search in file at point.
 if file is a directory, it will search in ALL files of this directory
@@ -607,7 +625,7 @@ like:
 
 <a name="grepmarkedfiles"></a>
 
-## 6.4\. Grep Marked files
+## 7.4\. Grep Marked files
 
  Just mark some files with
 
@@ -617,7 +635,7 @@ and launch grep.
 
 <a name="grepmarkedfilesfromdifferentsdirectories"></a>
 
-## 6.5\. Grep marked files from differents directories
+## 7.5\. Grep marked files from differents directories
 
 This is a very nice feature of helm grep implementation that allows to search 
 in specific files located not only in current directory but anywhere in your file system.
@@ -634,7 +652,7 @@ extensions of the marked files except if those are one of
 
 <a name="grepdirectoryrecursively"></a>
 
-## 6.6\. Grep Directory recursively
+## 7.6\. Grep Directory recursively
 
  From `helm-find-files`, go to the root of the
 directory where you want to search in, then hit TAB to open the action
@@ -657,14 +675,14 @@ filename extensions found in the directory and not matching
 
 <a name="grepusingwildcard"></a>
 
-## 6.7\. Grep Using Wildcard
+## 7.7\. Grep Using Wildcard
 
 + You can use wildcards: If you want for example to search files with
 +.el extension: add \*.el to prompt.
 
 <a name="grepthingatpoint"></a>
 
-## 6.8\. Grep thing at point
+## 7.8\. Grep thing at point
 
  Before lauching helm, put your cursor on the start
 of symbol or sexp you will want to grep. Then launch helm-do-grep or
@@ -673,7 +691,7 @@ needed.
 
 <a name="greppersistentaction"></a>
 
-## 6.9\. Grep persistent action
+## 7.9\. Grep persistent action
 
  As always, C-z will bring you in the buffer corresponding to the file
 you are grepping. Well nothing new, but using C-u C-z will record this
@@ -693,7 +711,7 @@ menu also, in the tool section.
 
 <a name="savegrepsession"></a>
 
-## 6.10\. Save grep session
+## 7.10\. Save grep session
 
  If you want to save the results of your grep
 session, doing `C-x C-s` will save your grep results in a `helm-grep-mode` buffer.
@@ -707,7 +725,7 @@ Saving this buffer will apply changes to corresponding files.
 
 <a name="helmm-x"></a>
 
-# 7\. Helm M-x
+# 8\. Helm M-x
 
  It is bound to `helm-command-prefix-key` `M-x`, you should bind it to `M-x`.
 
@@ -721,14 +739,14 @@ Features:
 
 <a name="helmregexp"></a>
 
-# 8\. Helm regexp
+# 9\. Helm regexp
 
  This is a replacement of regexp-builder. The groups
 are shown in a convenient way.
 
 <a name="queryreplaceregexp"></a>
 
-# 9\. Query replace regexp
+# 10\. Query replace regexp
 
  Write your regexp in helm-regexp, when it
 match what you want, you can run query-replace from action menu. NOTE:
@@ -739,13 +757,13 @@ further use in lisp code, with backslash duplicated.
 
 <a name="saveregexpasstring"></a>
 
-## 9.1\. Save regexp as string
+## 10.1\. Save regexp as string
 
  Save the regexp as you write it.
 
 <a name="helmlocate"></a>
 
-## 9.2\. Helm locate
+## 10.2\. Helm locate
 
  First be sure you have `locate` installed on
 your system. Most GNU/Linux distros come with locate included, you update
@@ -753,7 +771,7 @@ or create the database with `updatedb` command.
 
 <a name="searchfiles"></a>
 
-## 9.3\. Search files
+## 10.3\. Search files
 
 To use, just launch
 
@@ -776,7 +794,7 @@ You can also launch `helm-locate` from `helm-find-files`, just do `C-x C-f`.
 
 <a name="launchgrep"></a>
 
-## 9.4\. Launch grep
+## 10.4\. Launch grep
 
 When the search is done, you can search in a specific file or directory with
 grep that you will find in action menu (TAB).
@@ -786,7 +804,7 @@ grep that you will find in action menu (TAB).
 
 <a name="usealocallocatedb"></a>
 
-## 9.5\. Use a local locate DB
+## 10.5\. Use a local locate DB
 
 You can specify a `locate` database with prefix argument ARG (C-u). Many
 databases can be used: navigate and mark them. See also
@@ -800,7 +818,7 @@ Where `dbpath` is a filename matched by `helm-locate-db-file-regexp`
 
 <a name="windowsspecificity"></a>
 
-# 10\. Windows specificity
+# 11\. Windows specificity
 
 On Windows you should use Everything program that mimics locate, it is very
 fast and you don't need to update database manually. To use with
@@ -810,11 +828,11 @@ that contain `es`.
 
 <a name="helmetags"></a>
 
-# 11\. Helm Etags
+# 12\. Helm Etags
 
 <a name="createthetagfile"></a>
 
-## 11.1\. Create the tag file
+## 12.1\. Create the tag file
 
 To use etags in Emacs you have first to create a TAGS file for your
 project with the etags shell command. If your directory contains
@@ -832,7 +850,7 @@ For more infos see the man page of etags.
 
 <a name="starthelmetags"></a>
 
-## 11.2\. Start helm etags
+## 12.2\. Start helm etags
 
 Now just using `helm-command-prefix-key` `e` will show you all
 entries. If the project is big, It take some time to load tag file.
@@ -849,7 +867,7 @@ To search the definition at point use just
 
 <a name="firefoxbookmarks"></a>
 
-# 12\. Firefox bookmarks
+# 13\. Firefox bookmarks
 
 You will have to set firefox to import bookmarks in his html file
 book-marks.html.
@@ -905,20 +923,20 @@ documentation.
 
 <a name="helmforbuffers"></a>
 
-# 13\. Helm for buffers
+# 14\. Helm for buffers
 
     M-x helm-buffers-list
 
 <a name="boringbuffers"></a>
 
-## 13.1\. Boring buffers
+## 14.1\. Boring buffers
 
 This will show you your buffer list without boring buffers, which are
 defined in `helm-c-boring-buffer-regexp`. Use customize as usual.
 
 <a name="searchbuffersbymajor-mode"></a>
 
-## 13.2\. Search buffers by major-mode
+## 14.2\. Search buffers by major-mode
 
 Once in the helm session, you can narrow your buffer list by
 `major-mode`, regexp as usual or both:
@@ -948,7 +966,7 @@ buffers:
 
 <a name="differentcolorsforbuffers"></a>
 
-## 13.3\. Different colors for buffers
+## 14.3\. Different colors for buffers
 
 -   If a buffer is modified, it will show up in orange.
 
@@ -959,7 +977,7 @@ buffers:
 
 <a name="specialcommands"></a>
 
-# 14\. Special commands
+# 15\. Special commands
 
  Not complete.
 
@@ -967,7 +985,7 @@ buffers:
 
 <a name="helmresume"></a>
 
-# 15\. Helm Resume
+# 16\. Helm Resume
 
 You can resume an helm session at any moment.
 
@@ -975,7 +993,7 @@ When called with a prefix arg allow choosing among different sessions.
 
 <a name="othertools"></a>
 
-# 16\. Other tools
+# 17\. Other tools
 
 In addition to the above, you will find a bunch of powerful tools that
 come with helm-config.el. Just browse the available helm commands with
@@ -985,7 +1003,7 @@ Not complete.
 
 <a name="helmmode"></a>
 
-# 17\. Helm mode
+# 18\. Helm mode
 
  `helm-mode` will enable
 helm completion in all Emacs commands using `completing-read` or `read-file-name`.
@@ -1007,11 +1025,11 @@ Not complete.
 
 <a name="helmeshellcompletion"></a>
 
-# 18\. Helm Eshell completion
+# 19\. Helm Eshell completion
 
 <a name="enablehelmpcomplete"></a>
 
-## 18.1\. Enable helm pcomplete
+## 19.1\. Enable helm pcomplete
 
 Of course pcomplete is already enabled in Eshell, but what we want here
 is to enable it with helm support. 
@@ -1027,7 +1045,7 @@ Now when hitting `TAB`, you should have helm pcompletion.
 
 <a name="writeyourownpcompletefunctions"></a>
 
-## 18.2\. Write your own pcomplete functions
+## 19.2\. Write your own pcomplete functions
 
 You can enhance Emacs pcomplete by writing your own pcomplete
 functions.
@@ -1069,7 +1087,7 @@ functions.
 
 <a name="enablehelmeshellhistory"></a>
 
-## 18.3\. Enable helm Eshell history
+## 19.3\. Enable helm Eshell history
 
 Add this to `init.el`
 
@@ -1081,13 +1099,13 @@ Add this to `init.el`
 
 <a name="usefulsextensions"></a>
 
-# 19\. Usefuls extensions
+# 20\. Usefuls extensions
 
  Not complete.
 
 <a name="usefulslinks"></a>
 
-# 20\. Usefuls links
+# 21\. Usefuls links
 
 You can have infos about helm on Github.
  <https://github.com/emacs-helm/helm>

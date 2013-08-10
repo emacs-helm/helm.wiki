@@ -24,19 +24,18 @@ welcomed by submitting a Pull Request for [Home.mdpp][1].
 6.8\.  [Why Eshell](#whyeshell)  
 6.9\.  [Setup Aliases](#setupaliases)  
 6.10\.  [Problem starting Eshell](#problemstartingeshell)  
-6.11\.  [Dired Commands](#diredcommands)  
-6.12\.  [Copy Files](#copyfiles)  
-6.13\.  [Rename Files](#renamefiles)  
-6.14\.  [Symlink Files](#symlinkfiles)  
-6.15\.  [Hardlink](#hardlink)  
-6.16\.  [Follow file after action](#followfileafteraction)  
-6.17\.  [In Buffer File Completion](#inbufferfilecompletion)  
-6.18\.  [Create Directory](#createdirectory)  
-6.19\.  [Ediff files](#edifffiles)  
-6.20\.  [Ediff merge files](#ediffmergefiles)  
-6.21\.  [Browse archive with avfs](#browsearchivewithavfs)  
-6.22\.  [Helm write buffer](#helmwritebuffer)  
-6.23\.  [Helm insert file](#helminsertfile)  
+6.11\.  [Copy Files](#copyfiles)  
+6.12\.  [Rename Files](#renamefiles)  
+6.13\.  [Symlink Files](#symlinkfiles)  
+6.14\.  [Hardlink](#hardlink)  
+6.15\.  [Follow file after action](#followfileafteraction)  
+6.16\.  [In Buffer File Completion](#inbufferfilecompletion)  
+6.17\.  [Create Directory](#createdirectory)  
+6.18\.  [Ediff files](#edifffiles)  
+6.19\.  [Ediff merge files](#ediffmergefiles)  
+6.20\.  [Browse archive with avfs](#browsearchivewithavfs)  
+6.21\.  [Helm write buffer](#helmwritebuffer)  
+6.22\.  [Helm insert file](#helminsertfile)  
 7\.  [Grep](#grep)  
 7.1\.  [Helm do grep](#helmdogrep)  
 7.2\.  [Grep from helm-find-files](#grepfromhelm-find-files)  
@@ -52,11 +51,11 @@ welcomed by submitting a Pull Request for [Home.mdpp][1].
 9\.  [Helm regexp](#helmregexp)  
 10\.  [Query replace regexp](#queryreplaceregexp)  
 10.1\.  [Save regexp as string](#saveregexpasstring)  
-10.2\.  [Helm locate](#helmlocate)  
-10.3\.  [Search files](#searchfiles)  
-10.4\.  [Launch grep](#launchgrep)  
-10.5\.  [Use a local locate DB](#usealocallocatedb)  
-11\.  [Windows specificity](#windowsspecificity)  
+11\.  [Helm locate](#helmlocate)  
+11.1\.  [Search files](#searchfiles)  
+11.2\.  [Launch grep](#launchgrep)  
+11.3\.  [Use a local locate DB](#usealocallocatedb)  
+11.4\.  [Windows specificity](#windowsspecificity)  
 12\.  [Helm Etags](#helmetags)  
 12.1\.  [Create the tag file](#createthetagfile)  
 12.2\.  [Start helm etags](#starthelmetags)  
@@ -85,13 +84,13 @@ welcomed by submitting a Pull Request for [Home.mdpp][1].
 3. Install markdown-pp
 
    For help on setup.py:
-   
+
    `$ sudo python setup.py help`
-   
+
    For installing:
-   
+
    `$ sudo python setup.py install`
-   
+
 4. Edit on helm repo `Home.mdpp`.
 5. Run markdown.pp.py: (This will create the table of contents)
 
@@ -116,18 +115,18 @@ To get it with git:
 
 Once you have the helm directory, `cd` into it and run `make`.
 Edit your `init.el` file and add:
-  
+
     (add-to-list 'load-path "/path/to/helm/directory")
     (require 'helm-config)
 
 For a quick try, you can also run the shell script provided with helm if your system support it:
 
     ./emacs-helm.sh
-    
+
 NOTE: If you install Helm in a different way using your own autoloads and personal configuration,
       be sure to know and understand what you are doing, otherwise expect diverses bugs and failures.
       You are warned!
-    
+
 <a name="debugging"></a>
 
 # 3\. Debugging
@@ -141,7 +140,7 @@ You can also run `emacs-helm.sh` directly if supported by your system.
 
 # 4\. General helm commands
 
- Helm needs you to remember only a few binding unlike all others Emacs
+ Helm needs you to remember only a few binding unlike all other Emacs
 applications. Thus, all bindings are auto documented.
 
 By default, Helm shows you the most useful bindings in the mode-line.
@@ -209,7 +208,7 @@ hierarchy easily. All the actions you can apply to files from here are
 described in this section.
 
 You can find it in the menu under `helm-command-prefix-key` or
- as the keychain `C-x C-f`. 
+ as the keychain `C-x C-f`.
 
 If you like it, you can safely bind it to C-x C-f to replace the
 standard find-file:
@@ -343,16 +342,16 @@ Example of Use:
 various directories.
 
 1) C-x C-f (launch helm-find-files)
- 
+
 2) Navigate to the place of your choice and write new directory name
     ending with `/` and press RET.
- 
+
 3) Navigate and browse images, when you want an image mark it, you can
     mark all in a directory with M-a.
- 
+
 4) When you have marked all files, choose `serial rename by symlinking`
     in action menu.
- 
+
 5) Choose new name and start number.
 
 6) Navigate to initial directory (where files will be
@@ -427,26 +426,9 @@ Add this to your `init.el`:
                                         (command-execute 'eshell)
                                         (bury-buffer))))
 
-<a name="diredcommands"></a>
-
-## 6.11\. Dired Commands
-
-To enable some of the usual commands of dired, put in `init.el`:
-
-    (helm-dired-bindings 1)
-
-Or run interactively:
-
-    M-x helm-dired-bindings
-
-This will replace in dired C, R, S, and H commands. That is copy,
-rename, symlink, hardlink. When creating a symlink, you will find
-relsymlink in actions menu.(TAB).
-NOTE: This is deprecated for Emacs24 users, use instead `helm-mode`.
-
 <a name="copyfiles"></a>
 
-## 6.12\. Copy Files
+## 6.11\. Copy Files
 
  It is a powerful feature of helm-find-files as you can
 mark files in very different places in your file system and copy them in
@@ -457,11 +439,11 @@ display and copy them somewhere.
 
 So, easy to use, just mark some files, and hit copy files in the action
 menu. That will open a new helm-find-files where you can choose
-destination. 
+destination.
 
 <a name="renamefiles"></a>
 
-## 6.13\. Rename Files
+## 6.12\. Rename Files
 
 Just mark some files, and
 hit rename files in the action menu. That will open a new
@@ -469,7 +451,7 @@ helm-find-files where you can choose destination.
 
 <a name="symlinkfiles"></a>
 
-## 6.14\. Symlink Files
+## 6.13\. Symlink Files
 
 Just mark some files, and hit symlink or relsymlink
 files in the action menu. That will open a new helm-find-files where you
@@ -477,7 +459,7 @@ can choose destination.
 
 <a name="hardlink"></a>
 
-## 6.15\. Hardlink
+## 6.14\. Hardlink
 
 Just mark some files,
 and hit hardlink files in the action menu. That will open a new
@@ -485,7 +467,7 @@ helm-find-files where you can choose destination.
 
 <a name="followfileafteraction"></a>
 
-## 6.16\. Follow file after action
+## 6.15\. Follow file after action
 
  A prefix arg on any of the action above, copy,
 rename, symlink, hardlink, will allow you to follow the file. For
@@ -496,7 +478,7 @@ compile it.
 
 <a name="inbufferfilecompletion"></a>
 
-## 6.17\. In Buffer File Completion
+## 6.16\. In Buffer File Completion
 
  In any buffer and even in minibuffer if you have
 enabled recursive-minibuffer
@@ -504,41 +486,41 @@ enabled recursive-minibuffer
     (setq enable-recursive-minibuffers t)
 
 You can have completion with C-x C-f and then hit tab to choose action
-`Complete at point` 
+`Complete at point`
  once you have found the filename you want. `Create File`
  Navigate to the directory where you want to create
-your new file, then 
- continue typing the name of your file and type enter. 
+your new file, then
+ continue typing the name of your file and type enter.
  NOTE: If your filename ends with a / you will be prompt to create a new
 directory.
 
 <a name="createdirectory"></a>
 
-## 6.18\. Create Directory
+## 6.17\. Create Directory
 
  Navigate to the directory where you want to
-create your new directory, 
- then continue typing the name of new directory - parents accepted - 
+create your new directory,
+ then continue typing the name of new directory - parents accepted -
  and end it with / type enter, you will be prompt to create your new
 directory (possibly with parents).
 
 <a name="edifffiles"></a>
 
-## 6.19\. Ediff files
+## 6.18\. Ediff files
 
  Well, that is easy to use, move cursor to a file, hit
 ediff in action menu, you will jump in another helm-find-files to choose
-second file. 
+second file.
 
 <a name="ediffmergefiles"></a>
 
-## 6.20\. Ediff merge files
+## 6.19\. Ediff merge files
 move cursor to a file, hit ediff merge in action menu, you will jump in another
 helm-find-files to choose second file.
 
 <a name="browsearchivewithavfs"></a>
 
-## 6.21\. Browse archive with avfs
+## 6.20\. Browse archive with avfs
 
 If you have installed avfs (See: http://sourceforge.net/projects/avf)
 you can browse archives in your directory .avfs once it is mounted with
@@ -550,14 +532,14 @@ inside as usual.
 
 <a name="helmwritebuffer"></a>
 
-## 6.22\. Helm write buffer
+## 6.21\. Helm write buffer
 
  That is a replacement of standard `write-buffer`
 Emacs command with helm completion.
 
 <a name="helminsertfile"></a>
 
-## 6.23\. Helm insert file
+## 6.22\. Helm insert file
 
  That is a replacement of standard `insert-file`
 Emacs command with helm completion.
@@ -585,10 +567,10 @@ in su/sudo methods).
     used unless you don`t specify the only extensions of files where you
     want to search (you will have a prompt). You can now specify more
     than one extension to search.
-     e.g \*.el \*.py \*.tex 
+     e.g \*.el \*.py \*.tex
      will search only in files with these extensions.
 
--   NOTE: Windows users need grep version `2.5.4` of Gnuwin32 on windoze. 
+-   NOTE: Windows users need grep version `2.5.4` of Gnuwin32 on windoze.
 This version should accept the `--exclude-dir` option.
 
 -   NOTE: Apple OS X users also need a version of grep that accepts `--exclude-dir`
@@ -631,18 +613,18 @@ like:
 
     C-<SPACE>
 
-and launch grep. 
+and launch grep.
 
 <a name="grepmarkedfilesfromdifferentsdirectories"></a>
 
 ## 7.5\. Grep marked files from differents directories
 
-This is a very nice feature of helm grep implementation that allows to search 
+This is a very nice feature of helm grep implementation that allows to search
 in specific files located not only in current directory but anywhere in your file system.
 
 To use navigate in your file system and mark files with
 
-    C-<SPACE> 
+    C-<SPACE>
 
 When you have marked all files, just launch grep in action menu.
 
@@ -763,7 +745,7 @@ further use in lisp code, with backslash duplicated.
 
 <a name="helmlocate"></a>
 
-## 10.2\. Helm locate
+# 11\. Helm locate
 
  First be sure you have `locate` installed on
 your system. Most GNU/Linux distros come with locate included, you update
@@ -771,7 +753,7 @@ or create the database with `updatedb` command.
 
 <a name="searchfiles"></a>
 
-## 10.3\. Search files
+## 11.1\. Search files
 
 To use, just launch
 
@@ -794,7 +776,7 @@ You can also launch `helm-locate` from `helm-find-files`, just do `C-x C-f`.
 
 <a name="launchgrep"></a>
 
-## 10.4\. Launch grep
+## 11.2\. Launch grep
 
 When the search is done, you can search in a specific file or directory with
 grep that you will find in action menu (TAB).
@@ -804,7 +786,7 @@ grep that you will find in action menu (TAB).
 
 <a name="usealocallocatedb"></a>
 
-## 10.5\. Use a local locate DB
+## 11.3\. Use a local locate DB
 
 You can specify a `locate` database with prefix argument ARG (C-u). Many
 databases can be used: navigate and mark them. See also
@@ -818,7 +800,7 @@ Where `dbpath` is a filename matched by `helm-locate-db-file-regexp`
 
 <a name="windowsspecificity"></a>
 
-# 11\. Windows specificity
+## 11.4\. Windows specificity
 
 On Windows you should use Everything program that mimics locate, it is very
 fast and you don't need to update database manually. To use with
@@ -904,9 +886,9 @@ Put this script somewhere in PATH and make it executable :
 
 Firefox is not aware about this new protocol, you will have to instruct
 it. See Firefox documentation or use firefox-protocol.el package you can
-get here: 
- <https://github.com/thierryvolpiatto/emacs-bmk-ext> 
- Install ffbookmarks: 
+get here:
+ <https://github.com/thierryvolpiatto/emacs-bmk-ext>
+ Install ffbookmarks:
 
     M-x firefox-protocol-installer-install
 
@@ -917,7 +899,7 @@ instead of url:
     javascript:location.href='ffbookmarks://localhost'
 
 Now when you click on ffbookmarks it will bring you in Emacs and allow
-you to browse your bookmarks with helm. 
+you to browse your bookmarks with helm.
  NOTE : Emacs server needs to be started in the running Emacs, see Emacs
 documentation.
 
@@ -945,13 +927,13 @@ Example:
 
 I want to show all my buffer that are in emacs-lisp mode:
 
-    Pattern: lisp 
+    Pattern: lisp
 
 will show all emacs-lisp and lisp related buffers.
 
 Now I want to limit these buffers to the one that match `any`
 
-    Pattern: lisp any 
+    Pattern: lisp any
 
 Now I want to limit these buffers to the one that match `any` but end with `foo`:
 
@@ -962,7 +944,7 @@ Note the space between any and foo.
 I want to match buffers that match `any` but not limited to lisp
 buffers:
 
-    Pattern: any 
+    Pattern: any
 
 <a name="differentcolorsforbuffers"></a>
 
@@ -1032,12 +1014,12 @@ Not complete.
 ## 19.1\. Enable helm pcomplete
 
 Of course pcomplete is already enabled in Eshell, but what we want here
-is to enable it with helm support. 
+is to enable it with helm support.
  Enabling is easy, just add to `init.el`:
 
 >     (add-hook 'eshell-mode-hook
 >               #'(lambda ()
->                   (define-key eshell-mode-map 
+>                   (define-key eshell-mode-map
 >                     [remap pcomplete]
 >                     'helm-esh-pcomplete)))
 
@@ -1049,7 +1031,7 @@ Now when hitting `TAB`, you should have helm pcompletion.
 
 You can enhance Emacs pcomplete by writing your own pcomplete
 functions.
- 
+
  Here an example with `find` command:
 
     (defun pcomplete/find ()
@@ -1093,7 +1075,7 @@ Add this to `init.el`
 
 >     (add-hook 'eshell-mode-hook
 >               #'(lambda ()
->                   (define-key eshell-mode-map 
+>                   (define-key eshell-mode-map
 >                     (kbd "M-p")
 >                     'helm-eshell-history)))
 

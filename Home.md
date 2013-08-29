@@ -301,7 +301,7 @@ these actions whitout quitting, use M-l (rotate left) and M-r (rotate
 right). Of course M-l and M-r have no effect if candidate is not an
 image file.
 
-Don`t forget to use `C-t` to split windows vertically, and then
+Don`t forget to use C-t to split windows vertically, and then
 
     `C-}' and `C-{'
 
@@ -1020,7 +1020,7 @@ is to enable it with helm support.
 >     (add-hook 'eshell-mode-hook
 >               #'(lambda ()
 >                   (define-key eshell-mode-map
->                     [remap pcomplete]
+>                     [remap eshell-pcomplete]
 >                     'helm-esh-pcomplete)))
 
 Now when hitting `TAB`, you should have helm pcompletion.

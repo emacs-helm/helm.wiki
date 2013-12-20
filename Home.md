@@ -70,8 +70,9 @@ welcomed by submitting a Pull Request for [Home.mdpp][1].
 18\.  [Helm mode](#helmmode)  
 19\.  [Helm Eshell completion](#helmeshellcompletion)  
 19.1\.  [Enable helm pcomplete](#enablehelmpcomplete)  
-19.2\.  [Write your own pcomplete functions](#writeyourownpcompletefunctions)  
-19.3\.  [Enable helm Eshell history](#enablehelmeshellhistory)  
+19.2\.  [Fix completion after SUDO.](#fixcompletionaftersudo.)  
+19.3\.  [Write your own pcomplete functions](#writeyourownpcompletefunctions)  
+19.4\.  [Enable helm Eshell history](#enablehelmeshellhistory)  
 20\.  [Usefuls extensions](#usefulsextensions)  
 21\.  [Usefuls links](#usefulslinks)  
 
@@ -1034,9 +1035,25 @@ is to enable it with helm support.
 
 Now when hitting `TAB`, you should have helm pcompletion.
 
+<a name="fixcompletionaftersudo."></a>
+
+## 19.2\. Fix completion after SUDO.
+
+In eshell when you use sudo, there is no completion on the command you enter
+after sudo, this is true in shell also with or without helm.
+To fix this problem, you can define a `pcomplete/sudo`  function and put it in your configuration.
+
+    (defun pcomplete/sudo ()
+      (let ((prec (pcomplete-arg 'last -1)))
+        (cond ((string= "sudo" prec)
+               (while (pcomplete-here*
+                        (funcall pcomplete-command-completion-function)
+                        (pcomplete-arg 'last) t))))))
+
+
 <a name="writeyourownpcompletefunctions"></a>
 
-## 19.2\. Write your own pcomplete functions
+## 19.3\. Write your own pcomplete functions
 
 You can enhance Emacs pcomplete by writing your own pcomplete
 functions.
@@ -1078,7 +1095,7 @@ functions.
 
 <a name="enablehelmeshellhistory"></a>
 
-## 19.3\. Enable helm Eshell history
+## 19.4\. Enable helm Eshell history
 
 Add this to `init.el`
 

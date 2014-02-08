@@ -68,13 +68,16 @@ welcomed by submitting a Pull Request for [Home.mdpp][1].
 16\.  [Helm Resume](#helmresume)  
 17\.  [Other tools](#othertools)  
 18\.  [Helm mode](#helmmode)  
+18.1\.  [Customize how helm-mode behave](#customizehowhelm-modebehave)  
+18.1.1\.  [Use helm-mode and ido-mode](#usehelm-modeandido-mode)  
 19\.  [Helm Eshell completion](#helmeshellcompletion)  
 19.1\.  [Enable helm pcomplete](#enablehelmpcomplete)  
 19.2\.  [Fix completion after SUDO.](#fixcompletionaftersudo.)  
 19.3\.  [Write your own pcomplete functions](#writeyourownpcompletefunctions)  
 19.4\.  [Enable helm Eshell history](#enablehelmeshellhistory)  
-20\.  [Usefuls extensions](#usefulsextensions)  
-21\.  [Usefuls links](#usefulslinks)  
+20\.  [Completion in emacs shell](#completioninemacsshell)  
+21\.  [Usefuls extensions](#usefulsextensions)  
+22\.  [Usefuls links](#usefulslinks)  
 
 <a name="wikimaintainerinstructions"></a>
 
@@ -1019,12 +1022,37 @@ Turn it on in `init.el` with:
 
     (helm-mode 1)
 
+<a name="customizehowhelm-modebehave"></a>
+
+## 18.1\. Customize how helm-mode behave
+
 You can disable or change the completion interface you want to use for a specific command by
 customizing `helm-completing-read-handlers-alist`.
 
 See C-h v `helm-completing-read-handlers-alist` for more infos.
 
-NOTE:
+<a name="usehelm-modeandido-mode"></a>
+
+### 18.1.1\. Use helm-mode and ido-mode
+
+If you like ido for some commands and helm for other commands, you should not enable `ido-mode`,
+instead customize `helm-completing-read-handlers-alist`; For example, you want `ido-mode`
+for `find-file-read-only` and `helm-mode` for `find-file`:
+1) In your config you turn on `helm-mode`.
+2) In customize-group `helm-mode` add to `helm-completing-read-handlers-alist`
+`find-file-read-only` as key and `ido` as value.
+In elisp it looks like this:
+     (find-file-read-only . ido)
+
+That's it, now `find-file-read-only` is now using ido an `find-file` (because you did nothing)
+is using `helm-mode`.
+
+Now you want `find-alternate-file` to not use ido and to not use helm, only the vanilla emacs
+completion:
+Add an entry to `helm-completing-read-handlers-alist` like this:
+     (find-alternate-file . nil)
+
+_NOTE:_
 Even if `helm-mode` is enabling helm completion for most emacs commands, you have better time
 to use a native helm command which will be more featured, if this one is provided.
 (e.g use `helm-M-x` for `M-x` even if enabling `helm-mode` provide helm completion in regular emacs `M-x`.)
@@ -1067,12 +1095,20 @@ To fix this problem, you can define a `pcomplete/sudo`  function and put it in y
                         (pcomplete-arg 'last) t))))))
 
 
+However this an incomplete definition of `pcomplete/sudo` which will not work in some case
+without modifications to some emacs functions due to bugs unresolved in emacs, to fix this
+you can use my [pcomplete-extension](https://github.com/thierryvolpiatto/emacs-tv-config/blob/master/pcomplete-extension.el)
+which will provide more completions working well with helm like `apt-get` or `find`.
+
 <a name="writeyourownpcompletefunctions"></a>
 
 ## 19.3\. Write your own pcomplete functions
 
 You can enhance Emacs pcomplete by writing your own pcomplete
 functions.
+
+See [pcomplete-extension](https://github.com/thierryvolpiatto/emacs-tv-config/blob/master/pcomplete-extension.el)
+For more enhanced completions.
 
  Here an example with `find` command:
 
@@ -1115,21 +1151,32 @@ functions.
 
 Add this to `init.el`
 
->     (add-hook 'eshell-mode-hook
->               #'(lambda ()
->                   (define-key eshell-mode-map
->                     (kbd "M-p")
->                     'helm-eshell-history)))
+     (add-hook 'eshell-mode-hook
+               #'(lambda ()
+                   (define-key eshell-mode-map
+                     (kbd "M-p")
+                     'helm-eshell-history)))
+
+<a name="completioninemacsshell"></a>
+
+# 20\. Completion in emacs shell
+
+Completion in emacs `shell` is using `completion-at-point`, `helm-mode` provide completion for this
+starting from emacs-24.4 and is not available in emacs-24.3.
+Same as above, you should use [pcomplete-extension](https://github.com/thierryvolpiatto/emacs-tv-config/blob/master/pcomplete-extension.el)
+to have a better experience.
 
 <a name="usefulsextensions"></a>
 
-# 20\. Usefuls extensions
+# 21\. Usefuls extensions
 
- Not complete.
+If you are using git, I suggest you use [helm-ls-git](https://github.com/emacs-helm/helm-ls-git)
+
+Not complete.
 
 <a name="usefulslinks"></a>
 
-# 21\. Usefuls links
+# 22\. Usefuls links
 
 You can have infos about helm on Github.
  <https://github.com/emacs-helm/helm>

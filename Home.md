@@ -60,28 +60,29 @@ welcomed by submitting a Pull Request for [Home.mdpp][1].
 12.2\.  [Launch grep](#launchgrep)  
 12.3\.  [Use a local locate DB](#usealocallocatedb)  
 12.4\.  [Windows specificity](#windowsspecificity)  
-13\.  [Helm Etags](#helmetags)  
-13.1\.  [Create the tag file](#createthetagfile)  
-13.2\.  [Start helm etags](#starthelmetags)  
-14\.  [Firefox bookmarks](#firefoxbookmarks)  
-15\.  [Helm for buffers](#helmforbuffers)  
-15.1\.  [Boring buffers](#boringbuffers)  
-15.2\.  [Search buffers by major-mode](#searchbuffersbymajor-mode)  
-15.3\.  [Different colors for buffers](#differentcolorsforbuffers)  
-16\.  [Special commands](#specialcommands)  
-17\.  [Helm Resume](#helmresume)  
-18\.  [Other tools](#othertools)  
-19\.  [Helm mode](#helmmode)  
-19.1\.  [Customize how helm-mode behave](#customizehowhelm-modebehave)  
-19.1.1\.  [Use helm-mode and ido-mode](#usehelm-modeandido-mode)  
-20\.  [Helm Eshell completion](#helmeshellcompletion)  
-20.1\.  [Enable helm pcomplete](#enablehelmpcomplete)  
-20.2\.  [Fix completion after SUDO.](#fixcompletionaftersudo.)  
-20.3\.  [Write your own pcomplete functions](#writeyourownpcompletefunctions)  
-20.4\.  [Enable helm Eshell history](#enablehelmeshellhistory)  
-21\.  [Completion in emacs shell](#completioninemacsshell)  
-22\.  [Usefuls extensions](#usefulsextensions)  
-23\.  [Usefuls links](#usefulslinks)  
+13\.  [Helm findutils](#helmfindutils)  
+14\.  [Helm Etags](#helmetags)  
+14.1\.  [Create the tag file](#createthetagfile)  
+14.2\.  [Start helm etags](#starthelmetags)  
+15\.  [Firefox bookmarks](#firefoxbookmarks)  
+16\.  [Helm for buffers](#helmforbuffers)  
+16.1\.  [Boring buffers](#boringbuffers)  
+16.2\.  [Search buffers by major-mode](#searchbuffersbymajor-mode)  
+16.3\.  [Different colors for buffers](#differentcolorsforbuffers)  
+17\.  [Special commands](#specialcommands)  
+18\.  [Helm Resume](#helmresume)  
+19\.  [Other tools](#othertools)  
+20\.  [Helm mode](#helmmode)  
+20.1\.  [Customize how helm-mode behave](#customizehowhelm-modebehave)  
+20.1.1\.  [Use helm-mode and ido-mode](#usehelm-modeandido-mode)  
+21\.  [Helm Eshell completion](#helmeshellcompletion)  
+21.1\.  [Enable helm pcomplete](#enablehelmpcomplete)  
+21.2\.  [Fix completion after SUDO.](#fixcompletionaftersudo.)  
+21.3\.  [Write your own pcomplete functions](#writeyourownpcompletefunctions)  
+21.4\.  [Enable helm Eshell history](#enablehelmeshellhistory)  
+22\.  [Completion in emacs shell](#completioninemacsshell)  
+23\.  [Usefuls extensions](#usefulsextensions)  
+24\.  [Usefuls links](#usefulslinks)  
 
 <a name="wikimaintainerinstructions"></a>
 
@@ -884,13 +885,35 @@ helm-locate, you will need his command line named `es`. Be sure to
 modify the PATH environment variable, to include path to the directory
 that contain `es`.
 
+<a name="helmfindutils"></a>
+
+# 13\. Helm findutils
+
+You can use the `gnu find` command easily from `helm-find-files` when you want
+to search in subdirectories instead of using helm locate, it is bound to `C-c /`
+by default in `helm-find-files`.
+The search with this command is actually performed literally, however you can use a space to
+match multiple pattern within a line.
+
+- Note: In Windows the Gnuw32 version is not working, you will have to install the msys version.
+
+However the msys `find` isn't available as standalone program,
+it can be installed as part of [msys](http://www.mingw.org/wiki/MSYS).
+And msys, by itself, is installed using [mingw installer](http://www.mingw.org/).
+
+So one would need to:
+1) [download and install mingw installer from here](http://sourceforge.net/projects/mingw/files/latest/download?source=files)
+2) install msys `find` using that installer
+3) add msys bin directory to PATH (e.g. "C:\MinGW\msys\1.0\bin")
+I believe mingw itself wouldn't be required to be installed, but I might be mistaken.
+
 <a name="helmetags"></a>
 
-# 13\. Helm Etags
+# 14\. Helm Etags
 
 <a name="createthetagfile"></a>
 
-## 13.1\. Create the tag file
+## 14.1\. Create the tag file
 
 To use etags in Emacs you have first to create a TAGS file for your
 project with the etags shell command. If your directory contains
@@ -908,7 +931,7 @@ For more infos see the man page of etags.
 
 <a name="starthelmetags"></a>
 
-## 13.2\. Start helm etags
+## 14.2\. Start helm etags
 
 Now just using `helm-command-prefix-key` `e` will show you all
 entries. If the project is big, It take some time to load tag file.
@@ -925,7 +948,7 @@ To search the definition at point use just
 
 <a name="firefoxbookmarks"></a>
 
-# 14\. Firefox bookmarks
+# 15\. Firefox bookmarks
 
 You will have to set firefox to import bookmarks in his html file
 book-marks.html.
@@ -981,20 +1004,20 @@ documentation.
 
 <a name="helmforbuffers"></a>
 
-# 15\. Helm for buffers
+# 16\. Helm for buffers
 
     M-x helm-buffers-list
 
 <a name="boringbuffers"></a>
 
-## 15.1\. Boring buffers
+## 16.1\. Boring buffers
 
 This will show you your buffer list without boring buffers, which are
 defined in `helm-c-boring-buffer-regexp`. Use customize as usual.
 
 <a name="searchbuffersbymajor-mode"></a>
 
-## 15.2\. Search buffers by major-mode
+## 16.2\. Search buffers by major-mode
 
 Once in the helm session, you can narrow your buffer list by
 `major-mode`, regexp as usual or both:
@@ -1032,7 +1055,7 @@ buffers:
 
 <a name="differentcolorsforbuffers"></a>
 
-## 15.3\. Different colors for buffers
+## 16.3\. Different colors for buffers
 
 -   If a buffer is modified, it will show up in orange.
 
@@ -1043,7 +1066,7 @@ buffers:
 
 <a name="specialcommands"></a>
 
-# 16\. Special commands
+# 17\. Special commands
 
  Not complete.
 
@@ -1051,7 +1074,7 @@ buffers:
 
 <a name="helmresume"></a>
 
-# 17\. Helm Resume
+# 18\. Helm Resume
 
 You can resume an helm session at any moment.
 
@@ -1059,7 +1082,7 @@ When called with a prefix arg allow choosing among different sessions.
 
 <a name="othertools"></a>
 
-# 18\. Other tools
+# 19\. Other tools
 
 In addition to the above, you will find a bunch of powerful tools that
 come with helm-config.el. Just browse the available helm commands with
@@ -1069,7 +1092,7 @@ Not complete.
 
 <a name="helmmode"></a>
 
-# 19\. Helm mode
+# 20\. Helm mode
 
  `helm-mode` will enable
 helm completion in all Emacs commands using `completing-read` or `read-file-name`.
@@ -1087,7 +1110,7 @@ Turn it on in `init.el` with:
 
 <a name="customizehowhelm-modebehave"></a>
 
-## 19.1\. Customize how helm-mode behave
+## 20.1\. Customize how helm-mode behave
 
 You can disable or change the completion interface you want to use for a specific command by
 customizing `helm-completing-read-handlers-alist`.
@@ -1096,7 +1119,7 @@ See C-h v `helm-completing-read-handlers-alist` for more infos.
 
 <a name="usehelm-modeandido-mode"></a>
 
-### 19.1.1\. Use helm-mode and ido-mode
+### 20.1.1\. Use helm-mode and ido-mode
 
 If you like ido for some commands and helm for other commands, you should not enable `ido-mode`,
 instead customize `helm-completing-read-handlers-alist`; For example, you want `ido-mode`
@@ -1124,11 +1147,11 @@ Not complete.
 
 <a name="helmeshellcompletion"></a>
 
-# 20\. Helm Eshell completion
+# 21\. Helm Eshell completion
 
 <a name="enablehelmpcomplete"></a>
 
-## 20.1\. Enable helm pcomplete
+## 21.1\. Enable helm pcomplete
 
 Of course pcomplete is already enabled in Eshell, but what we want here
 is to enable it with helm support.
@@ -1144,7 +1167,7 @@ Now when hitting `TAB`, you should have helm pcompletion.
 
 <a name="fixcompletionaftersudo."></a>
 
-## 20.2\. Fix completion after SUDO.
+## 21.2\. Fix completion after SUDO.
 
 In eshell when you use sudo, there is no completion on the command you enter
 after sudo, this is true in shell also with or without helm.
@@ -1165,7 +1188,7 @@ which will provide more completions working well with helm like `apt-get` or `fi
 
 <a name="writeyourownpcompletefunctions"></a>
 
-## 20.3\. Write your own pcomplete functions
+## 21.3\. Write your own pcomplete functions
 
 You can enhance Emacs pcomplete by writing your own pcomplete
 functions.
@@ -1210,7 +1233,7 @@ For more enhanced completions.
 
 <a name="enablehelmeshellhistory"></a>
 
-## 20.4\. Enable helm Eshell history
+## 21.4\. Enable helm Eshell history
 
 Add this to `init.el`
 
@@ -1222,7 +1245,7 @@ Add this to `init.el`
 
 <a name="completioninemacsshell"></a>
 
-# 21\. Completion in emacs shell
+# 22\. Completion in emacs shell
 
 Completion in emacs `shell` is using `completion-at-point`, `helm-mode` provide completion for this
 starting from emacs-24.4 and is not available in emacs-24.3.
@@ -1231,7 +1254,7 @@ to have a better experience.
 
 <a name="usefulsextensions"></a>
 
-# 22\. Usefuls extensions
+# 23\. Usefuls extensions
 
 If you are using git, I suggest you use [helm-ls-git](https://github.com/emacs-helm/helm-ls-git)
 
@@ -1239,7 +1262,7 @@ Not complete.
 
 <a name="usefulslinks"></a>
 
-# 23\. Usefuls links
+# 24\. Usefuls links
 
 You can have infos about helm on Github.
  <https://github.com/emacs-helm/helm>

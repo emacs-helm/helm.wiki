@@ -107,6 +107,7 @@ welcomed by submitting a Pull Request for [Home.mdpp][1].
 
 If you still have errors report bug on [emacs helm issues](https://github.com/emacs-helm/helm/issues)
 
+
 You can workaround the problem using this piece of code (Need [emacs-async](https://github.com/jwiegley/emacs-async)) in your init file:
 
 ```lisp
@@ -134,6 +135,8 @@ You can workaround the problem using this piece of code (Need [emacs-async](http
   (package-activate-1 pkg-desc)
   (async-byte-recompile-directory (package-desc-dir pkg-desc) 0 t))
 ```
+
+_Note:_ After upgrading as usual you will have anyway to restart emacs.
 
 <a name="ihavewarningswhencompilingfromemacs-24.3.1"></a>
 

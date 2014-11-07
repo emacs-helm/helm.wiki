@@ -67,10 +67,10 @@ Read the embeded documentation for more infos (C-c ?).
 
 ## 1.5\. I want to modify source attributes but source is nil (e.g helm-occur)
 
-If the source is nil it is probably setup when command starts, and probably
+If the source is `nil`, it is probably setup when command starts, and probably
 it is defined using new `helm-make-source` with its own class.
 If the source is defined with a specialized class (not a generic class like
-helm-source-sync, helm-source-async, helm-source-in-buffer, helm-source-dummy)
+`helm-source-sync`, `helm-source-async`, `helm-source-in-buffer`, `helm-source-dummy`)
 You can add a new defmethod in your init file e.g:
 
 ```emacs-lisp
@@ -95,7 +95,7 @@ You can also setup the source yourself:
   (setq helm-source-occur (helm-make-source "Moccur" 'helm-source-multi-occur)))
 ```
 
-NOTE: Don't define a new defmethod `helm-setup-user-source` with generic classes as specified above.
+NOTE: Don't define a new `defmethod` `helm-setup-user-source` with generic classes as specified above.
 
 # Wiki maintainer instructions
 

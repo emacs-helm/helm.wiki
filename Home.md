@@ -12,7 +12,8 @@ welcomed by submitting a Pull Request for [Home.mdpp][1].
 1.2\.  [I have warnings when compiling from emacs-24.3.1](#ihavewarningswhencompilingfromemacs-24.3.1)  
 1.3\.  [Void function function-put](#voidfunctionfunction-put)  
 1.4\.  [I have an error message when starting helm-M-x with a prefix arg](#ihaveanerrormessagewhenstartinghelm-m-xwithaprefixarg)  
-1.5\.  [I want to modify source attributes but source is nil (e.g helm-occur)](#iwanttomodifysourceattributesbutsourceisnile.ghelm-occur)  
+1.5\.  [I cannot exit with empty string in completing-read's](#icannotexitwithemptystringincompleting-read's)  
+1.6\.  [I want to modify source attributes but source is nil e.g helm-occur](#iwanttomodifysourceattributesbutsourceisnile.ghelm-occur)  
 <a name="faq"></a>
 
 # 1\. FAQ
@@ -63,9 +64,16 @@ Bad installation of helm, please reinstall, See [Here](https://github.com/emacs-
 Please pass your prefix args AFTER starting helm-M-x.
 Read the embeded documentation for more infos (C-c ?).
 
+<a name="icannotexitwithemptystringincompleting-read's"></a>
+
+## 1.5\. I cannot exit with empty string in completing-read's
+
+The answer is in your mode-line:
+`C-RET` or `M-RET`.
+
 <a name="iwanttomodifysourceattributesbutsourceisnile.ghelm-occur"></a>
 
-## 1.5\. I want to modify source attributes but source is nil (e.g helm-occur)
+## 1.6\. I want to modify source attributes but source is nil e.g helm-occur
 
 If the source is `nil`, it is probably setup when command starts, and probably
 it is defined using new `helm-make-source` with its own class.
@@ -94,12 +102,8 @@ You can also setup the source yourself:
   (setq helm-source-occur (helm-make-source "Occur" 'helm-source-multi-occur))
   (setq helm-source-occur (helm-make-source "Moccur" 'helm-source-multi-occur)))
 ```
+_Note:_ Don't define a new `defmethod` `helm-setup-user-source` with generic classes as specified above.
 
-NOTE: Don't define a new `defmethod` `helm-setup-user-source` with generic classes as specified above.
-
-## I cannot exit with empty string in completing-read's
-
-The answer is in your mode-line: `C-RET` or `M-RET`
 
 # Wiki maintainer instructions
 

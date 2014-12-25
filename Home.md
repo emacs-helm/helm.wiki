@@ -26,7 +26,7 @@ Normally since helm, when installed from (m)elpa force dependency to
 [Async](https://github.com/jwiegley/emacs-async) you should not have this problem
 anymore, however if it happen, do like this:
 
-1. Uninstall `helm` from `list-packages`
+1. Uninstall `helm` and `async` from `list-packages`
 
 2. Close emacs
 

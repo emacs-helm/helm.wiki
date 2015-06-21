@@ -83,14 +83,27 @@ welcomed by submitting a Pull Request for [Home.mdpp][1].
 21.4\.  [Enable helm Eshell history](#enablehelmeshellhistory)  
 22\.  [Completion in emacs shell](#completioninemacsshell)  
 23\.  [Usefuls extensions](#usefulsextensions)  
-24\.  [Usefuls links](#usefulslinks)  
-25\.  [FAQ](#faq)  
-25.1\.  [I have updated from melpa and I have errors](#ihaveupdatedfrommelpaandihaveerrors)  
-25.2\.  [I have warnings when compiling from emacs-24.3.1](#ihavewarningswhencompilingfromemacs-24.3.1)  
-25.3\.  [Void function function-put](#voidfunctionfunction-put)  
-25.4\.  [I have an error message when starting helm-M-x with a prefix arg](#ihaveanerrormessagewhenstartinghelm-m-xwithaprefixarg)  
-25.5\.  [I cannot exit with empty string in completing-read's](#icannotexitwithemptystringincompleting-read's)  
-25.6\.  [I want to modify source attributes but source is nil e.g helm-occur](#iwanttomodifysourceattributesbutsourceisnile.ghelm-occur)  
+24\.  [The Helm workflow with files, directories and buffers](#thehelmworkflowwithfilesdirectoriesandbuffers)  
+25\.  [Developping using helm framework](#developpingusinghelmframework)  
+25.1\.  [Conventions](#conventions)  
+25.2\.  [Writing your own helm commands](#writingyourownhelmcommands)  
+25.3\.  [Calling helm](#callinghelm)  
+25.4\.  [Building sources](#buildingsources)  
+25.4.1\.  [Creating a source using the `helm-source-sync` class](#creatingasourceusingthe`helm-source-sync`class)  
+25.4.2\.  [Creating a source using the `helm-source-in-buffer` class](#creatingasourceusingthe`helm-source-in-buffer`class)  
+25.4.3\.  [Creating a source using the `helm-source-async` class](#creatingasourceusingthe`helm-source-async`class)  
+25.4.4\.  [Create your own class inheriting from one of the main classes](#createyourownclassinheritingfromoneofthemainclasses)  
+25.4.5\.  [Create your own class and Inherit from one of helm-type classes](#createyourownclassandinheritfromoneofhelm-typeclasses)  
+25.4.6\.  [Write your own helm-type class](#writeyourownhelm-typeclass)  
+25.4.7\.  [Create your source from your own class](#createyoursourcefromyourownclass)  
+26\.  [Usefuls links](#usefulslinks)  
+27\.  [FAQ](#faq)  
+27.1\.  [I have updated from melpa and I have errors](#ihaveupdatedfrommelpaandihaveerrors)  
+27.2\.  [I have warnings when compiling from emacs-24.3.1](#ihavewarningswhencompilingfromemacs-24.3.1)  
+27.3\.  [Void function function-put](#voidfunctionfunction-put)  
+27.4\.  [I have an error message when starting helm-M-x with a prefix arg](#ihaveanerrormessagewhenstartinghelm-m-xwithaprefixarg)  
+27.5\.  [I cannot exit with empty string in completing-read's](#icannotexitwithemptystringincompleting-read's)  
+27.6\.  [I want to modify source attributes but source is nil e.g helm-occur](#iwanttomodifysourceattributesbutsourceisnile.ghelm-occur)  
 <a name="wikimaintainerinstructions"></a>
 
 # 1\. Wiki maintainer instructions
@@ -461,7 +474,7 @@ your eshell aliases. This allow you creating personal actions for
 
 -   Because eshell accept shell commands but also elisp functions.
 
-All these command should end with `https://github.com/emacs-helm/helm/issues/495`.
+All these command should end with `$1`.
 
 You will have completion against all these aliases once eshell is loaded (start it once before using
 helm-find-files).
@@ -472,7 +485,7 @@ helm-find-files).
 
  Go in eshell, an enter at prompt:
 
-    alias my_alias command https://github.com/emacs-helm/helm/issues/495
+    alias my_alias command $1
 
 NOTE: don`t forget to escape the $.
 
@@ -654,7 +667,7 @@ This version should accept the `--exclude-dir` option.
 
          brew tap homebrew/dupes
          brew install homebrew/dupes/grep
-   
+
     You should also set `helm-grep-default-command` to use `ggrep` instead of `grep`.
 
 <a name="helmdogrep"></a>
@@ -928,8 +941,8 @@ On Windows you should use Everything program that mimics locate, it is very
 fast and you don't need to update database manually. To use with
 helm-locate, you will need his command line named `es`. Be sure to
 modify the PATH environment variable, to include path to the directory
-that contain `es`. And be sure too that helm-locate-fuzzy-match is unset. Or 
-Everything will not give any results. 
+that contain `es`. And be sure too that helm-locate-fuzzy-match is unset. Or
+Everything will not give any results.
 
 
 <a name="helmfindutils"></a>
@@ -1311,13 +1324,156 @@ If you are using git, I suggest you use [helm-ls-git](https://github.com/emacs-h
 
 Not complete.
 
+<a name="thehelmworkflowwithfilesdirectoriesandbuffers"></a>
+
+# 24\. The Helm workflow with files, directories and buffers
+
+Old helm users were used to throw many sources in one buffer (e.g helm-mini, helm-for-files)
+and just type in pattern to find their files, and use dired to open their directories.
+This approach is like in emacs based on default-directory and current-buffer and limit you to this
+zone, thus it leave tons of dired buffers open.
+Also one of the thing people like which is particularly inefficient is running helm-locate at the same
+time with all others source, an alternative of this have been done with `helm-multi-files` which prevent
+running locate at the same time with all other sources, but it is not the best you can do with helm.
+
+The new approach is using `helm-find-files` as a starting point and never open a dired buffer.
+You can see `helm-find-files` like a virtual dired buffer that you can use anywhere.
+From `helm-find-files`, you have access to many other helm commands (e.g grep, locate, find, etc...) and
+you are not limited to current directory, you can for example mark several files from different directories and
+run helm grep on them.
+Always from `helm-find-files` you can run `C-x C-d` (`helm-browse-project`) which allow you to see
+all buffers under this directory and all files in project.
+If you use [helm-ls-git](https://github.com/emacs-helm/helm-ls-git) and [helm-ls-hg](https://github.com/emacs-helm/helm-ls-hg)
+the files under this directory will be shown using the corresponding backend, otherwise, if the directory is not
+under version controls you will have to give a prefix arg the first time you run `C-c C-d` to see all files under
+this directory (recursively).
+At any time, you can switch back to `helm-find-files` using `C-x C-f`.
+During this session you can also switch back to the resumed helm sources you ran previously using `C-x C-b`, or the very last
+with `C-x b`.
+The history of your directories from `helm-find-files` is accessed with `M-p` and the full history of files (`file-name-history`) is
+accessed via `C-c h`.
+
+<a name="developpingusinghelmframework"></a>
+
+# 25\. Developping using helm framework
+
+<a name="conventions"></a>
+
+## 25.1\. Conventions
+
+<a name="writingyourownhelmcommands"></a>
+
+## 25.2\. Writing your own helm commands
+
+You create helm command like any command in Emacs, and you invoke in this function `helm`.
+
+<a name="callinghelm"></a>
+
+## 25.3\. Calling helm
+
+The function `helm` have to be called with several keywords args the mandatory one being `:sources`,
+the other important one (even if not mandatory) is `:buffer` because it will help `helm-resume` to retrieve your
+helm session.
+The `:sources` keyword expect a single source (an alist), a symbol naming the source, or a list of sources (symbols or alist)
+e.g
+
+- Symbols list: `:sources '(helm-source-1 helm-source-2 helm-source-3)`
+
+- Single symbol: `:sources 'helm-source-1`
+
+- Single alist: `:sources '((name . "test") (candidates . (a b c d)))`
+
+- List of alists: `:sources '(((name . "test") (candidates . (a b c d)))
+                              ((name . "test2") (candidates . (e f g h))))`
+
+
+Example:
+
+    (defun my-first-helm-command ()
+      (interactive)
+      (helm :sources 'my-source
+            :buffer "*helm my command*"))
+
+The name of the buffer should be prefixed this helm, again it is not mandatory but it will allow hiding
+this buffer in buffer list among other things.
+
+A convention is to name your sources if needed with the prefix `helm-source`.
+
+<a name="buildingsources"></a>
+
+## 25.4\. Building sources
+
+The old way to build source was creating an alist with diverse attribute.
+
+The new way described here is to use the build in functions and classes provided in helm
+that use comprehensives keywords.
+
+You will find several methods to distribute you candidates, the main ones are:
+
+- Distribute your candidates in a list (`helm-source-sync`).
+
+- Distribute your candidates in a buffer (`helm-source-in-buffer`).
+
+- Distribute your candidates asyncronously using output of a process (`helm-source-async`).
+
+
+<a name="creatingasourceusingthe`helm-source-sync`class"></a>
+
+### 25.4.1\. Creating a source using the `helm-source-sync` class
+
+     (helm-build-sync-source "test"
+       :candidates '(a b c d e))
+
+     (helm :sources (helm-build-sync-source "test"
+                      :candidates '(a b c d e))
+           :buffer "*helm test*")
+
+
+<a name="creatingasourceusingthe`helm-source-in-buffer`class"></a>
+
+### 25.4.2\. Creating a source using the `helm-source-in-buffer` class
+
+     (helm-build-in-buffer-source "test1"
+       :data '(a b c d e))
+
+     (helm :sources (helm-build-in-buffer-source "test1"
+                      :data '(a b c d e))
+           :buffer "*helm test1*")
+
+
+<a name="creatingasourceusingthe`helm-source-async`class"></a>
+
+### 25.4.3\. Creating a source using the `helm-source-async` class
+
+     (helm :sources (helm-build-async-source "test2"
+                      :candidates-process
+                      (lambda ()
+                        (start-process "echo" nil "echo" "a\nb\nc\nd\ne")))
+           :buffer "*helm test2*")
+
+<a name="createyourownclassinheritingfromoneofthemainclasses"></a>
+
+### 25.4.4\. Create your own class inheriting from one of the main classes
+
+<a name="createyourownclassandinheritfromoneofhelm-typeclasses"></a>
+
+### 25.4.5\. Create your own class and Inherit from one of helm-type classes
+
+<a name="writeyourownhelm-typeclass"></a>
+
+### 25.4.6\. Write your own helm-type class
+
+<a name="createyoursourcefromyourownclass"></a>
+
+### 25.4.7\. Create your source from your own class
+
 <a name="usefulslinks"></a>
 
-# 24\. Usefuls links
+# 26\. Usefuls links
 
 You can have infos about helm on Github.
  <https://github.com/emacs-helm/helm>
- 
+
  And a very detailed tutorial about the possibilities of Helm by the user Tuhdo:
   <http://tuhdo.github.io/helm-intro.html>
 
@@ -1340,10 +1496,10 @@ Or at gmane: [gmane.emacs.helm.user](http://dir.gmane.org/gmane.emacs.helm.user)
 
 <a name="faq"></a>
 
-# 25\. FAQ
+# 27\. FAQ
 <a name="ihaveupdatedfrommelpaandihaveerrors"></a>
 
-## 25.1\. I have updated from melpa and I have errors
+## 27.1\. I have updated from melpa and I have errors
 
 Normally since helm, when installed from (m)elpa force dependency to
 [Async](https://github.com/jwiegley/emacs-async) you should not have this problem
@@ -1368,7 +1524,7 @@ _Note:_ [emacs-async](https://github.com/jwiegley/emacs-async) is available as "
 
 <a name="ihavewarningswhencompilingfromemacs-24.3.1"></a>
 
-## 25.2\. I have warnings when compiling from emacs-24.3.1
+## 27.2\. I have warnings when compiling from emacs-24.3.1
 
 Helm have no warning when compiling with >=emacs-24.4, but when compiling
 with 24.3 you may have many warnings (due to bugs in emacs itself relative
@@ -1376,27 +1532,27 @@ to lexical-binding and eieio), don't be afraid, just ignore them ;-).
 
 <a name="voidfunctionfunction-put"></a>
 
-## 25.3\. Void function function-put
+## 27.3\. Void function function-put
 
 Bad installation of helm, please reinstall, See [Here](https://github.com/emacs-helm/helm/wiki#ihaveupdatedfrommelpaandihaveerrors) how to do.
 
 <a name="ihaveanerrormessagewhenstartinghelm-m-xwithaprefixarg"></a>
 
-## 25.4\. I have an error message when starting helm-M-x with a prefix arg
+## 27.4\. I have an error message when starting helm-M-x with a prefix arg
 
 Please pass your prefix args AFTER starting helm-M-x.
 Read the embeded documentation for more infos (C-c ?).
 
 <a name="icannotexitwithemptystringincompleting-read's"></a>
 
-## 25.5\. I cannot exit with empty string in completing-read's
+## 27.5\. I cannot exit with empty string in completing-read's
 
 The answer is in your mode-line:
 `C-RET` or `M-RET`.
 
 <a name="iwanttomodifysourceattributesbutsourceisnile.ghelm-occur"></a>
 
-## 25.6\. I want to modify source attributes but source is nil e.g helm-occur
+## 27.6\. I want to modify source attributes but source is nil e.g helm-occur
 
 If the source is `nil`, it is probably setup when command starts, and probably
 it is defined using new `helm-make-source` with its own class.

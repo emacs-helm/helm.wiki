@@ -1361,6 +1361,14 @@ accessed via `C-c h`.
 
 ## 25.1\. Conventions
 
+- Class names: It is the mess actually. TODO make a convention for these names.
+
+- Source variable names: Prefix your sources with "helm-source-"
+
+- Help: To give a specific help to your source, create a variable "helm-<my-source>-help-string"
+  And bind it in your source with the `helm-message` slot, it will appear when you use `C-h m` or `C-c ?`.
+
+
 <a name="writingyourownhelmcommands"></a>
 
 ## 25.2\. Writing your own helm commands

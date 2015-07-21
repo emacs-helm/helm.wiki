@@ -9,101 +9,36 @@ welcomed by submitting a Pull Request for [Home.mdpp][1].
 
 1\.  [Wiki maintainer instructions](#wikimaintainerinstructions)  
 2\.  [Install](#install)  
-3\.  [Emacs completion vs Helm](#emacscompletionvshelm)  
-3.1\.  [Emacs default completion is **minibuffer centric**](#emacsdefaultcompletionis**minibuffercentric**)  
-3.2\.  [Helm is **completion window centric**](#helmis**completionwindowcentric**)  
-3.3\.  [The key implications of the helm "mental model"](#thekeyimplicationsofthehelm"mentalmodel")  
-4\.  [Debugging](#debugging)  
-5\.  [General helm commands](#generalhelmcommands)  
-5.1\.  [Yanking text](#yankingtext)  
-6\.  [Overview of preconfigured helm commands](#overviewofpreconfiguredhelmcommands)  
-7\.  [Helm Find Files](#helmfindfiles)  
-7.1\.  [Navigation](#navigation)  
-7.2\.  [Jump with nth commands](#jumpwithnthcommands)  
-7.3\.  [Helm find files action shortcuts](#helmfindfilesactionshortcuts)  
-7.4\.  [Turn in image viewer](#turninimageviewer)  
-7.5\.  [Serial rename](#serialrename)  
-7.6\.  [Open Files Externally](#openfilesexternally)  
-7.7\.  [Eshell command on files](#eshellcommandonfiles)  
-7.8\.  [Why Eshell](#whyeshell)  
-7.9\.  [Setup Aliases](#setupaliases)  
-7.10\.  [Problem starting Eshell](#problemstartingeshell)  
-7.11\.  [Copy Files](#copyfiles)  
-7.12\.  [Rename Files](#renamefiles)  
-7.13\.  [Symlink Files](#symlinkfiles)  
-7.14\.  [Hardlink](#hardlink)  
-7.15\.  [Follow file after action](#followfileafteraction)  
-7.16\.  [In Buffer File Completion](#inbufferfilecompletion)  
-7.17\.  [Create Directory](#createdirectory)  
-7.18\.  [Ediff files](#edifffiles)  
-7.19\.  [Ediff merge files](#ediffmergefiles)  
-7.20\.  [Browse archive with avfs](#browsearchivewithavfs)  
-7.21\.  [Helm write buffer](#helmwritebuffer)  
-7.22\.  [Helm insert file](#helminsertfile)  
-8\.  [Grep](#grep)  
-8.1\.  [Helm do grep](#helmdogrep)  
-8.2\.  [Grep from helm-find-files](#grepfromhelm-find-files)  
-8.3\.  [Grep One file](#greponefile)  
-8.4\.  [Grep Marked files](#grepmarkedfiles)  
-8.5\.  [Grep marked files from differents directories](#grepmarkedfilesfromdifferentsdirectories)  
-8.6\.  [Grep Directory recursively](#grepdirectoryrecursively)  
-8.7\.  [Grep Using Wildcard](#grepusingwildcard)  
-8.8\.  [Grep thing at point](#grepthingatpoint)  
-8.9\.  [Grep persistent action](#greppersistentaction)  
-8.10\.  [Save grep session](#savegrepsession)  
-8.11\.  [Highlighting grep matched results](#highlightinggrepmatchedresults)  
-9\.  [Helm M-x](#helmm-x)  
-10\.  [Helm regexp](#helmregexp)  
-11\.  [Query replace regexp](#queryreplaceregexp)  
-11.1\.  [Save regexp as string](#saveregexpasstring)  
-12\.  [Helm locate](#helmlocate)  
-12.1\.  [Search files](#searchfiles)  
-12.2\.  [Launch grep](#launchgrep)  
-12.3\.  [Use a local locate DB](#usealocallocatedb)  
-12.4\.  [Windows specificity](#windowsspecificity)  
-13\.  [Helm findutils](#helmfindutils)  
-14\.  [Helm Etags](#helmetags)  
-14.1\.  [Create the tag file](#createthetagfile)  
-14.2\.  [Start helm etags](#starthelmetags)  
-15\.  [Firefox bookmarks](#firefoxbookmarks)  
-16\.  [Helm for buffers](#helmforbuffers)  
-16.1\.  [Boring buffers](#boringbuffers)  
-16.2\.  [Search buffers by major-mode](#searchbuffersbymajor-mode)  
-16.3\.  [Different colors for buffers](#differentcolorsforbuffers)  
-17\.  [Special commands](#specialcommands)  
-18\.  [Helm Resume](#helmresume)  
-19\.  [Other tools](#othertools)  
-20\.  [Helm mode](#helmmode)  
-20.1\.  [Customize how helm-mode behave](#customizehowhelm-modebehave)  
-20.1.1\.  [Use helm-mode and ido-mode](#usehelm-modeandido-mode)  
-21\.  [Helm Eshell completion](#helmeshellcompletion)  
-21.1\.  [Enable helm pcomplete](#enablehelmpcomplete)  
-21.2\.  [Fix completion after SUDO.](#fixcompletionaftersudo.)  
-21.3\.  [Write your own pcomplete functions](#writeyourownpcompletefunctions)  
-21.4\.  [Enable helm Eshell history](#enablehelmeshellhistory)  
-22\.  [Completion in emacs shell](#completioninemacsshell)  
-23\.  [Usefuls extensions](#usefulsextensions)  
-24\.  [The Helm workflow with files, directories and buffers](#thehelmworkflowwithfilesdirectoriesandbuffers)  
-25\.  [Developping using helm framework](#developpingusinghelmframework)  
-25.1\.  [Conventions](#conventions)  
-25.2\.  [Writing your own helm commands](#writingyourownhelmcommands)  
-25.3\.  [Calling helm](#callinghelm)  
-25.4\.  [Building sources](#buildingsources)  
-25.4.1\.  [Creating a source using the `helm-source-sync` class](#creatingasourceusingthe`helm-source-sync`class)  
-25.4.2\.  [Creating a source using the `helm-source-in-buffer` class](#creatingasourceusingthe`helm-source-in-buffer`class)  
-25.4.3\.  [Creating a source using the `helm-source-async` class](#creatingasourceusingthe`helm-source-async`class)  
-25.4.4\.  [Create your own class inheriting from one of the main classes](#createyourownclassinheritingfromoneofthemainclasses)  
-25.4.5\.  [Create your own class and Inherit from one of helm-type classes](#createyourownclassandinheritfromoneofhelm-typeclasses)  
-25.4.6\.  [Write your own helm-type class](#writeyourownhelm-typeclass)  
-25.4.7\.  [Create your source from your own class](#createyoursourcefromyourownclass)  
-26\.  [Usefuls links](#usefulslinks)  
-27\.  [FAQ](#faq)  
-27.1\.  [I have updated from melpa and I have errors](#ihaveupdatedfrommelpaandihaveerrors)  
-27.2\.  [I have warnings when compiling from emacs-24.3.1](#ihavewarningswhencompilingfromemacs-24.3.1)  
-27.3\.  [Void function function-put](#voidfunctionfunction-put)  
-27.4\.  [I have an error message when starting helm-M-x with a prefix arg](#ihaveanerrormessagewhenstartinghelm-m-xwithaprefixarg)  
-27.5\.  [I cannot exit with empty string in completing-read's](#icannotexitwithemptystringincompleting-read's)  
-27.6\.  [I want to modify source attributes but source is nil e.g helm-occur](#iwanttomodifysourceattributesbutsourceisnile.ghelm-occur)  
+2.1\.  [Copy Files](#copyfiles)  
+2.2\.  [Rename Files](#renamefiles)  
+2.3\.  [Symlink Files](#symlinkfiles)  
+2.4\.  [Hardlink](#hardlink)  
+2.5\.  [Follow file after action](#followfileafteraction)  
+2.6\.  [In Buffer File Completion](#inbufferfilecompletion)  
+2.7\.  [Create Directory](#createdirectory)  
+2.8\.  [Ediff files](#edifffiles)  
+2.9\.  [Ediff merge files](#ediffmergefiles)  
+2.10\.  [Browse archive with avfs](#browsearchivewithavfs)  
+2.11\.  [Helm write buffer](#helmwritebuffer)  
+2.12\.  [Helm insert file](#helminsertfile)  
+3\.  [Grep](#grep)  
+3.1\.  [Helm do grep](#helmdogrep)  
+3.2\.  [Grep from helm-find-files](#grepfromhelm-find-files)  
+3.3\.  [Grep One file](#greponefile)  
+3.4\.  [Grep Marked files](#grepmarkedfiles)  
+3.5\.  [Grep marked files from differents directories](#grepmarkedfilesfromdifferentsdirectories)  
+3.6\.  [Grep Directory recursively](#grepdirectoryrecursively)  
+3.7\.  [Grep Using Wildcard](#grepusingwildcard)  
+3.8\.  [Grep thing at point](#grepthingatpoint)  
+3.9\.  [Grep persistent action](#greppersistentaction)  
+3.10\.  [Save grep session](#savegrepsession)  
+3.11\.  [Highlighting grep matched results](#highlightinggrepmatchedresults)  
+3.12\.  [Fix completion after SUDO.](#fixcompletionaftersudo.)  
+3.13\.  [Enable helm Eshell history](#enablehelmeshellhistory)  
+3.14\.  [Building sources](#buildingsources)  
+3.14.1\.  [Creating a source using the `helm-source-sync` class](#creatingasourceusingthe`helm-source-sync`class)  
+3.14.2\.  [Creating a source using the `helm-source-async` class](#creatingasourceusingthe`helm-source-async`class)  
+3.15\.  [I can't find help or documentation for helm](#ican'tfindhelpordocumentationforhelm)  
 <a name="wikimaintainerinstructions"></a>
 
 # 1\. Wiki maintainer instructions
@@ -145,8 +80,10 @@ To get it with git:
 Once you have the helm directory, `cd` into it and run `make`.
 Edit your `init.el` file and add:
 
-    (add-to-list 'load-path "/path/to/helm/directory")
-    (require 'helm-config)
+```emacs-lisp
+(add-to-list 'load-path "/path/to/helm/directory")
+(require 'helm-config)
+```
 
 For a quick try, you can also run the shell script provided with helm if your system support it:
 
@@ -156,25 +93,19 @@ NOTE: If you install Helm in a different way using your own autoloads and person
       be sure to know and understand what you are doing, otherwise expect diverse bugs and failures.
       You are warned!
 
-<a name="emacscompletionvshelm"></a>
-
-# 3\. Emacs completion vs Helm
+# Emacs completion vs Helm
 
 Emacs' default minibuffer completion is subtly different to Helm, and many
 ([1][mental1], [2][mental2], [3][mental3]) new comers struggle with the difference.
 
-<a name="emacsdefaultcompletionis**minibuffercentric**"></a>
-
-## 3.1\. Emacs default completion is **minibuffer centric**
+## Emacs default completion is **minibuffer centric**
 
 Emacs helps you narrow down your selection by transforming your minibuffer
 input when you hit `<tab>`.  And then your give it some more detail and hit
 `<tab>` again, until finally,the **minibuffer** contains the desired input and
 you hit `<enter>` to select it.
 
-<a name="helmis**completionwindowcentric**"></a>
-
-## 3.2\. Helm is **completion window centric**
+## Helm is **completion window centric**
 
 In Helm, you don't pay attention to the minibuffer.  Instead, you look at the
 completion window *and* the currently highlighted item.
@@ -184,9 +115,7 @@ You narrow the list shown in the **completion window** by providing more input.
 When the item is close enough to the current highlight, you navigate to it
 with `<C-n>` and hit `<enter>` to select it.
 
-<a name="thekeyimplicationsofthehelm"mentalmodel""></a>
-
-## 3.3\. The key implications of the helm "mental model"
+## The key implications of the helm "mental model"
 
 1. `<tab>` is not needed to expand the minibuffer input.
 
@@ -199,18 +128,14 @@ with `<C-n>` and hit `<enter>` to select it.
       offers many actions.
     - This is a feature.  Please don't ask how to make `<tab>` do expansion.
 
-<a name="debugging"></a>
-
-# 4\. Debugging
+# Debugging
 
 If you experiment problems with helm, be sure to reproduce the problem starting with `emacs -Q`
 and then installing Helm as described in the Install section.
 You can also run `emacs-helm.sh` directly if supported by your system.
 
 
-<a name="generalhelmcommands"></a>
-
-# 5\. General helm commands
+# General helm commands
 
  Helm needs you to remember only a few binding unlike all other Emacs
 applications. Thus, all bindings are auto documented.
@@ -239,12 +164,8 @@ in mode-line. For more, hitting
         C-h m
 
 while in helm session will show you all other bindings.
- NOTE: Some helm commands have a special keymap, you can access infos on
-these keymap with `C-c ?`, it should be documented in the mode-line.
 
-<a name="yankingtext"></a>
-
-## 5.1\. Yanking text
+## Yanking text
 
 To yank the symbol at point from `helm-current-buffer` (i.e. buffer where a
 helm command originated):
@@ -257,9 +178,7 @@ Alternatively, customize `helm-yank-symbol-first` to enable
 
 to always yank the whole symbol on first invocation.
 
-<a name="overviewofpreconfiguredhelmcommands"></a>
-
-# 6\. Overview of preconfigured helm commands
+# Overview of preconfigured helm commands
 
  To start with helm, a set of commands have
 been set for you in the helm menu. The bindings of all these commands are
@@ -276,9 +195,7 @@ this in your init.el:
 
     (global-set-key (kbd "M-x") 'helm-M-x)
 
-<a name="helmfindfiles"></a>
-
-# 7\. Helm Find Files
+# Helm Find Files
 
  `helm-find-files` provides you with a way to navigate in your file
 hierarchy easily. All the actions you can apply to files from here are
@@ -297,9 +214,7 @@ It also works well with tramp. Try it!
 NOTE: Starting helm-find-files with C-u will show you a little history
 of the last visited directories.
 
-<a name="navigation"></a>
-
-## 7.1\. Navigation
+## Navigation
 
  Helm-find-files does not start your working directory at / but on
 default-directory or thing-at-point which it gets from ffap. If you
@@ -343,9 +258,7 @@ non-graphic displays, it is bound to C-l. If `helm-ff-lynx-style-map`
 is non–nil, you will be able to use `left` instead of C-l and `right`
 instead of C-z.
 
-<a name="jumpwithnthcommands"></a>
-
-## 7.2\. Jump with nth commands
+## Jump with nth commands
 
  Take advantage of the second, third and 4th actions
 in helm. Instead of opening action menu with TAB, just hit:
@@ -357,17 +270,13 @@ You can bind 4th action to some key like this:
 
     (define-key helm-map (kbd "<C-tab>") 'helm-select-4th-action)
 
-<a name="helmfindfilesactionshortcuts"></a>
-
-## 7.3\. Helm find files action shortcuts
+## Helm find files action shortcuts
 
  Instead of having to open action pannel with
 TAB, you have some convenients shortcuts to quickly run actions. Use C-c
 ? from an helm-find-files session to have a description.
 
-<a name="turninimageviewer"></a>
-
-## 7.4\. Turn in image viewer
+## Turn in image viewer
 
  You can turn helm-find-files in a nice
 image-viewer.
@@ -392,9 +301,7 @@ NOTE: It use image-dired in background, so if image-dired doesn't work for
 some reason, this will not work too. Be sure to have Imagemagick package
 installed.
 
-<a name="serialrename"></a>
-
-## 7.5\. Serial rename
+## Serial rename
 
  You can rename files with a new prefix name and by
 incremental number. The marked files will be renamed with a new prefix
@@ -442,9 +349,7 @@ various directories.
 
 8) Start viewing your pictures.
 
-<a name="openfilesexternally"></a>
-
-## 7.6\. Open Files Externally
+## Open Files Externally
 
  In action menu of helm-find-files, you will find an action to open
 a file with an external program. If you have no entry in .mailcap or
@@ -457,18 +362,14 @@ by forcing helm to choose program with C-u.
 NOTE: You can open files externally with `C-c C-x` from
 helm-find-files.
 
-<a name="eshellcommandonfiles"></a>
-
-## 7.7\. Eshell command on files
+## Eshell command on files
 
  You can run eshell-command on files or marked files, the command you
 use has to accept one file as argument. The completion is made on
 your eshell aliases. This allow you creating personal actions for
 `helm-find-files`.
 
-<a name="whyeshell"></a>
-
-## 7.8\. Why Eshell
+## Why Eshell
 
 -   Because eshell allow you to create aliases.
 
@@ -479,9 +380,7 @@ All these command should end with `$1`.
 You will have completion against all these aliases once eshell is loaded (start it once before using
 helm-find-files).
 
-<a name="setupaliases"></a>
-
-## 7.9\. Setup Aliases
+## Setup Aliases
 
  Go in eshell, an enter at prompt:
 
@@ -491,9 +390,7 @@ NOTE: don`t forget to escape the $.
 
 See the documentation of Eshell for more info.
 
-<a name="problemstartingeshell"></a>
-
-## 7.10\. Problem starting Eshell
+## Problem starting Eshell
 
  Eshell code is available (autoloaded) only when you have started once
 eshell. That`s annoying like many autoloaded stuff in Emacs.
@@ -502,14 +399,16 @@ Here how to start Eshell at Emacs startup:
 
 Add this to your `init.el`:
 
-    (add-hook 'emacs-startup-hook #'(lambda ()
-                                      (let ((default-directory (getenv "HOME")))
-                                        (command-execute 'eshell)
-                                        (bury-buffer))))
+```emacs-lisp
+(add-hook 'emacs-startup-hook (lambda ()
+                                (let ((default-directory (getenv "HOME")))
+                                  (command-execute 'eshell)
+                                  (bury-buffer))))
+```
 
 <a name="copyfiles"></a>
 
-## 7.11\. Copy Files
+## 2.1\. Copy Files
 
  It is a powerful feature of helm-find-files as you can
 mark files in very different places in your file system and copy them in
@@ -524,7 +423,7 @@ destination.
 
 <a name="renamefiles"></a>
 
-## 7.12\. Rename Files
+## 2.2\. Rename Files
 
 Just mark some files, and
 hit rename files in the action menu. That will open a new
@@ -532,7 +431,7 @@ helm-find-files where you can choose destination.
 
 <a name="symlinkfiles"></a>
 
-## 7.13\. Symlink Files
+## 2.3\. Symlink Files
 
 Just mark some files, and hit symlink or relsymlink
 files in the action menu. That will open a new helm-find-files where you
@@ -540,7 +439,7 @@ can choose destination.
 
 <a name="hardlink"></a>
 
-## 7.14\. Hardlink
+## 2.4\. Hardlink
 
 Just mark some files,
 and hit hardlink files in the action menu. That will open a new
@@ -548,7 +447,7 @@ helm-find-files where you can choose destination.
 
 <a name="followfileafteraction"></a>
 
-## 7.15\. Follow file after action
+## 2.5\. Follow file after action
 
  A prefix arg on any of the action above, copy,
 rename, symlink, hardlink, will allow you to follow the file. For
@@ -559,7 +458,7 @@ compile it.
 
 <a name="inbufferfilecompletion"></a>
 
-## 7.16\. In Buffer File Completion
+## 2.6\. In Buffer File Completion
 
  In any buffer and even in minibuffer if you have
 enabled recursive-minibuffer
@@ -577,7 +476,7 @@ directory.
 
 <a name="createdirectory"></a>
 
-## 7.17\. Create Directory
+## 2.7\. Create Directory
 
  Navigate to the directory where you want to
 create your new directory,
@@ -587,7 +486,7 @@ directory (possibly with parents).
 
 <a name="edifffiles"></a>
 
-## 7.18\. Ediff files
+## 2.8\. Ediff files
 
  Well, that is easy to use, move cursor to a file, hit
 ediff in action menu, you will jump in another helm-find-files to choose
@@ -595,13 +494,13 @@ second file.
 
 <a name="ediffmergefiles"></a>
 
-## 7.19\. Ediff merge files
+## 2.9\. Ediff merge files
 move cursor to a file, hit ediff merge in action menu, you will jump in another
 helm-find-files to choose second file.
 
 <a name="browsearchivewithavfs"></a>
 
-## 7.20\. Browse archive with avfs
+## 2.10\. Browse archive with avfs
 
 If you have installed avfs (See: http://sourceforge.net/projects/avf)
 you can browse archives in your directory .avfs once it is mounted with
@@ -613,21 +512,21 @@ inside as usual.
 
 <a name="helmwritebuffer"></a>
 
-## 7.21\. Helm write buffer
+## 2.11\. Helm write buffer
 
  That is a replacement of standard `write-buffer`
 Emacs command with helm completion.
 
 <a name="helminsertfile"></a>
 
-## 7.22\. Helm insert file
+## 2.12\. Helm insert file
 
  That is a replacement of standard `insert-file`
 Emacs command with helm completion.
 
 <a name="grep"></a>
 
-# 8\. Grep
+# 3\. Grep
 
  We describe here helm-do-grep, an incremental grep. It is
 really convenient as you can start a search just after finding the directories
@@ -672,13 +571,13 @@ This version should accept the `--exclude-dir` option.
 
 <a name="helmdogrep"></a>
 
-## 8.1\. Helm do grep
+## 3.1\. Helm do grep
 
  Start with M-x helm-do-grep bound to `helm-command-prefix-key` `M-g s` (A prefix arg will launch recursive grep).
 
 <a name="grepfromhelm-find-files"></a>
 
-## 8.2\. Grep from helm-find-files
+## 3.2\. Grep from helm-find-files
 
  From helm-find-files (`helm-command-prefix-key` `C-x C-f`) Open the action
 menu with tab and choose grep. A prefix arg will launch recursive grep.
@@ -688,7 +587,7 @@ menu with tab and choose grep. A prefix arg will launch recursive grep.
 
 <a name="greponefile"></a>
 
-## 8.3\. Grep One file
+## 3.3\. Grep One file
 
  Just launch grep, it will search in file at point.
 if file is a directory, it will search in ALL files of this directory
@@ -698,7 +597,7 @@ like:
 
 <a name="grepmarkedfiles"></a>
 
-## 8.4\. Grep Marked files
+## 3.4\. Grep Marked files
 
  Just mark some files with
 
@@ -708,7 +607,7 @@ and launch grep.
 
 <a name="grepmarkedfilesfromdifferentsdirectories"></a>
 
-## 8.5\. Grep marked files from differents directories
+## 3.5\. Grep marked files from differents directories
 
 This is a very nice feature of helm grep implementation that allows to search
 in specific files located not only in current directory but anywhere in your file system.
@@ -725,7 +624,7 @@ extensions of the marked files except if those are one of
 
 <a name="grepdirectoryrecursively"></a>
 
-## 8.6\. Grep Directory recursively
+## 3.6\. Grep Directory recursively
 
  From `helm-find-files`, go to the root of the
 directory where you want to search in, then hit TAB to open the action
@@ -748,14 +647,14 @@ filename extensions found in the directory and not matching
 
 <a name="grepusingwildcard"></a>
 
-## 8.7\. Grep Using Wildcard
+## 3.7\. Grep Using Wildcard
 
 + You can use wildcards: If you want for example to search files with
 +.el extension: add \*.el to prompt.
 
 <a name="grepthingatpoint"></a>
 
-## 8.8\. Grep thing at point
+## 3.8\. Grep thing at point
 
  Before lauching helm, put your cursor on the start
 of symbol or sexp you will want to grep. Then launch helm-do-grep or
@@ -764,7 +663,7 @@ needed.
 
 <a name="greppersistentaction"></a>
 
-## 8.9\. Grep persistent action
+## 3.9\. Grep persistent action
 
  As always, C-z will bring you in the buffer corresponding to the file
 you are grepping. Well nothing new, but using C-u C-z will record this
@@ -784,7 +683,7 @@ menu also, in the tool section.
 
 <a name="savegrepsession"></a>
 
-## 8.10\. Save grep session
+## 3.10\. Save grep session
 
  If you want to save the results of your grep
 session, doing `C-x C-s` will save your grep results in a `helm-grep-mode` buffer.
@@ -798,30 +697,35 @@ Saving this buffer will apply changes to corresponding files.
 
 <a name="highlightinggrepmatchedresults"></a>
 
-## 8.11\. Highlighting grep matched results
+## 3.11\. Highlighting grep matched results
 
 By default helm have its own implementation to highlight matched items, however it is better to
 use the backend way to highlight result with ANSI sequences e.g:
 
 For ack-grep:
 
-    (setq helm-grep-default-command
-              "ack-grep -Hn --smart-case --no-group %e %p %f"
-              helm-grep-default-recurse-command
-              "ack-grep -H --smart-case --no-group %e %p %f")
+```emacs-lisp
+(setq helm-grep-default-command
+      "ack-grep -Hn --smart-case --no-group %e %p %f"
+      helm-grep-default-recurse-command
+      "ack-grep -H --smart-case --no-group %e %p %f")
+```
 
 For grep:
 
-    (setq helm-grep-default-command
-              "grep --color=always -d skip %e -n%cH -e %p %f"
-              helm-grep-default-recurse-command
-              "grep --color=always -d recurse %e -n%cH -e %p %f")
+```emacs-lisp
+(setq helm-grep-default-command
+      "grep --color=always -d skip %e -n%cH -e %p %f"
+      helm-grep-default-recurse-command
+      "grep --color=always -d recurse %e -n%cH -e %p %f")
+```
 
 For git-grep
 
-    (setq helm-ls-git-grep-command
-          "git grep -n%cH --color=always --full-name -e %p %f")
-
+```emacs-lisp
+(setq helm-ls-git-grep-command
+      "git grep -n%cH --color=always --full-name -e %p %f")
+```
 
 The color of git-grep can be customized from global .gitconfig file.
 
@@ -834,9 +738,7 @@ when using "--color=always", to fix this you have to set the env var "GREP_COLOR
 
 This will colorize in black/yellow matched items.
 
-<a name="helmm-x"></a>
-
-# 9\. Helm M-x
+# Helm M-x
 
  It is bound to `helm-command-prefix-key` `M-x`, you should bind it to `M-x`.
 
@@ -854,16 +756,12 @@ _NOTE:_Prefix args passed before calling `helm-M-x` have no effects.
 Passing the prefix args AFTER calling `helm-M-x` allow you to read the documentation
 of the command you want to run and know exactly what effect they have.
 
-<a name="helmregexp"></a>
-
-# 10\. Helm regexp
+# Helm regexp
 
  This is a replacement of regexp-builder. The groups
 are shown in a convenient way.
 
-<a name="queryreplaceregexp"></a>
-
-# 11\. Query replace regexp
+# Query replace regexp
 
  Write your regexp in helm-regexp, when it
 match what you want, you can run query-replace from action menu. NOTE:
@@ -872,23 +770,17 @@ will narrow this region automatically. {Save regexp as sexp}
  When you use this, it will save your regexp for
 further use in lisp code, with backslash duplicated.
 
-<a name="saveregexpasstring"></a>
-
-## 11.1\. Save regexp as string
+## Save regexp as string
 
  Save the regexp as you write it.
 
-<a name="helmlocate"></a>
-
-# 12\. Helm locate
+# Helm locate
 
  First be sure you have `locate` installed on
 your system. Most GNU/Linux distros come with locate included, you update
 or create the database with `updatedb` command.
 
-<a name="searchfiles"></a>
-
-## 12.1\. Search files
+## Search files
 
 To use, just launch
 
@@ -909,9 +801,7 @@ Example:
 You can also launch `helm-locate` from `helm-find-files`, just do `C-x C-f`.
 (With a prefix arg it will let you choose a local DB file)
 
-<a name="launchgrep"></a>
-
-## 12.2\. Launch grep
+## Launch grep
 
 When the search is done, you can search in a specific file or directory with
 grep that you will find in action menu (TAB).
@@ -919,9 +809,7 @@ grep that you will find in action menu (TAB).
 -   NOTE:You can now launch grep with (C-u) M-g s without switching to
     the action pannel.
 
-<a name="usealocallocatedb"></a>
-
-## 12.3\. Use a local locate DB
+## Use a local locate DB
 
 You can specify a `locate` database with prefix argument ARG (C-u). Many
 databases can be used: navigate and mark them. See also
@@ -933,9 +821,7 @@ To create a user specific db, use:
 
 Where `dbpath` is a filename matched by `helm-locate-db-file-regexp`
 
-<a name="windowsspecificity"></a>
-
-## 12.4\. Windows specificity
+## Windows specificity
 
 On Windows you should use Everything program that mimics locate, it is very
 fast and you don't need to update database manually. To use with
@@ -945,9 +831,7 @@ that contain `es`. And be sure too that helm-locate-fuzzy-match is unset. Or
 Everything will not give any results.
 
 
-<a name="helmfindutils"></a>
-
-# 13\. Helm findutils
+# Helm findutils
 
 You can use the `gnu find` command easily from `helm-find-files` when you want
 to search in subdirectories instead of using helm locate, it is bound to `C-c /`
@@ -971,13 +855,9 @@ So one would need to:
 
 I believe mingw itself wouldn't be required to be installed, but I might be mistaken.
 
-<a name="helmetags"></a>
+# Helm Etags
 
-# 14\. Helm Etags
-
-<a name="createthetagfile"></a>
-
-## 14.1\. Create the tag file
+## Create the tag file
 
 To use etags in Emacs you have first to create a TAGS file for your
 project with the etags shell command. If your directory contains
@@ -993,9 +873,7 @@ is enough.
 
 For more infos see the man page of etags.
 
-<a name="starthelmetags"></a>
-
-## 14.2\. Start helm etags
+## Start helm etags
 
 Now just using `helm-command-prefix-key` `e` will show you all
 entries. If the project is big, It take some time to load tag file.
@@ -1010,9 +888,7 @@ To search the definition at point use just
 
     C-u helm-command-prefix-key e
 
-<a name="firefoxbookmarks"></a>
-
-# 15\. Firefox bookmarks
+# Firefox bookmarks
 
 You will have to set firefox to import bookmarks in his html file
 book-marks.html.
@@ -1066,22 +942,16 @@ you to browse your bookmarks with helm.
  NOTE : Emacs server needs to be started in the running Emacs, see Emacs
 documentation.
 
-<a name="helmforbuffers"></a>
-
-# 16\. Helm for buffers
+# Helm for buffers
 
     M-x helm-buffers-list
 
-<a name="boringbuffers"></a>
-
-## 16.1\. Boring buffers
+## Boring buffers
 
 This will show you your buffer list without boring buffers, which are
 defined in `helm-c-boring-buffer-regexp`. Use customize as usual.
 
-<a name="searchbuffersbymajor-mode"></a>
-
-## 16.2\. Search buffers by major-mode
+## Search buffers by major-mode
 
 Once in the helm session, you can narrow your buffer list by
 `major-mode`, regexp as usual or both:
@@ -1117,9 +987,7 @@ buffers:
 
     Pattern: helm
 
-<a name="differentcolorsforbuffers"></a>
-
-## 16.3\. Different colors for buffers
+## Different colors for buffers
 
 -   If a buffer is modified, it will show up in orange.
 
@@ -1128,25 +996,19 @@ buffers:
 
 -   Non–buffer file, Directory and files have differents face.
 
-<a name="specialcommands"></a>
-
-# 17\. Special commands
+# Special commands
 
  Not complete.
 
-`C-c ?` will show you all commands available.
+`C-h m` will show you all commands available.
 
-<a name="helmresume"></a>
-
-# 18\. Helm Resume
+# Helm Resume
 
 You can resume an helm session at any moment.
 
 When called with a prefix arg allow choosing among different sessions.
 
-<a name="othertools"></a>
-
-# 19\. Other tools
+# Other tools
 
 In addition to the above, you will find a bunch of powerful tools that
 come with helm-config.el. Just browse the available helm commands with
@@ -1154,9 +1016,7 @@ come with helm-config.el. Just browse the available helm commands with
 
 Not complete.
 
-<a name="helmmode"></a>
-
-# 20\. Helm mode
+# Helm mode
 
  `helm-mode` will enable
 helm completion in all Emacs commands using `completing-read` or `read-file-name`.
@@ -1172,18 +1032,14 @@ Turn it on in `init.el` with:
 
     (helm-mode 1)
 
-<a name="customizehowhelm-modebehave"></a>
-
-## 20.1\. Customize how helm-mode behave
+## Customize how helm-mode behave
 
 You can disable or change the completion interface you want to use for a specific command by
 customizing `helm-completing-read-handlers-alist`.
 
 See C-h v `helm-completing-read-handlers-alist` for more infos.
 
-<a name="usehelm-modeandido-mode"></a>
-
-### 20.1.1\. Use helm-mode and ido-mode
+### Use helm-mode and ido-mode
 
 If you like ido for some commands and helm for other commands, you should not enable `ido-mode`,
 instead customize `helm-completing-read-handlers-alist`; For example, you want `ido-mode`
@@ -1209,50 +1065,47 @@ to use a native helm command which will be more featured, if this one is provide
 
 Not complete.
 
-<a name="helmeshellcompletion"></a>
+# Helm Eshell completion
 
-# 21\. Helm Eshell completion
-
-<a name="enablehelmpcomplete"></a>
-
-## 21.1\. Enable helm pcomplete
+## Enable helm pcomplete
 
 Of course pcomplete is already enabled in Eshell, but what we want here
 is to enable it with helm support.
  Enabling is easy, just add to `init.el`:
 
->     (add-hook 'eshell-mode-hook
->               #'(lambda ()
->                   (define-key eshell-mode-map
->                     [remap eshell-pcomplete]
->                     'helm-esh-pcomplete)))
+```emacs-lisp
+(add-hook 'eshell-mode-hook
+          (lambda ()
+            (define-key eshell-mode-map
+              [remap eshell-pcomplete]
+              'helm-esh-pcomplete)))
+```
 
 Now when hitting `TAB`, you should have helm pcompletion.
 
 <a name="fixcompletionaftersudo."></a>
 
-## 21.2\. Fix completion after SUDO.
+## 3.12\. Fix completion after SUDO.
 
 In eshell when you use sudo, there is no completion on the command you enter
 after sudo, this is true in shell also with or without helm.
 To fix this problem, you can define a `pcomplete/sudo`  function and put it in your configuration.
 
-    (defun pcomplete/sudo ()
-      (let ((prec (pcomplete-arg 'last -1)))
-        (cond ((string= "sudo" prec)
-               (while (pcomplete-here*
-                        (funcall pcomplete-command-completion-function)
-                        (pcomplete-arg 'last) t))))))
-
+```emacs-lisp
+(defun pcomplete/sudo ()
+  (let ((prec (pcomplete-arg 'last -1)))
+    (cond ((string= "sudo" prec)
+           (while (pcomplete-here*
+                   (funcall pcomplete-command-completion-function)
+                   (pcomplete-arg 'last) t))))))
+```
 
 However this an incomplete definition of `pcomplete/sudo` which will not work in some case
 without modifications to some emacs functions due to bugs unresolved in emacs, to fix this
 you can use my [pcomplete-extension](https://github.com/thierryvolpiatto/pcomplete-extension)
 which will provide more completions working well with helm like `apt-get` or `find`.
 
-<a name="writeyourownpcompletefunctions"></a>
-
-## 21.3\. Write your own pcomplete functions
+## Write your own pcomplete functions
 
 You can enhance Emacs pcomplete by writing your own pcomplete
 functions.
@@ -1262,71 +1115,69 @@ For more enhanced completions.
 
  Here an example with `find` command:
 
-    (defun pcomplete/find ()
-      (let ((prec (pcomplete-arg 'last -1)))
-        (cond ((and (pcomplete-match "^-" 'last)
-                    (string= "find" prec))
-               (pcomplete-opt "HLPDO"))
-              ((pcomplete-match "^-" 'last)
-               (while (pcomplete-here
-                       '("-amin" "-anewer" "-atime" "-cmin" "-cnewer" "-context"
-                         "-ctime" "-daystart" "-delete" "-depth" "-empty" "-exec"
-                         "-execdir" "-executable" "-false" "-fls" "-follow" "-fprint"
-                         "-fprint0" "-fprintf" "-fstype" "-gid" "-group"
-                         "-help" "-ignore_readdir_race" "-ilname" "-iname"
-                         "-inum" "-ipath" "-iregex" "-iwholename"
-                         "-links" "-lname" "-ls" "-maxdepth"
-                         "-mindepth" "-mmin" "-mount" "-mtime"
-                         "-name" "-newer" "-nogroup" "-noignore_readdir_race"
-                         "-noleaf" "-nouser" "-nowarn" "-ok"
-                         "-okdir" "-path" "-perm" "-print"
-                         "-print0" "-printf" "-prune" "-quit"
-                         "-readable" "-regex" "-regextype" "-samefile"
-                         "-size" "-true" "-type" "-uid"
-                         "-used" "-user" "-version" "-warn"
-                         "-wholename" "-writable" "-xdev" "-xtype"))))
-              ((string= "-type" prec)
-               (while (pcomplete-here (list "b" "c" "d" "p" "f" "l" "s" "D"))))
-              ((string= "-xtype" prec)
-               (while (pcomplete-here (list "b" "c" "d" "p" "f" "l" "s"))))
-              ((or (string= prec "-exec")
-                   (string= prec "-execdir"))
-               (while (pcomplete-here* (funcall pcomplete-command-completion-function)
-                                       (pcomplete-arg 'last) t))))
-        (while (pcomplete-here (pcomplete-entries) nil 'identity))))
+```emacs-lisp
+(defun pcomplete/find ()
+  (let ((prec (pcomplete-arg 'last -1)))
+    (cond ((and (pcomplete-match "^-" 'last)
+                (string= "find" prec))
+           (pcomplete-opt "HLPDO"))
+          ((pcomplete-match "^-" 'last)
+           (while (pcomplete-here
+                   '("-amin" "-anewer" "-atime" "-cmin" "-cnewer" "-context"
+                     "-ctime" "-daystart" "-delete" "-depth" "-empty" "-exec"
+                     "-execdir" "-executable" "-false" "-fls" "-follow" "-fprint"
+                     "-fprint0" "-fprintf" "-fstype" "-gid" "-group"
+                     "-help" "-ignore_readdir_race" "-ilname" "-iname"
+                     "-inum" "-ipath" "-iregex" "-iwholename"
+                     "-links" "-lname" "-ls" "-maxdepth"
+                     "-mindepth" "-mmin" "-mount" "-mtime"
+                     "-name" "-newer" "-nogroup" "-noignore_readdir_race"
+                     "-noleaf" "-nouser" "-nowarn" "-ok"
+                     "-okdir" "-path" "-perm" "-print"
+                     "-print0" "-printf" "-prune" "-quit"
+                     "-readable" "-regex" "-regextype" "-samefile"
+                     "-size" "-true" "-type" "-uid"
+                     "-used" "-user" "-version" "-warn"
+                     "-wholename" "-writable" "-xdev" "-xtype"))))
+          ((string= "-type" prec)
+           (while (pcomplete-here (list "b" "c" "d" "p" "f" "l" "s" "D"))))
+          ((string= "-xtype" prec)
+           (while (pcomplete-here (list "b" "c" "d" "p" "f" "l" "s"))))
+          ((or (string= prec "-exec")
+               (string= prec "-execdir"))
+           (while (pcomplete-here* (funcall pcomplete-command-completion-function)
+                                   (pcomplete-arg 'last) t))))
+    (while (pcomplete-here (pcomplete-entries) nil 'identity))))
+```
 
 <a name="enablehelmeshellhistory"></a>
 
-## 21.4\. Enable helm Eshell history
+## 3.13\. Enable helm Eshell history
 
 Add this to `init.el`
 
-     (add-hook 'eshell-mode-hook
-               #'(lambda ()
-                   (define-key eshell-mode-map
-                     (kbd "M-p")
-                     'helm-eshell-history)))
+```emacs-lisp
+(add-hook 'eshell-mode-hook
+          (lambda ()
+            (define-key eshell-mode-map
+              (kbd "M-p")
+              'helm-eshell-history)))
+```
 
-<a name="completioninemacsshell"></a>
-
-# 22\. Completion in emacs shell
+# Completion in emacs shell
 
 Completion in emacs `shell` is using `completion-at-point`, `helm-mode` provide completion for this
 starting from emacs-24.4 and is not available in emacs-24.3.
 Same as above, you should use [pcomplete-extension](https://github.com/thierryvolpiatto/pcomplete-extension)
 to have a better experience.
 
-<a name="usefulsextensions"></a>
-
-# 23\. Usefuls extensions
+# Usefuls extensions
 
 If you are using git, I suggest you use [helm-ls-git](https://github.com/emacs-helm/helm-ls-git)
 
 Not complete.
 
-<a name="thehelmworkflowwithfilesdirectoriesandbuffers"></a>
-
-# 24\. The Helm workflow with files, directories and buffers
+# The Helm workflow with files, directories and buffers
 
 Old helm users were used to throw many sources in one buffer (e.g helm-mini, helm-for-files)
 and just type in pattern to find their files, and use dired to open their directories.
@@ -1353,13 +1204,9 @@ with `C-x b`.
 The history of your directories from `helm-find-files` is accessed with `M-p` and the full history of files (`file-name-history`) is
 accessed via `C-c h`.
 
-<a name="developpingusinghelmframework"></a>
+# Developping using helm framework
 
-# 25\. Developping using helm framework
-
-<a name="conventions"></a>
-
-## 25.1\. Conventions
+## Conventions
 
 - Class names: It is the mess actually. TODO make a convention for these names.
 
@@ -1369,15 +1216,11 @@ accessed via `C-c h`.
   And bind it in your source with the `helm-message` slot, it will appear when you use `C-h m` or `C-c ?`.
 
 
-<a name="writingyourownhelmcommands"></a>
-
-## 25.2\. Writing your own helm commands
+## Writing your own helm commands
 
 You create helm command like any command in Emacs, and you invoke in this function `helm`.
 
-<a name="callinghelm"></a>
-
-## 25.3\. Calling helm
+## Calling helm
 
 The function `helm` have to be called with several keywords args the mandatory one being `:sources`,
 the other important one (even if not mandatory) is `:buffer` because it will help `helm-resume` to retrieve your
@@ -1397,10 +1240,12 @@ e.g
 
 Example:
 
-    (defun my-first-helm-command ()
-      (interactive)
-      (helm :sources 'my-source
-            :buffer "*helm my command*"))
+```emacs-lisp
+(defun my-first-helm-command ()
+  (interactive)
+  (helm :sources 'my-source
+        :buffer "*helm my command*"))
+```
 
 The name of the buffer should be prefixed this helm, again it is not mandatory but it will allow hiding
 this buffer in buffer list among other things.
@@ -1409,7 +1254,7 @@ A convention is to name your sources if needed with the prefix `helm-source`.
 
 <a name="buildingsources"></a>
 
-## 25.4\. Building sources
+## 3.14\. Building sources
 
 The old way to build source was creating an alist with diverse attribute.
 
@@ -1427,57 +1272,49 @@ You will find several methods to distribute you candidates, the main ones are:
 
 <a name="creatingasourceusingthe`helm-source-sync`class"></a>
 
-### 25.4.1\. Creating a source using the `helm-source-sync` class
+### 3.14.1\. Creating a source using the `helm-source-sync` class
 
-     (helm-build-sync-source "test"
-       :candidates '(a b c d e))
+```emacs-lisp
+(helm-build-sync-source "test"
+  :candidates '(a b c d e))
 
-     (helm :sources (helm-build-sync-source "test"
-                      :candidates '(a b c d e))
-           :buffer "*helm test*")
+(helm :sources (helm-build-sync-source "test"
+                 :candidates '(a b c d e))
+      :buffer "*helm test*")
+```
 
+### Creating a source using the `helm-source-in-buffer` class
 
-<a name="creatingasourceusingthe`helm-source-in-buffer`class"></a>
+```emacs-lisp
+(helm-build-in-buffer-source "test1"
+  :data '(a b c d e))
 
-### 25.4.2\. Creating a source using the `helm-source-in-buffer` class
-
-     (helm-build-in-buffer-source "test1"
-       :data '(a b c d e))
-
-     (helm :sources (helm-build-in-buffer-source "test1"
-                      :data '(a b c d e))
-           :buffer "*helm test1*")
-
+(helm :sources (helm-build-in-buffer-source "test1"
+                 :data '(a b c d e))
+      :buffer "*helm test1*")
+```
 
 <a name="creatingasourceusingthe`helm-source-async`class"></a>
 
-### 25.4.3\. Creating a source using the `helm-source-async` class
+### 3.14.2\. Creating a source using the `helm-source-async` class
 
-     (helm :sources (helm-build-async-source "test2"
-                      :candidates-process
-                      (lambda ()
-                        (start-process "echo" nil "echo" "a\nb\nc\nd\ne")))
-           :buffer "*helm test2*")
+```emacs-lisp
+(helm :sources (helm-build-async-source "test2"
+                 :candidates-process
+                 (lambda ()
+                   (start-process "echo" nil "echo" "a\nb\nc\nd\ne")))
+      :buffer "*helm test2*")
+```
 
-<a name="createyourownclassinheritingfromoneofthemainclasses"></a>
+### Create your own class inheriting from one of the main classes
 
-### 25.4.4\. Create your own class inheriting from one of the main classes
+### Create your own class and Inherit from one of helm-type classes
 
-<a name="createyourownclassandinheritfromoneofhelm-typeclasses"></a>
+### Write your own helm-type class
 
-### 25.4.5\. Create your own class and Inherit from one of helm-type classes
+### Create your source from your own class
 
-<a name="writeyourownhelm-typeclass"></a>
-
-### 25.4.6\. Write your own helm-type class
-
-<a name="createyoursourcefromyourownclass"></a>
-
-### 25.4.7\. Create your source from your own class
-
-<a name="usefulslinks"></a>
-
-# 26\. Usefuls links
+# Usefuls links
 
 You can have infos about helm on Github.
  <https://github.com/emacs-helm/helm>
@@ -1502,12 +1339,8 @@ Or at gmane: [gmane.emacs.helm.user](http://dir.gmane.org/gmane.emacs.helm.user)
 [mental2]: https://github.com/emacs-helm/helm/issues/222
 [mental3]: https://groups.google.com/forum/#!topic/emacs-helm/zaBbg2tFAuM
 
-<a name="faq"></a>
-
-# 27\. FAQ
-<a name="ihaveupdatedfrommelpaandihaveerrors"></a>
-
-## 27.1\. I have updated from melpa and I have errors
+# FAQ
+## I have updated from melpa and I have errors
 
 Normally since helm, when installed from (m)elpa force dependency to
 [Async](https://github.com/jwiegley/emacs-async) you should not have this problem
@@ -1533,37 +1366,27 @@ _Note:_ [emacs-async](https://github.com/jwiegley/emacs-async) is available as "
 _Note:_ Async compilation of packages can be disabled per package or globally in async-bytecomp.el.
 If you do so, don't complain if you have errors after upgrading helm or helm modules.
 
-<a name="ihavewarningswhencompilingfromemacs-24.3.1"></a>
-
-## 27.2\. I have warnings when compiling from emacs-24.3.1
+## I have warnings when compiling from emacs-24.3.1
 
 Helm have no warning when compiling with >=emacs-24.4, but when compiling
 with 24.3 you may have many warnings (due to bugs in emacs itself relative
 to lexical-binding and eieio), don't be afraid, just ignore them ;-).
 
-<a name="voidfunctionfunction-put"></a>
-
-## 27.3\. Void function function-put
+## Void function function-put
 
 Bad installation of helm, please reinstall, See [Here](https://github.com/emacs-helm/helm/wiki#ihaveupdatedfrommelpaandihaveerrors) how to do.
 
-<a name="ihaveanerrormessagewhenstartinghelm-m-xwithaprefixarg"></a>
-
-## 27.4\. I have an error message when starting helm-M-x with a prefix arg
+## I have an error message when starting helm-M-x with a prefix arg
 
 Please pass your prefix args AFTER starting helm-M-x.
-Read the embeded documentation for more infos (C-c ?).
+Read the embeded documentation for more infos (C-h m).
 
-<a name="icannotexitwithemptystringincompleting-read's"></a>
-
-## 27.5\. I cannot exit with empty string in completing-read's
+## I cannot exit with empty string in completing-read's
 
 The answer is in your mode-line:
 `C-RET` or `M-RET`.
 
-<a name="iwanttomodifysourceattributesbutsourceisnile.ghelm-occur"></a>
-
-## 27.6\. I want to modify source attributes but source is nil e.g helm-occur
+## I want to modify source attributes but source is nil e.g helm-occur
 
 If the source is `nil`, it is probably setup when command starts, and probably
 it is defined using new `helm-make-source` with its own class.
@@ -1585,6 +1408,7 @@ or
 (defmethod helm-setup-user-source ((source helm-source-multi-occur))
   (oset source :follow 1))
 ```
+
 You can also setup the source yourself:
 
 ```emacs-lisp
@@ -1596,7 +1420,9 @@ You can also setup the source yourself:
 _Note:_ Don't define a new `defmethod` `helm-setup-user-source` with generic classes as specified above.
 
 
-## I can't find help or documentation for helm
+<a name="ican'tfindhelpordocumentationforhelm"></a>
 
-In each helm session you will find help with `C-c ?`, it is notified in your `mode-line`.
+## 3.15\. I can't find help or documentation for helm
+
+In each helm session you will find help with `C-h m`, it is notified in your `mode-line`.
 All these help pages are regrouped in a org file generated by the command `helm-documentation`.

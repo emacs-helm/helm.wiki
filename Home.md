@@ -1,10 +1,9 @@
 <h1>Welcome to the Emacs-helm wiki!</h1>
 
 <!-- markdown-toc start - Don't edit this section. Run M-x markdown-toc-generate-toc again -->
-
 **Table of Contents**
 
-- [Wiki maintainer instructions](#wiki-maintainer-instructions)
+- [Helm wiki maintainer instructions](#helm-wiki-maintainer-instructions)
 - [Install](#install)
 - [Emacs completion vs Helm](#emacs-completion-vs-helm)
     - [Emacs default completion is **minibuffer centric**](#emacs-default-completion-is-minibuffer-centric)

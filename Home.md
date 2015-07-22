@@ -1,6 +1,7 @@
 <h1>Welcome to the Emacs-helm wiki!</h1>
 
 <!-- markdown-toc start - Don't edit this section. Run M-x markdown-toc-generate-toc again -->
+
 **Table of Contents**
 
 - [Wiki maintainer instructions](#wiki-maintainer-instructions)
@@ -103,6 +104,7 @@
     - [I can't find help or documentation for helm](#i-cant-find-help-or-documentation-for-helm)
 
 <!-- markdown-toc end -->
+
 
 # Wiki maintainer instructions
 

@@ -101,6 +101,7 @@
     - [I cannot exit with empty string in completing-read's](#i-cannot-exit-with-empty-string-in-completing-reads)
     - [I want to modify source attributes but source is nil e.g helm-occur](#i-want-to-modify-source-attributes-but-source-is-nil-eg-helm-occur)
     - [I can't find help or documentation for helm](#i-cant-find-help-or-documentation-for-helm)
+    - [Debugger entered--Lisp error: `(void-variable \.\.\.)`](#debugger-entered--lisp-error-void-variable-)
 
 <!-- markdown-toc end -->
 

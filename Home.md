@@ -2,9 +2,9 @@
 ===============================
 
 <!-- markdown-toc start - Don't edit this section. Run M-x markdown-toc-generate-toc again -->
-
 **Table of Contents**
 
+- [#Welcome to the Emacs-helm wiki!](#welcome-to-the-emacs-helm-wiki)
 - [Wiki maintainer instructions](#wiki-maintainer-instructions)
 - [Install](#install)
 - [Emacs completion vs Helm](#emacs-completion-vs-helm)

@@ -108,7 +108,7 @@
 
 # Wiki maintainer instructions
 
-1. Checkout wiki repo [Here](https://github.com/emacs-helm/helm.wiki.git)
+1. Checkout wiki repo at https://github.com/emacs-helm/helm.wiki.git
 2. Get markdown-toc package
 3. Edit wiki.
 4. Run M-x `markdown-toc-generate-toc` inside its section

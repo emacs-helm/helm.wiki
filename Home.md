@@ -106,7 +106,7 @@
 <!-- markdown-toc end -->
 
 
-# Wiki maintainer instructions
+# Helm wiki maintainer instructions
 
 1. Checkout wiki repo at https://github.com/emacs-helm/helm.wiki.git
 2. Get markdown-toc package

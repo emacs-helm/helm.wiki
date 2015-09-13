@@ -1075,10 +1075,10 @@ is to enable it with helm support.
 
 ```emacs-lisp
 (add-hook 'eshell-mode-hook
-          (lambda ()
-            (define-key eshell-mode-map
-              [remap eshell-pcomplete]
-              'helm-esh-pcomplete)))
+          #'(lambda ()
+              (eshell-cmpl-initialize)
+              (define-key eshell-mode-map [remap pcomplete] 'helm-esh-pcomplete)
+              (define-key eshell-mode-map (kbd "M-p") 'helm-eshell-history)))
 ```
 
 Now when hitting `TAB`, you should have helm pcompletion.

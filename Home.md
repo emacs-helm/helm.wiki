@@ -1369,7 +1369,8 @@ Bad installation of helm, please reinstall, See [Here](https://github.com/emacs-
 ## I have an error message when starting helm-M-x with a prefix arg
 
 Please pass your prefix args AFTER starting helm-M-x.
-Read the embeded documentation for more infos (C-h m).
+Read the embeded documentation for more infos (C-h m). 
+See also above for "Helm M-x".
 
 ## I cannot exit with empty string in completing-read's
 

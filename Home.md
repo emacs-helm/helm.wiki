@@ -753,7 +753,7 @@ Features:
 
 -   Smart sorting.
 
-_NOTE:_Prefix args passed before calling `helm-M-x` have no effects.
+_NOTE:_ Prefix args passed before calling `helm-M-x` have no effects.
 Passing the prefix args AFTER calling `helm-M-x` allow you to read the documentation
 of the command you want to run and know exactly what effect they have.
 

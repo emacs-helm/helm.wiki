@@ -757,6 +757,10 @@ _NOTE:_Prefix args passed before calling `helm-M-x` have no effects.
 Passing the prefix args AFTER calling `helm-M-x` allow you to read the documentation
 of the command you want to run and know exactly what effect they have.
 
+How do you select a command without executing it, so that you can pass a prefix to it? Once
+you have narrowed it down from the list of candidates, type `C-c C-y` on the highlighted command, so that the command is placed in the minibuffer, and now use the prefix you want (e.g., `M-9` or `C-u` or whatever). (That you can use `C-c C-y` is something you find if you do `C-h m` after `helm-M-x`).
+
+
 # Helm regexp
 
  This is a replacement of regexp-builder. The groups
@@ -1385,7 +1389,8 @@ Bad installation of helm, please reinstall, See [Here](https://github.com/emacs-
 ## I have an error message when starting helm-M-x with a prefix arg
 
 Please pass your prefix args AFTER starting helm-M-x.
-Read the embeded documentation for more infos (C-h m).
+Read the embeded documentation for more infos (C-h m). 
+See also above for "Helm M-x".
 
 ## I cannot exit with empty string in completing-read's
 

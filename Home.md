@@ -1,5 +1,3 @@
-<h1>Welcome to the Emacs-helm wiki!</h1>
-
 <!-- markdown-toc start - Don't edit this section. Run M-x markdown-toc-generate-toc again -->
 **Table of Contents**
 
@@ -66,6 +64,7 @@
     - [Boring buffers](#boring-buffers)
     - [Search buffers by major-mode](#search-buffers-by-major-mode)
     - [Different colors for buffers](#different-colors-for-buffers)
+- [Use migemo in helm](#use-migemo-in-helm)
 - [Special commands](#special-commands)
 - [Helm Resume](#helm-resume)
 - [Other tools](#other-tools)
@@ -104,6 +103,8 @@
     - [Debugger entered--Lisp error: `(void-variable \.\.\.)`](#debugger-entered--lisp-error-void-variable-)
 
 <!-- markdown-toc end -->
+<h1>Welcome to the Emacs-helm wiki!</h1>
+
 
 
 # Helm wiki maintainer instructions
@@ -995,6 +996,25 @@ buffers:
     the back of Emacs, it will show up in red.
 
 -   Non–buffer file, Directory and files have differents face.
+
+# Use migemo in helm
+
+To use migemo in helm you have to install [migemo.el](https://github.com/emacs-jp/migemo)
+and ensure it is configured properly.
+Once done all you have to do is enable `helm-migemo-mode`.
+
+`helm-migemo-mode` will activate migemo support in the following features:
+
+  * kill ring
+  * (m)occur
+  * buffers
+  * helm-find-files (One space after a current path is needed to get candidates via migemo.)
+  * Files in current directory
+  * file name history (C-c h in helm-find-files)
+  * recentf
+  * minibuffer history
+  * bookmarks
+  * filtered bookmarks
 
 # Special commands
 

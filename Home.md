@@ -1020,6 +1020,13 @@ Once done all you have to do is enable `helm-migemo-mode`.
   * bookmarks
   * filtered bookmarks
 
+To enable migemo in your code, use the 'migemo' slot in your classes or
+with the diverses build functions for sources (helm-build-sync-source, etc...).
+Only sync-sources and in-buffer sources support migemo.
+
+NOTE: You will find in MELPA helm-migemo.el, this package is deprecated
+and not supported by helm, please do not use it.
+
 # Special commands
 
  Not complete.

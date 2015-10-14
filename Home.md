@@ -276,16 +276,16 @@ pattern you want to match:
 Example:
 
     Find Files or url: ~/
-    That show all ~/ directory.
+    Shows everything in ~/ directory.
 
     Find Files or url: ~/des
-    will show all what begin with "des"
+    Will show everything beginning with "des"
 
     Find Files or url: ~/ esk
-    (Notice the space after ~/) will show all what contain esk.
+    (Notice the space after ~/) will show everything containing esk.
 
     Find Files or url: ~/ el$
-    Will show all what finish with el
+    Will show everything ending with el
 
 
 Inside the `helm-find-files` buffer, you can move your selected row up

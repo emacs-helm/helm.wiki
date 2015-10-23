@@ -179,7 +179,7 @@ with `<C-n>` and hit `<enter>` to select it.
 
 # Debugging
 
-If you experiment problems with helm, be sure to reproduce the problem starting with `emacs -Q`
+If you experience problems with helm, be sure to reproduce the problem starting with `emacs -Q`
 and then installing Helm as described in the Install section.
 You can also run `emacs-helm.sh` directly if supported by your system.
 

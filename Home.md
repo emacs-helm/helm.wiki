@@ -217,15 +217,13 @@ while in helm session will show you all other bindings.
 ## Yanking text
 
 To yank the symbol at point from `helm-current-buffer` (i.e. buffer where a
-helm command originated):
+helm command originated) to minibuffer:
 
         M-n
 
-Alternatively, customize `helm-yank-symbol-first` to enable
+To append the next word at point from `helm-current-buffer` to minibuffer:
 
         C-w
-
-to always yank the whole symbol on first invocation.
 
 # Overview of preconfigured helm commands
 

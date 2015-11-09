@@ -79,7 +79,7 @@
 - [Completion in emacs shell](#completion-in-emacs-shell)
 - [Usefuls extensions](#usefuls-extensions)
 - [The Helm workflow with files, directories and buffers](#the-helm-workflow-with-files-directories-and-buffers)
-- [Developping using helm framework](#developping-using-helm-framework)
+- [Developing using helm framework](#developing-using-helm-framework)
     - [Conventions](#conventions)
     - [Writing your own helm commands](#writing-your-own-helm-commands)
     - [Calling helm](#calling-helm)
@@ -1229,7 +1229,7 @@ with `C-x b`.
 The history of your directories from `helm-find-files` is accessed with `M-p` and the full history of files (`file-name-history`) is
 accessed via `C-c h`.
 
-# Developping using helm framework
+# Developing using helm framework
 
 ## Conventions
 

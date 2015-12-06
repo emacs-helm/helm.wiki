@@ -34,6 +34,7 @@
     - [Browse archive with avfs](#browse-archive-with-avfs)
     - [Helm write buffer](#helm-write-buffer)
     - [Helm insert file](#helm-insert-file)
+- [Copying, deleting part of all minibuffer-contents](#copying-deleting-part-of-all-minibuffer-contents)
 - [Grep](#grep)
     - [Helm do grep](#helm-do-grep)
     - [Grep from helm-find-files](#grep-from-helm-find-files)
@@ -470,7 +471,7 @@ destination.
 
 Just mark some files, and
 hit rename files in the action menu. That will open a new
-helm-find-files where you can choose destination.
+`helm-read-file-name` where you can choose destination.
 
 ## Symlink Files
 
@@ -546,6 +547,16 @@ Emacs command with helm completion.
 
  That is a replacement of standard `insert-file`
 Emacs command with helm completion.
+
+# Copying, deleting part of all minibuffer-contents
+
+You can delete the minibuffer contents with `C-k` bound to `helm-delete-minibuffer-contents`
+You can customize how it behave with  `helm-delete-minibuffer-contents-from-point`, which when
+non-nil allow deleting from point to end of minibuffer instead of deleting the whole contents.
+
+If you want to copy the minibuffer contents, or parts of it (e.g while renaming a file) helm doesn't
+provide a way to mark/copy/kill a region in minibuffer, best is to use an external program for this, namely
+[zop-to-char](https://github.com/thierryvolpiatto/zop-to-char).
 
 # Grep
 

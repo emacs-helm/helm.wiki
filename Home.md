@@ -1040,7 +1040,7 @@ When called with a prefix arg allow choosing among different sessions.
 # Other tools
 
 In addition to the above, you will find a bunch of powerful tools that
-come with helm-config.el. Just browse the available helm commands with
+come with helm, just browse the available helm commands with
 `M-x` `helm-`.
 
 Not complete.
@@ -1051,7 +1051,25 @@ Not complete.
 helm completion in all Emacs commands using `completing-read` or `read-file-name`.
 
 Starting with emacs-24.4 `helm-mode` provide also completion with `completion-at-point`
-and `completing-read-multiple`.
+and `completing-read-multiple` by implementing a helm `completion-in-region-function`.
+
+What helm is providing for those native emacs commands is a generic helm function providing
+exactly the same feature emacs provides but with helm completion instead of the usual TAB completion
+provided by emacs. This generic helm completion have nothing to do with their counterparts provided
+natively by helm, e.g `execute-extended-command` vs `helm-M-x`, `find-file` vs `helm-find-files` etc...
+even if at first they may look similar. You have better time using and bounding these native helm commands
+when they are provided instead of using the generic ones.
+
+e.g:
+
+    (global-set-key (kbd "M-x")                          'undefined)
+    (global-set-key (kbd "M-x")                          'helm-M-x)
+    (define-key global-map [remap list-buffers]          'helm-buffers-list)
+    (define-key global-map [remap dabbrev-expand]        'helm-dabbrev)
+    (global-set-key (kbd "C-x r b")                      'helm-filtered-bookmarks)
+    (global-set-key (kbd "C-x C-f")                      'helm-find-files)
+
+etc...
 
  To use it:
 
@@ -1077,6 +1095,7 @@ for `find-file-read-only` and `helm-mode` for `find-file`:
 2) In customize-group `helm-mode` add to `helm-completing-read-handlers-alist`
 `find-file-read-only` as key and `ido` as value.
 In elisp it looks like this:
+
      (find-file-read-only . ido)
 
 That's it, now `find-file-read-only` is now using ido an `find-file` (because you did nothing)
@@ -1085,14 +1104,9 @@ is using `helm-mode`.
 Now you want `find-alternate-file` to not use ido and to not use helm, only the vanilla emacs
 completion:
 Add an entry to `helm-completing-read-handlers-alist` like this:
+
      (find-alternate-file . nil)
 
-_NOTE:_
-Even if `helm-mode` is enabling helm completion for most emacs commands, you have better time
-to use a native helm command which will be more featured, if this one is provided.
-(e.g use `helm-M-x` for `M-x` even if enabling `helm-mode` provide helm completion in regular emacs `M-x`.)
-
-Not complete.
 
 # Helm Eshell completion
 

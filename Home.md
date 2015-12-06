@@ -1064,8 +1064,6 @@ e.g:
 
     (global-set-key (kbd "M-x")                          'undefined)
     (global-set-key (kbd "M-x")                          'helm-M-x)
-    (define-key global-map [remap list-buffers]          'helm-buffers-list)
-    (define-key global-map [remap dabbrev-expand]        'helm-dabbrev)
     (global-set-key (kbd "C-x r b")                      'helm-filtered-bookmarks)
     (global-set-key (kbd "C-x C-f")                      'helm-find-files)
 

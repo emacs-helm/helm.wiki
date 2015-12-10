@@ -560,7 +560,7 @@ provide a way to mark/copy/kill a region in minibuffer, best is to use an extern
 
 # Grep
 
- We describe here helm-do-grep, an incremental grep. It is
+ We describe here helm grep, an incremental grep. It is
 really convenient as you can start a search just after finding the directories
 or files you want to search in. By the nature of incremental stuff, it
 is faster than original Emacs grep for searching.
@@ -600,10 +600,6 @@ This version should accept the `--exclude-dir` option.
          brew install homebrew/dupes/grep
 
     You should also set `helm-grep-default-command` to use `ggrep` instead of `grep`.
-
-## Helm do grep
-
- Start with M-x helm-do-grep bound to `helm-command-prefix-key` `M-g s` (A prefix arg will launch recursive grep).
 
 ## Grep from helm-find-files
 
@@ -650,12 +646,6 @@ extensions of the marked files except if those are one of
 directory where you want to search in, then hit TAB to open the action
 menu and choose grep with a prefix arg (i.e C-u RET).
 
-If you want to launch helm-do-grep recursively without starting `helm-find-files`, do:
-
-    C-u helm-command-prefix-key M-g s
-
-NOTE: If you forget to hit `C-u` before `M-g s` you can do it after file selection.
-
 You will be prompted for selecting in which category of files to search:
 Use the wilcard syntax like \*.el for example (search in only `.el`
 files).
@@ -664,6 +654,13 @@ By default, the extension of the file at point is used when the cursor
 is on a filename. If the cursor is at root of a directory, all the
 filename extensions found in the directory and not matching
 `grep-find-ignored-files` are inserted into the prompt.
+
+## Use AG, PT or helm-grep-do-git-grep for recursing
+
+Even if using helm grep recursively from `helm-find-files` is nice using [AG](https://github.com/ggreer/the_silver_searcher)
+, [PT](https://github.com/monochromegane/the_platinum_searcher), or git-grep when possible is much faster.
+helm provide `helm-do-grep-ag` (with ag or pt as backend), and `helm-grep-do-git-grep`, all launchable from
+`current-buffer` or from `helm-find-files`.
 
 ## Grep Using Wildcard
 

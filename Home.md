@@ -36,12 +36,12 @@
     - [Helm insert file](#helm-insert-file)
 - [Copying, deleting part of all minibuffer-contents](#copying-deleting-part-of-all-minibuffer-contents)
 - [Grep](#grep)
-    - [Helm do grep](#helm-do-grep)
     - [Grep from helm-find-files](#grep-from-helm-find-files)
     - [Grep One file](#grep-one-file)
     - [Grep Marked files](#grep-marked-files)
     - [Grep marked files from differents directories](#grep-marked-files-from-differents-directories)
     - [Grep Directory recursively](#grep-directory-recursively)
+    - [Use AG, PT or helm-grep-do-git-grep for recursing](#use-ag-pt-or-helm-grep-do-git-grep-for-recursing)
     - [Grep Using Wildcard](#grep-using-wildcard)
     - [Grep thing at point](#grep-thing-at-point)
     - [Grep persistent action](#grep-persistent-action)
@@ -102,6 +102,7 @@
     - [I want to modify source attributes but source is nil e.g helm-occur](#i-want-to-modify-source-attributes-but-source-is-nil-eg-helm-occur)
     - [I can't find help or documentation for helm](#i-cant-find-help-or-documentation-for-helm)
     - [Debugger entered--Lisp error: `(void-variable \.\.\.)`](#debugger-entered--lisp-error-void-variable-)
+    - [Grep and multi occur commands have been removed, why](#grep-and-multi-occur-commands-have-been-removed-why)
 
 <!-- markdown-toc end -->
 <h1>Welcome to the Emacs-helm wiki!</h1>

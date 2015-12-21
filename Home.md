@@ -1,110 +1,3 @@
-<!-- markdown-toc start - Don't edit this section. Run M-x markdown-toc-generate-toc again -->
-**Table of Contents**
-
-- [Helm wiki maintainer instructions](#helm-wiki-maintainer-instructions)
-- [Install](#install)
-- [Emacs completion vs Helm](#emacs-completion-vs-helm)
-    - [Emacs default completion is **minibuffer centric**](#emacs-default-completion-is-minibuffer-centric)
-    - [Helm is **completion window centric**](#helm-is-completion-window-centric)
-    - [The key implications of the helm "mental model"](#the-key-implications-of-the-helm-mental-model)
-- [Debugging](#debugging)
-- [General helm commands](#general-helm-commands)
-    - [Yanking text](#yanking-text)
-- [Overview of preconfigured helm commands](#overview-of-preconfigured-helm-commands)
-- [Helm Find Files](#helm-find-files)
-    - [Navigation](#navigation)
-    - [Jump with nth commands](#jump-with-nth-commands)
-    - [Helm find files action shortcuts](#helm-find-files-action-shortcuts)
-    - [Turn in image viewer](#turn-in-image-viewer)
-    - [Serial rename](#serial-rename)
-    - [Open Files Externally](#open-files-externally)
-    - [Eshell command on files](#eshell-command-on-files)
-    - [Why Eshell](#why-eshell)
-    - [Setup Aliases](#setup-aliases)
-    - [Problem starting Eshell](#problem-starting-eshell)
-    - [Copy Files](#copy-files)
-    - [Rename Files](#rename-files)
-    - [Symlink Files](#symlink-files)
-    - [Hardlink](#hardlink)
-    - [Follow file after action](#follow-file-after-action)
-    - [In Buffer File Completion](#in-buffer-file-completion)
-    - [Create Directory](#create-directory)
-    - [Ediff files](#ediff-files)
-    - [Ediff merge files](#ediff-merge-files)
-    - [Browse archive with avfs](#browse-archive-with-avfs)
-    - [Helm write buffer](#helm-write-buffer)
-    - [Helm insert file](#helm-insert-file)
-- [Copying, deleting part of all minibuffer-contents](#copying-deleting-part-of-all-minibuffer-contents)
-- [Grep](#grep)
-    - [Grep from helm-find-files](#grep-from-helm-find-files)
-    - [Grep One file](#grep-one-file)
-    - [Grep Marked files](#grep-marked-files)
-    - [Grep marked files from differents directories](#grep-marked-files-from-differents-directories)
-    - [Grep Directory recursively](#grep-directory-recursively)
-    - [Use AG, PT or helm-grep-do-git-grep for recursing](#use-ag-pt-or-helm-grep-do-git-grep-for-recursing)
-    - [Grep Using Wildcard](#grep-using-wildcard)
-    - [Grep thing at point](#grep-thing-at-point)
-    - [Grep persistent action](#grep-persistent-action)
-    - [Save grep session](#save-grep-session)
-    - [Highlighting grep matched results](#highlighting-grep-matched-results)
-- [Helm M-x](#helm-m-x)
-- [Helm regexp](#helm-regexp)
-- [Query replace regexp](#query-replace-regexp)
-    - [Save regexp as string](#save-regexp-as-string)
-- [Helm locate](#helm-locate)
-    - [Search files](#search-files)
-    - [Launch grep](#launch-grep)
-    - [Use a local locate DB](#use-a-local-locate-db)
-    - [Windows specificity](#windows-specificity)
-- [Helm findutils](#helm-findutils)
-- [Helm Etags](#helm-etags)
-    - [Create the tag file](#create-the-tag-file)
-    - [Start helm etags](#start-helm-etags)
-- [Firefox bookmarks](#firefox-bookmarks)
-- [Helm for buffers](#helm-for-buffers)
-    - [Boring buffers](#boring-buffers)
-    - [Search buffers by major-mode](#search-buffers-by-major-mode)
-    - [Different colors for buffers](#different-colors-for-buffers)
-- [Use migemo in helm](#use-migemo-in-helm)
-- [Special commands](#special-commands)
-- [Helm Resume](#helm-resume)
-- [Other tools](#other-tools)
-- [Helm mode](#helm-mode)
-    - [Customize how helm-mode behave](#customize-how-helm-mode-behave)
-        - [Use helm-mode and ido-mode](#use-helm-mode-and-ido-mode)
-- [Helm Eshell completion](#helm-eshell-completion)
-    - [Enable helm pcomplete](#enable-helm-pcomplete)
-    - [Fix completion after SUDO.](#fix-completion-after-sudo)
-    - [Write your own pcomplete functions](#write-your-own-pcomplete-functions)
-    - [Enable helm Eshell history](#enable-helm-eshell-history)
-- [Completion in emacs shell](#completion-in-emacs-shell)
-- [Usefuls extensions](#usefuls-extensions)
-- [The Helm workflow with files, directories and buffers](#the-helm-workflow-with-files-directories-and-buffers)
-- [Developing using helm framework](#developing-using-helm-framework)
-    - [Conventions](#conventions)
-    - [Writing your own helm commands](#writing-your-own-helm-commands)
-    - [Calling helm](#calling-helm)
-    - [Building sources](#building-sources)
-        - [Creating a source using the `helm-source-sync` class](#creating-a-source-using-the-helm-source-sync-class)
-        - [Creating a source using the `helm-source-in-buffer` class](#creating-a-source-using-the-helm-source-in-buffer-class)
-        - [Creating a source using the `helm-source-async` class](#creating-a-source-using-the-helm-source-async-class)
-        - [Create your own class inheriting from one of the main classes](#create-your-own-class-inheriting-from-one-of-the-main-classes)
-        - [Create your own class and Inherit from one of helm-type classes](#create-your-own-class-and-inherit-from-one-of-helm-type-classes)
-        - [Write your own helm-type class](#write-your-own-helm-type-class)
-        - [Create your source from your own class](#create-your-source-from-your-own-class)
-- [Usefuls links](#usefuls-links)
-- [FAQ](#faq)
-    - [I have updated from melpa and I have errors](#i-have-updated-from-melpa-and-i-have-errors)
-    - [I have warnings when compiling from emacs-24.3.1](#i-have-warnings-when-compiling-from-emacs-2431)
-    - [Void function function-put](#void-function-function-put)
-    - [I have an error message when starting helm-M-x with a prefix arg](#i-have-an-error-message-when-starting-helm-m-x-with-a-prefix-arg)
-    - [I cannot exit with empty string in completing-read's](#i-cannot-exit-with-empty-string-in-completing-reads)
-    - [I want to modify source attributes but source is nil e.g helm-occur](#i-want-to-modify-source-attributes-but-source-is-nil-eg-helm-occur)
-    - [I can't find help or documentation for helm](#i-cant-find-help-or-documentation-for-helm)
-    - [Debugger entered--Lisp error: `(void-variable \.\.\.)`](#debugger-entered--lisp-error-void-variable-)
-    - [Grep and multi occur commands have been removed, why](#grep-and-multi-occur-commands-have-been-removed-why)
-
-<!-- markdown-toc end -->
 <h1>Welcome to the Emacs-helm wiki!</h1>
 
 
@@ -867,6 +760,24 @@ So one would need to:
 
 I believe mingw itself wouldn't be required to be installed, but I might be mistaken.
 
+# Browse projects with helm
+
+Helm provide a command to browse your projects, namely `helm-browse-project`.
+It supports actually GIT, HG and SVN.
+You will have to install the following helm extensions:
+
+- [helm-ls-git](https://github.com/emacs-helm/helm-ls-git)
+- [helm-ls-hg](https://github.com/emacs-helm/helm-ls-hg)
+- [helm-ls-svn](http://melpa.org/#/helm-ls-svn)
+
+If your directory is not under version control, you can still use `helm-browse-project`
+with a prefix arg needed at first call to create recursively the file list of project and cache it.
+
+You can bookmark your directories with `C-x r m` from `helm-find-files`.
+
+Of course you can launch `helm-browse-project` from `helm-find-files` which allow browsing
+projects unrelated to your `current-buffer`.
+
 # Helm Etags
 
 ## Create the tag file
@@ -1219,9 +1130,149 @@ to have a better experience.
 
 # Usefuls extensions
 
-If you are using git, I suggest you use [helm-ls-git](https://github.com/emacs-helm/helm-ls-git)
+You will find many helm extensions available from MELPA, many are providing features already
+implemented in helm itself, so before installing helm extensions, be sure feature is not already
+implemented in helm.
+Helm extensions provided in emacs-helm organization are generally well maintained and following
+the helm development.
 
-Not complete.
+# Interaction of helm with other emacs extensions
+
+## linum-relative
+
+You can use linum-relative in helm by enabling it with following code:
+
+```elisp
+(defun helm--turn-on-linum-relative ()
+  (with-helm-buffer (linum-relative-mode 1)))
+
+(define-minor-mode helm-linum-relative-mode
+    "Turn on `linum-relative-mode' in helm."
+  :group 'helm
+  (if helm-linum-relative-mode
+      (progn
+        (add-hook 'helm-move-selection-after-hook 'linum-relative-for-helm)
+        (add-hook 'helm-after-initialize-hook 'helm--turn-on-linum-relative)
+        (add-hook 'helm-after-preselection-hook 'linum-relative-for-helm))
+      (remove-hook 'helm-move-selection-after-hook 'linum-relative-for-helm)
+      (remove-hook 'helm-after-initialize-hook 'helm--turn-on-linum-relative)
+      (remove-hook 'helm-after-preselection-hook 'linum-relative-for-helm)))
+
+```
+
+Once the mode enabled with `(helm-linum-relative-mode 1)` you will see the relative candidates numbers
+in your helm buffers, you can jump to the nine numbered candidates before or after current selection 
+(the line highlighted in your helm buffer) by using `C-x <n>` for the ones before selection and `C-c <n>` for the ones after.
+<!-- markdown-toc start - Don't edit this section. Run M-x markdown-toc-generate-toc again -->
+**Table of Contents**
+
+- [Helm wiki maintainer instructions](#helm-wiki-maintainer-instructions)
+- [Install](#install)
+- [Emacs completion vs Helm](#emacs-completion-vs-helm)
+    - [Emacs default completion is **minibuffer centric**](#emacs-default-completion-is-minibuffer-centric)
+    - [Helm is **completion window centric**](#helm-is-completion-window-centric)
+    - [The key implications of the helm "mental model"](#the-key-implications-of-the-helm-mental-model)
+- [Debugging](#debugging)
+- [General helm commands](#general-helm-commands)
+    - [Yanking text](#yanking-text)
+- [Overview of preconfigured helm commands](#overview-of-preconfigured-helm-commands)
+- [Helm Find Files](#helm-find-files)
+    - [Navigation](#navigation)
+    - [Jump with nth commands](#jump-with-nth-commands)
+    - [Helm find files action shortcuts](#helm-find-files-action-shortcuts)
+    - [Turn in image viewer](#turn-in-image-viewer)
+    - [Serial rename](#serial-rename)
+    - [Open Files Externally](#open-files-externally)
+    - [Eshell command on files](#eshell-command-on-files)
+    - [Why Eshell](#why-eshell)
+    - [Setup Aliases](#setup-aliases)
+    - [Problem starting Eshell](#problem-starting-eshell)
+    - [Copy Files](#copy-files)
+    - [Rename Files](#rename-files)
+    - [Symlink Files](#symlink-files)
+    - [Hardlink](#hardlink)
+    - [Follow file after action](#follow-file-after-action)
+    - [In Buffer File Completion](#in-buffer-file-completion)
+    - [Create Directory](#create-directory)
+    - [Ediff files](#ediff-files)
+    - [Ediff merge files](#ediff-merge-files)
+    - [Browse archive with avfs](#browse-archive-with-avfs)
+    - [Helm write buffer](#helm-write-buffer)
+    - [Helm insert file](#helm-insert-file)
+- [Copying, deleting part of all minibuffer-contents](#copying-deleting-part-of-all-minibuffer-contents)
+- [Grep](#grep)
+    - [Grep from helm-find-files](#grep-from-helm-find-files)
+    - [Grep One file](#grep-one-file)
+    - [Grep Marked files](#grep-marked-files)
+    - [Grep marked files from differents directories](#grep-marked-files-from-differents-directories)
+    - [Grep Directory recursively](#grep-directory-recursively)
+    - [Use AG, PT or helm-grep-do-git-grep for recursing](#use-ag-pt-or-helm-grep-do-git-grep-for-recursing)
+    - [Grep Using Wildcard](#grep-using-wildcard)
+    - [Grep thing at point](#grep-thing-at-point)
+    - [Grep persistent action](#grep-persistent-action)
+    - [Save grep session](#save-grep-session)
+    - [Highlighting grep matched results](#highlighting-grep-matched-results)
+- [Helm M-x](#helm-m-x)
+- [Helm regexp](#helm-regexp)
+- [Query replace regexp](#query-replace-regexp)
+    - [Save regexp as string](#save-regexp-as-string)
+- [Helm locate](#helm-locate)
+    - [Search files](#search-files)
+    - [Launch grep](#launch-grep)
+    - [Use a local locate DB](#use-a-local-locate-db)
+    - [Windows specificity](#windows-specificity)
+- [Helm findutils](#helm-findutils)
+- [Browse projects with helm](#browse-projects-with-helm)
+- [Helm Etags](#helm-etags)
+    - [Create the tag file](#create-the-tag-file)
+    - [Start helm etags](#start-helm-etags)
+- [Firefox bookmarks](#firefox-bookmarks)
+- [Helm for buffers](#helm-for-buffers)
+    - [Boring buffers](#boring-buffers)
+    - [Search buffers by major-mode](#search-buffers-by-major-mode)
+    - [Different colors for buffers](#different-colors-for-buffers)
+- [Use migemo in helm](#use-migemo-in-helm)
+- [Special commands](#special-commands)
+- [Helm Resume](#helm-resume)
+- [Other tools](#other-tools)
+- [Helm mode](#helm-mode)
+    - [Customize how helm-mode behave](#customize-how-helm-mode-behave)
+        - [Use helm-mode and ido-mode](#use-helm-mode-and-ido-mode)
+- [Helm Eshell completion](#helm-eshell-completion)
+    - [Enable helm pcomplete](#enable-helm-pcomplete)
+    - [Fix completion after SUDO.](#fix-completion-after-sudo)
+    - [Write your own pcomplete functions](#write-your-own-pcomplete-functions)
+    - [Enable helm Eshell history](#enable-helm-eshell-history)
+- [Completion in emacs shell](#completion-in-emacs-shell)
+- [Usefuls extensions](#usefuls-extensions)
+- [Interaction of helm with other emacs extensions](#interaction-of-helm-with-other-emacs-extensions)
+    - [linum-relative](#linum-relative)
+- [The Helm workflow with files, directories and buffers](#the-helm-workflow-with-files-directories-and-buffers)
+- [Developing using helm framework](#developing-using-helm-framework)
+    - [Conventions](#conventions)
+    - [Writing your own helm commands](#writing-your-own-helm-commands)
+    - [Calling helm](#calling-helm)
+    - [Building sources](#building-sources)
+        - [Creating a source using the `helm-source-sync` class](#creating-a-source-using-the-helm-source-sync-class)
+        - [Creating a source using the `helm-source-in-buffer` class](#creating-a-source-using-the-helm-source-in-buffer-class)
+        - [Creating a source using the `helm-source-async` class](#creating-a-source-using-the-helm-source-async-class)
+        - [Create your own class inheriting from one of the main classes](#create-your-own-class-inheriting-from-one-of-the-main-classes)
+        - [Create your own class and Inherit from one of helm-type classes](#create-your-own-class-and-inherit-from-one-of-helm-type-classes)
+        - [Write your own helm-type class](#write-your-own-helm-type-class)
+        - [Create your source from your own class](#create-your-source-from-your-own-class)
+- [Usefuls links](#usefuls-links)
+- [FAQ](#faq)
+    - [I have updated from melpa and I have errors](#i-have-updated-from-melpa-and-i-have-errors)
+    - [I have warnings when compiling from emacs-24.3.1](#i-have-warnings-when-compiling-from-emacs-2431)
+    - [Void function function-put](#void-function-function-put)
+    - [I have an error message when starting helm-M-x with a prefix arg](#i-have-an-error-message-when-starting-helm-m-x-with-a-prefix-arg)
+    - [I cannot exit with empty string in completing-read's](#i-cannot-exit-with-empty-string-in-completing-reads)
+    - [I want to modify source attributes but source is nil e.g helm-occur](#i-want-to-modify-source-attributes-but-source-is-nil-eg-helm-occur)
+    - [I can't find help or documentation for helm](#i-cant-find-help-or-documentation-for-helm)
+    - [Debugger entered--Lisp error: `(void-variable \.\.\.)`](#debugger-entered--lisp-error-void-variable-)
+    - [Grep and multi occur commands have been removed, why](#grep-and-multi-occur-commands-have-been-removed-why)
+
+<!-- markdown-toc end -->
 
 # The Helm workflow with files, directories and buffers
 

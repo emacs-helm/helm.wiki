@@ -795,6 +795,15 @@ further use in lisp code, with backslash duplicated.
 your system. Most GNU/Linux distros come with locate included, you update
 or create the database with `updatedb` command.
 
+## Configure
+
+You can configure the `helm-locate-command` depending on which locate version you use.
+Our default setting work on most locate versions and variants, however on most recents
+versions you may want to use multi matching with the "--regex" option not available
+on old versions:
+
+    (setq helm-locate-command "locate %s -e -A --regex %s")
+
 ## Search files
 
 To use, just launch

@@ -1,4 +1,4 @@
-* Developing with the Helm framework					:TOC:
+* Developing with the Helm Framework					:TOC:
    - [[#introduction][Introduction]]
    - [[#creating-a-helm-buffer][Creating a Helm buffer]]
    - [[#creating-a-source][Creating a Source]]

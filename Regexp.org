@@ -3,7 +3,7 @@ The ~helm-regexp~ command is Helm's version of the built-in RE-Builder (~re-buil
 By default, ~helm-regexp~ is bound to ~<helm-prefix> r~; it can also be found in the menu bar under Tools > Helm > Tools > Regexp handler.
 
 ** Features
-~helm-regexp~ has several features. A comparison with ~re-builder~ is provided to highlight differences between the two.
+~helm-regexp~ has several features. A comparison with ~re-builder~ highlights differences between the two.
 
 | helm-regexp                         | re-builder                          |
 |-------------------------------------+-------------------------------------|

@@ -98,7 +98,7 @@ For consistency, prefix your source names with =helm-source-= (e.g. ~helm-source
                    :candidates-process
                    (lambda ()
                      (start-process "echo" nil "echo" "a\nb\nc\nd\ne")))
-        :buffer "*helm source async*")
+        :buffer "*helm async source*")
 #+END_SRC
 
 *** Help

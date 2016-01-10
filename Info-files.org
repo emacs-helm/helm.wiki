@@ -1,5 +1,3 @@
-* Info Files with Helm
-
 Helm provides a convenient interface to [[http://www.gnu.org/software/texinfo/manual/info/info.html][GNU Info]] files on your system. There are two main Info-related commands for Helm:
 
 - ~helm-info~

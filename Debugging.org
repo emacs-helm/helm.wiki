@@ -1,0 +1,3 @@
+If you experience problems with Helm, be sure to reproduce the problem starting with =emacs -Q= and then installing Helm as described in the Install section. 
+
+You can also run =emacs-helm.sh= directly if it is supported by your system.

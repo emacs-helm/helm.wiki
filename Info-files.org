@@ -11,7 +11,7 @@ The ~helm-info~ command brings up a list of all Info files that Helm could find 
 
 Helm finds Info files on your system by looking in the directories specified in ~Info-directory-list~. You can add more Info files by customizing ~helm-default-info-index-list~.
 
-*** Tips ***
+*** Tips
 
 -  Use the ~info~ command (which is built-in) to jump back to the Info file you were just visiting.
 

@@ -16,7 +16,7 @@ Helm finds Info files on your system by looking in the directories specified in 
 ** helm-info-at-point
 The ~helm-info-at-point~ command searches for the symbol at point in the Helm sources specified in the customizable variable ~helm-info-default-sources~, and jumps to the location in the Info file if found.
 
-The default sources used are:
+The default sources are:
 
 - [[GNU%20Emacs%20Lisp%20Reference%20Manual][GNU Emacs Lisp Reference]] manual
 - [[http://www.gnu.org/software/emacs/manual/html_mono/cl.html][GNU Emacs Common Lisp Emulation]] manual

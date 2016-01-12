@@ -13,7 +13,6 @@
     - [Yanking text](#yanking-text)
 - [Overview of preconfigured helm commands](#overview-of-preconfigured-helm-commands)
 - [Copying, deleting part of all minibuffer-contents](#copying-deleting-part-of-all-minibuffer-contents)
-- [Browse projects with helm](#browse-projects-with-helm)
 - [Helm for buffers](#helm-for-buffers)
     - [Boring buffers](#boring-buffers)
     - [Search buffers by major-mode](#search-buffers-by-major-mode)
@@ -171,24 +170,6 @@ non-nil allow deleting from point to end of minibuffer instead of deleting the w
 If you want to copy the minibuffer contents, or parts of it (e.g while renaming a file) helm doesn't
 provide a way to mark/copy/kill a region in minibuffer, best is to use an external program for this, namely
 [zop-to-char](https://github.com/thierryvolpiatto/zop-to-char).
-
-# Browse projects with helm
-
-Helm provide a command to browse your projects, namely `helm-browse-project`.
-It supports actually GIT, HG and SVN.
-You will have to install the following helm extensions:
-
-- [helm-ls-git](https://github.com/emacs-helm/helm-ls-git)
-- [helm-ls-hg](https://github.com/emacs-helm/helm-ls-hg)
-- [helm-ls-svn](http://melpa.org/#/helm-ls-svn)
-
-If your directory is not under version control, you can still use `helm-browse-project`
-with a prefix arg needed at first call to create recursively the file list of project and cache it.
-
-You can bookmark your directories with `C-x r m` from `helm-find-files`.
-
-Of course you can launch `helm-browse-project` from `helm-find-files` which allow browsing
-projects unrelated to your `current-buffer`.
 
 # Helm for buffers
 

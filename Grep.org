@@ -4,9 +4,9 @@ Features include:
 
 - Incremental
 - Recursive
-- Faster than Emacs =grep=
 - Supports wildcards 
 - Respects ~grep-fine-ignored-files~ and ~grep-find-ignored-directories~ variables
+- Faster than Emacs =grep=
 
 ** Usage
 
@@ -41,6 +41,16 @@ Persistent action in a Helm =grep= buffer (=C-z=) will bring up the buffer corre
 =C-u C-z= will record the location in the mark ring. If you want to come back later to the grepped location, there is no need to grep again; you can find the locations in the mark ring.
 
 Accessing the mark ring in Emacs is very inconvenient. Fortunately, the ~helm-all-mark-rings~ command (in the menu, Tools > Helm > Tools > Browse Mark Ring) brings up a list of all mark rings, both local and global.
+
+*** Save session
+
+If you want to save the results of your =grep= session, doing =C-x C-s= will save your =grep= results in a =helm-grep-mode= buffer.
+
+*Tip*:
+- You can save multiple Helm =grep= buffers with different names. 
+- If you haven't saved your =grep= session in a named buffer, you can still retrieve the last session with ~helm-resume~.
+
+Editing the =helm-grep-mode= buffer is possible with [[https://github.com/mhayashi1120/Emacs-wgrep][wgrep]]. Saving this buffer will apply changes to the corresponding files.
 
 *** Highlight results
 By default, Helm applies its own highlights to matched items. However, it may be better to use the backend to highlight result with ANSI sequences.
@@ -81,34 +91,19 @@ This will colorize matched items in black/yellow.
 #+END_SRC
 
 The color of git-grep can be customized from global =.gitconfig= file.
-
-*** Save session
-
-If you want to save the results of your =grep= session, doing =C-x C-s= will save your =grep= results in a =helm-grep-mode= buffer.
-
-*Tip*:
-- You can save multiple Helm =grep= buffers with different names. 
-- If you haven't saved your =grep= session in a named buffer, you can still retrieve the last session with ~helm-resume~.
-
-Editing the =helm-grep-mode= buffer is possible with [[https://github.com/mhayashi1120/Emacs-wgrep][wgrep]]. Saving this buffer will apply changes to the corresponding files.
-
 ** Other search tools
 
 Helm =grep= supports other tools like [[https://github.com/ggreer/the_silver_searcher][ag]], [[https://github.com/monochromegane/the_platinum_searcher][pt]], and =git-grep=.
 
-*** ag, pt
 Both =ag= and =pt= can be used with ~helm-do-grep-ag~. The variable ~helm-grep-ag-command~ controls the exact command used.
 
-*** git-grep
 =git-grep= can be used with ~helm-grep-do-git-grep~.
 
 ** TRAMP
 
 Helm =grep= works with TRAMP (you can grep a file on a remote host or in su/sudo methods), but *TRAMP has poor support for multiple processes launched with short delays (< 5 seconds) between them*.
 
-*Therefore, I recommend that that you suspend Helm updates with =C-!= while you write your regexp*. Once done, hit again =C-!= to restart Helm updates.
-
-If you don't do that, Helm =grep= should still work, but it will be slow and may result in occasional failures.
+Therefore, you should suspend Helm updates with =C-!= while you write your regexp. Once done, hit again =C-!= to restart Helm updates. If you don't, Helm =grep= should still work, but it will be slow and may result in occasional failures.
 
 ** Platforms
 

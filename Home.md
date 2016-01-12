@@ -1,5 +1,70 @@
 <h1>Welcome to the Emacs-helm wiki!</h1>
 
+<!-- markdown-toc start - Don't edit this section. Run M-x markdown-toc-generate-toc again -->
+**Table of Contents**
+
+- [Helm wiki maintainer instructions](#helm-wiki-maintainer-instructions)
+- [Install](#install)
+- [Emacs completion vs Helm](#emacs-completion-vs-helm)
+    - [Emacs default completion is **minibuffer centric**](#emacs-default-completion-is-minibuffer-centric)
+    - [Helm is **completion window centric**](#helm-is-completion-window-centric)
+    - [The key implications of the helm "mental model"](#the-key-implications-of-the-helm-mental-model)
+- [General helm commands](#general-helm-commands)
+    - [Yanking text](#yanking-text)
+- [Overview of preconfigured helm commands](#overview-of-preconfigured-helm-commands)
+- [Helm Find Files](#helm-find-files)
+    - [Navigation](#navigation)
+    - [Jump with nth commands](#jump-with-nth-commands)
+    - [Helm find files action shortcuts](#helm-find-files-action-shortcuts)
+    - [Turn in image viewer](#turn-in-image-viewer)
+    - [Serial rename](#serial-rename)
+    - [Open Files Externally](#open-files-externally)
+    - [Eshell command on files](#eshell-command-on-files)
+    - [Why Eshell](#why-eshell)
+    - [Setup Aliases](#setup-aliases)
+    - [Problem starting Eshell](#problem-starting-eshell)
+    - [Copy Files](#copy-files)
+    - [Rename Files](#rename-files)
+    - [Symlink Files](#symlink-files)
+    - [Hardlink](#hardlink)
+    - [Follow file after action](#follow-file-after-action)
+    - [In Buffer File Completion](#in-buffer-file-completion)
+    - [Create Directory](#create-directory)
+    - [Ediff files](#ediff-files)
+    - [Ediff merge files](#ediff-merge-files)
+    - [Browse archive with avfs](#browse-archive-with-avfs)
+    - [Helm write buffer](#helm-write-buffer)
+    - [Helm insert file](#helm-insert-file)
+- [Copying, deleting part of all minibuffer-contents](#copying-deleting-part-of-all-minibuffer-contents)
+- [Query replace regexp](#query-replace-regexp)
+    - [Save regexp as string](#save-regexp-as-string)
+- [Helm locate](#helm-locate)
+    - [Configure](#configure)
+    - [Search files](#search-files)
+    - [Launch grep](#launch-grep)
+    - [Use a local locate DB](#use-a-local-locate-db)
+    - [Windows specificity](#windows-specificity)
+- [Helm findutils](#helm-findutils)
+- [Browse projects with helm](#browse-projects-with-helm)
+- [Helm for buffers](#helm-for-buffers)
+    - [Boring buffers](#boring-buffers)
+    - [Search buffers by major-mode](#search-buffers-by-major-mode)
+    - [Different colors for buffers](#different-colors-for-buffers)
+- [Use migemo in helm](#use-migemo-in-helm)
+- [Special commands](#special-commands)
+- [Helm Resume](#helm-resume)
+- [Other tools](#other-tools)
+- [Helm mode](#helm-mode)
+    - [Customize how helm-mode behave](#customize-how-helm-mode-behave)
+        - [Use helm-mode and ido-mode](#use-helm-mode-and-ido-mode)
+- [Completion in emacs shell](#completion-in-emacs-shell)
+- [Usefuls extensions](#usefuls-extensions)
+- [Interaction of helm with other emacs extensions](#interaction-of-helm-with-other-emacs-extensions)
+    - [linum-relative](#linum-relative)
+- [The Helm workflow with files, directories and buffers](#the-helm-workflow-with-files-directories-and-buffers)
+- [Usefuls links](#usefuls-links)
+
+<!-- markdown-toc end -->
 
 
 # Helm wiki maintainer instructions
@@ -444,93 +509,6 @@ non-nil allow deleting from point to end of minibuffer instead of deleting the w
 If you want to copy the minibuffer contents, or parts of it (e.g while renaming a file) helm doesn't
 provide a way to mark/copy/kill a region in minibuffer, best is to use an external program for this, namely
 [zop-to-char](https://github.com/thierryvolpiatto/zop-to-char).
-
-<!-- markdown-toc start - Don't edit this section. Run M-x markdown-toc-generate-toc again -->
-**Table of Contents**
-
-- [Helm wiki maintainer instructions](#helm-wiki-maintainer-instructions)
-- [Install](#install)
-- [Emacs completion vs Helm](#emacs-completion-vs-helm)
-    - [Emacs default completion is **minibuffer centric**](#emacs-default-completion-is-minibuffer-centric)
-    - [Helm is **completion window centric**](#helm-is-completion-window-centric)
-    - [The key implications of the helm "mental model"](#the-key-implications-of-the-helm-mental-model)
-- [General helm commands](#general-helm-commands)
-    - [Yanking text](#yanking-text)
-- [Overview of preconfigured helm commands](#overview-of-preconfigured-helm-commands)
-- [Helm Find Files](#helm-find-files)
-    - [Navigation](#navigation)
-    - [Jump with nth commands](#jump-with-nth-commands)
-    - [Helm find files action shortcuts](#helm-find-files-action-shortcuts)
-    - [Turn in image viewer](#turn-in-image-viewer)
-    - [Serial rename](#serial-rename)
-    - [Open Files Externally](#open-files-externally)
-    - [Eshell command on files](#eshell-command-on-files)
-    - [Why Eshell](#why-eshell)
-    - [Setup Aliases](#setup-aliases)
-    - [Problem starting Eshell](#problem-starting-eshell)
-    - [Copy Files](#copy-files)
-    - [Rename Files](#rename-files)
-    - [Symlink Files](#symlink-files)
-    - [Hardlink](#hardlink)
-    - [Follow file after action](#follow-file-after-action)
-    - [In Buffer File Completion](#in-buffer-file-completion)
-    - [Create Directory](#create-directory)
-    - [Ediff files](#ediff-files)
-    - [Ediff merge files](#ediff-merge-files)
-    - [Browse archive with avfs](#browse-archive-with-avfs)
-    - [Helm write buffer](#helm-write-buffer)
-    - [Helm insert file](#helm-insert-file)
-- [Copying, deleting part of all minibuffer-contents](#copying-deleting-part-of-all-minibuffer-contents)
-- [Helm M-x](#helm-m-x)
-- [Query replace regexp](#query-replace-regexp)
-    - [Save regexp as string](#save-regexp-as-string)
-- [Helm locate](#helm-locate)
-    - [Configure](#configure)
-    - [Search files](#search-files)
-    - [Launch grep](#launch-grep)
-    - [Use a local locate DB](#use-a-local-locate-db)
-    - [Windows specificity](#windows-specificity)
-- [Helm findutils](#helm-findutils)
-- [Browse projects with helm](#browse-projects-with-helm)
-- [Helm for buffers](#helm-for-buffers)
-    - [Boring buffers](#boring-buffers)
-    - [Search buffers by major-mode](#search-buffers-by-major-mode)
-    - [Different colors for buffers](#different-colors-for-buffers)
-- [Use migemo in helm](#use-migemo-in-helm)
-- [Special commands](#special-commands)
-- [Helm Resume](#helm-resume)
-- [Other tools](#other-tools)
-- [Helm mode](#helm-mode)
-    - [Customize how helm-mode behave](#customize-how-helm-mode-behave)
-        - [Use helm-mode and ido-mode](#use-helm-mode-and-ido-mode)
-- [Completion in emacs shell](#completion-in-emacs-shell)
-- [Usefuls extensions](#usefuls-extensions)
-- [Interaction of helm with other emacs extensions](#interaction-of-helm-with-other-emacs-extensions)
-    - [linum-relative](#linum-relative)
-- [The Helm workflow with files, directories and buffers](#the-helm-workflow-with-files-directories-and-buffers)
-- [Usefuls links](#usefuls-links)
-
-<!-- markdown-toc end -->
-# Helm M-x
-
- It is bound to `helm-command-prefix-key` `M-x`, you should bind it to `M-x`.
-
-Features:
-
--   You can use prefix arguments during M-x session and they are shown in `mode-line`.
-
--   C-z is a toggle documentation for this command
-
--   The key binding of command are shown.
-
--   Smart sorting.
-
-_NOTE:_ Prefix args passed before calling `helm-M-x` have no effects.
-Passing the prefix args AFTER calling `helm-M-x` allow you to read the documentation
-of the command you want to run and know exactly what effect they have.
-
-How do you select a command without executing it, so that you can pass a prefix to it? Once
-you have narrowed it down from the list of candidates, type `C-c C-y` on the highlighted command, so that the command is placed in the minibuffer, and now use the prefix you want (e.g., `M-9` or `C-u` or whatever). (That you can use `C-c C-y` is something you find if you do `C-h m` after `helm-M-x`).
 
 # Query replace regexp
 

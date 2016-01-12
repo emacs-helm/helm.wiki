@@ -23,7 +23,6 @@
 - [Helm mode](#helm-mode)
     - [Customize how helm-mode behave](#customize-how-helm-mode-behave)
         - [Use helm-mode and ido-mode](#use-helm-mode-and-ido-mode)
-- [Completion in emacs shell](#completion-in-emacs-shell)
 - [Usefuls extensions](#usefuls-extensions)
 - [Interaction of helm with other emacs extensions](#interaction-of-helm-with-other-emacs-extensions)
     - [linum-relative](#linum-relative)
@@ -304,13 +303,6 @@ completion:
 Add an entry to `helm-completing-read-handlers-alist` like this:
 
      (find-alternate-file . nil)
-
-# Completion in emacs shell
-
-Completion in emacs `shell` is using `completion-at-point`, `helm-mode` provide completion for this
-starting from emacs-24.4 and is not available in emacs-24.3.
-Same as above, you should use [pcomplete-extension](https://github.com/thierryvolpiatto/pcomplete-extension)
-to have a better experience.
 
 # Usefuls extensions
 

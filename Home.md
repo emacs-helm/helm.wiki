@@ -13,10 +13,6 @@
     - [Yanking text](#yanking-text)
 - [Overview of preconfigured helm commands](#overview-of-preconfigured-helm-commands)
 - [Copying, deleting part of all minibuffer-contents](#copying-deleting-part-of-all-minibuffer-contents)
-- [Helm for buffers](#helm-for-buffers)
-    - [Boring buffers](#boring-buffers)
-    - [Search buffers by major-mode](#search-buffers-by-major-mode)
-    - [Different colors for buffers](#different-colors-for-buffers)
 - [Special commands](#special-commands)
 - [Other tools](#other-tools)
 - [Helm mode](#helm-mode)
@@ -169,59 +165,6 @@ If you want to copy the minibuffer contents, or parts of it (e.g while renaming 
 provide a way to mark/copy/kill a region in minibuffer, best is to use an external program for this, namely
 [zop-to-char](https://github.com/thierryvolpiatto/zop-to-char).
 
-# Helm for buffers
-
-    M-x helm-buffers-list
-
-## Boring buffers
-
-This will show you your buffer list without boring buffers, which are
-defined in `helm-c-boring-buffer-regexp`. Use customize as usual.
-
-## Search buffers by major-mode
-
-Once in the helm session, you can narrow your buffer list by
-`major-mode`, regexp as usual or both:
-
-Example:
-
-I want to show all my buffer that are in emacs-lisp mode:
-
-    Pattern: *lisp
-
-will show all emacs-lisp and lisp related buffers.
-
-Now I want to limit these buffers to the one that start with `helm`
-
-    Pattern: *lisp ^helm
-
-Now I want to limit these buffers to the one that match `helm` but end with `foo`:
-
-    Pattern: *lisp helm foo
-
-Note the space between `helm` and `foo`.
-
-Now match buffers that are in `emacs-lisp-mode` and `sh-mode` or `shell-mode`:
-
-    Pattern: *lisp,sh
-
-You can use also negation to match all but `lisp` and `info` buffers:
-
-    Pattern: *!lisp,!info
-
-I want to match buffers that match `helm` but not limited to lisp
-buffers:
-
-    Pattern: helm
-
-## Different colors for buffers
-
--   If a buffer is modified, it will show up in orange.
-
--   If a buffer have been modified by some external program (e.g sed) in
-    the back of Emacs, it will show up in red.
-
--   Non–buffer file, Directory and files have differents face.
 
 # Special commands
 

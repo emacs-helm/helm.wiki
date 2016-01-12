@@ -42,7 +42,6 @@
     - [Boring buffers](#boring-buffers)
     - [Search buffers by major-mode](#search-buffers-by-major-mode)
     - [Different colors for buffers](#different-colors-for-buffers)
-- [Use migemo in helm](#use-migemo-in-helm)
 - [Special commands](#special-commands)
 - [Helm Resume](#helm-resume)
 - [Other tools](#other-tools)
@@ -597,32 +596,6 @@ buffers:
     the back of Emacs, it will show up in red.
 
 -   Non–buffer file, Directory and files have differents face.
-
-# Use migemo in helm
-
-To use migemo in helm you have to install [migemo.el](https://github.com/emacs-jp/migemo)
-and ensure it is configured properly.
-Once done all you have to do is enable `helm-migemo-mode`.
-
-`helm-migemo-mode` will activate migemo support in the following features:
-
-  * kill ring
-  * (m)occur
-  * buffers
-  * helm-find-files (One space after a current path is needed to get candidates via migemo.)
-  * Files in current directory
-  * file name history (C-c h in helm-find-files)
-  * recentf
-  * minibuffer history
-  * bookmarks
-  * filtered bookmarks
-
-To enable migemo in your code, use the 'migemo' slot in your classes or
-with the diverses build functions for sources (helm-build-sync-source, etc...).
-Only sync-sources and in-buffer sources support migemo.
-
-NOTE: You will find in MELPA helm-migemo.el, this package is deprecated
-and not supported by helm, please do not use it.
 
 # Special commands
 

@@ -36,8 +36,6 @@
     - [Helm write buffer](#helm-write-buffer)
     - [Helm insert file](#helm-insert-file)
 - [Copying, deleting part of all minibuffer-contents](#copying-deleting-part-of-all-minibuffer-contents)
-- [Query replace regexp](#query-replace-regexp)
-    - [Save regexp as string](#save-regexp-as-string)
 - [Helm locate](#helm-locate)
     - [Configure](#configure)
     - [Search files](#search-files)
@@ -509,19 +507,6 @@ non-nil allow deleting from point to end of minibuffer instead of deleting the w
 If you want to copy the minibuffer contents, or parts of it (e.g while renaming a file) helm doesn't
 provide a way to mark/copy/kill a region in minibuffer, best is to use an external program for this, namely
 [zop-to-char](https://github.com/thierryvolpiatto/zop-to-char).
-
-# Query replace regexp
-
- Write your regexp in helm-regexp, when it
-match what you want, you can run query-replace from action menu. NOTE:
-Before running helm-regexp, you can select a region to work in, that
-will narrow this region automatically. {Save regexp as sexp}
- When you use this, it will save your regexp for
-further use in lisp code, with backslash duplicated.
-
-## Save regexp as string
-
- Save the regexp as you write it.
 
 # Helm locate
 

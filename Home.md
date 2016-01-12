@@ -1,83 +1,5 @@
 <h1>Welcome to the Emacs-helm wiki!</h1>
 
-<!-- markdown-toc start - Don't edit this section. Run M-x markdown-toc-generate-toc again -->
-**Table of Contents**
-
-- [Helm wiki maintainer instructions](#helm-wiki-maintainer-instructions)
-- [Install](#install)
-- [Emacs completion vs Helm](#emacs-completion-vs-helm)
-    - [Emacs default completion is **minibuffer centric**](#emacs-default-completion-is-minibuffer-centric)
-    - [Helm is **completion window centric**](#helm-is-completion-window-centric)
-    - [The key implications of the helm "mental model"](#the-key-implications-of-the-helm-mental-model)
-- [General helm commands](#general-helm-commands)
-    - [Yanking text](#yanking-text)
-- [Overview of preconfigured helm commands](#overview-of-preconfigured-helm-commands)
-- [Helm Find Files](#helm-find-files)
-    - [Navigation](#navigation)
-    - [Jump with nth commands](#jump-with-nth-commands)
-    - [Helm find files action shortcuts](#helm-find-files-action-shortcuts)
-    - [Turn in image viewer](#turn-in-image-viewer)
-    - [Serial rename](#serial-rename)
-    - [Open Files Externally](#open-files-externally)
-    - [Eshell command on files](#eshell-command-on-files)
-    - [Why Eshell](#why-eshell)
-    - [Setup Aliases](#setup-aliases)
-    - [Problem starting Eshell](#problem-starting-eshell)
-    - [Copy Files](#copy-files)
-    - [Rename Files](#rename-files)
-    - [Symlink Files](#symlink-files)
-    - [Hardlink](#hardlink)
-    - [Follow file after action](#follow-file-after-action)
-    - [In Buffer File Completion](#in-buffer-file-completion)
-    - [Create Directory](#create-directory)
-    - [Ediff files](#ediff-files)
-    - [Ediff merge files](#ediff-merge-files)
-    - [Browse archive with avfs](#browse-archive-with-avfs)
-    - [Helm write buffer](#helm-write-buffer)
-    - [Helm insert file](#helm-insert-file)
-- [Copying, deleting part of all minibuffer-contents](#copying-deleting-part-of-all-minibuffer-contents)
-- [Grep](#grep)
-    - [Grep from helm-find-files](#grep-from-helm-find-files)
-    - [Grep One file](#grep-one-file)
-    - [Grep Marked files](#grep-marked-files)
-    - [Grep marked files from differents directories](#grep-marked-files-from-differents-directories)
-    - [Grep Directory recursively](#grep-directory-recursively)
-    - [Use AG, PT or helm-grep-do-git-grep for recursing](#use-ag-pt-or-helm-grep-do-git-grep-for-recursing)
-    - [Grep Using Wildcard](#grep-using-wildcard)
-    - [Grep thing at point](#grep-thing-at-point)
-    - [Grep persistent action](#grep-persistent-action)
-    - [Save grep session](#save-grep-session)
-    - [Highlighting grep matched results](#highlighting-grep-matched-results)
-- [Helm M-x](#helm-m-x)
-- [Query replace regexp](#query-replace-regexp)
-    - [Save regexp as string](#save-regexp-as-string)
-- [Helm locate](#helm-locate)
-    - [Configure](#configure)
-    - [Search files](#search-files)
-    - [Launch grep](#launch-grep)
-    - [Use a local locate DB](#use-a-local-locate-db)
-    - [Windows specificity](#windows-specificity)
-- [Helm findutils](#helm-findutils)
-- [Browse projects with helm](#browse-projects-with-helm)
-- [Helm for buffers](#helm-for-buffers)
-    - [Boring buffers](#boring-buffers)
-    - [Search buffers by major-mode](#search-buffers-by-major-mode)
-    - [Different colors for buffers](#different-colors-for-buffers)
-- [Use migemo in helm](#use-migemo-in-helm)
-- [Special commands](#special-commands)
-- [Helm Resume](#helm-resume)
-- [Other tools](#other-tools)
-- [Helm mode](#helm-mode)
-    - [Customize how helm-mode behave](#customize-how-helm-mode-behave)
-        - [Use helm-mode and ido-mode](#use-helm-mode-and-ido-mode)
-- [Completion in emacs shell](#completion-in-emacs-shell)
-- [Usefuls extensions](#usefuls-extensions)
-- [Interaction of helm with other emacs extensions](#interaction-of-helm-with-other-emacs-extensions)
-    - [linum-relative](#linum-relative)
-- [The Helm workflow with files, directories and buffers](#the-helm-workflow-with-files-directories-and-buffers)
-- [Usefuls links](#usefuls-links)
-
-<!-- markdown-toc end -->
 
 
 # Helm wiki maintainer instructions
@@ -523,193 +445,72 @@ If you want to copy the minibuffer contents, or parts of it (e.g while renaming 
 provide a way to mark/copy/kill a region in minibuffer, best is to use an external program for this, namely
 [zop-to-char](https://github.com/thierryvolpiatto/zop-to-char).
 
-# Grep
+<!-- markdown-toc start - Don't edit this section. Run M-x markdown-toc-generate-toc again -->
+**Table of Contents**
 
- We describe here helm grep, an incremental grep. It is
-really convenient as you can start a search just after finding the directories
-or files you want to search in. By the nature of incremental stuff, it
-is faster than original Emacs grep for searching.
+- [Helm wiki maintainer instructions](#helm-wiki-maintainer-instructions)
+- [Install](#install)
+- [Emacs completion vs Helm](#emacs-completion-vs-helm)
+    - [Emacs default completion is **minibuffer centric**](#emacs-default-completion-is-minibuffer-centric)
+    - [Helm is **completion window centric**](#helm-is-completion-window-centric)
+    - [The key implications of the helm "mental model"](#the-key-implications-of-the-helm-mental-model)
+- [General helm commands](#general-helm-commands)
+    - [Yanking text](#yanking-text)
+- [Overview of preconfigured helm commands](#overview-of-preconfigured-helm-commands)
+- [Helm Find Files](#helm-find-files)
+    - [Navigation](#navigation)
+    - [Jump with nth commands](#jump-with-nth-commands)
+    - [Helm find files action shortcuts](#helm-find-files-action-shortcuts)
+    - [Turn in image viewer](#turn-in-image-viewer)
+    - [Serial rename](#serial-rename)
+    - [Open Files Externally](#open-files-externally)
+    - [Eshell command on files](#eshell-command-on-files)
+    - [Why Eshell](#why-eshell)
+    - [Setup Aliases](#setup-aliases)
+    - [Problem starting Eshell](#problem-starting-eshell)
+    - [Copy Files](#copy-files)
+    - [Rename Files](#rename-files)
+    - [Symlink Files](#symlink-files)
+    - [Hardlink](#hardlink)
+    - [Follow file after action](#follow-file-after-action)
+    - [In Buffer File Completion](#in-buffer-file-completion)
+    - [Create Directory](#create-directory)
+    - [Ediff files](#ediff-files)
+    - [Ediff merge files](#ediff-merge-files)
+    - [Browse archive with avfs](#browse-archive-with-avfs)
+    - [Helm write buffer](#helm-write-buffer)
+    - [Helm insert file](#helm-insert-file)
+- [Copying, deleting part of all minibuffer-contents](#copying-deleting-part-of-all-minibuffer-contents)
+- [Helm M-x](#helm-m-x)
+- [Query replace regexp](#query-replace-regexp)
+    - [Save regexp as string](#save-regexp-as-string)
+- [Helm locate](#helm-locate)
+    - [Configure](#configure)
+    - [Search files](#search-files)
+    - [Launch grep](#launch-grep)
+    - [Use a local locate DB](#use-a-local-locate-db)
+    - [Windows specificity](#windows-specificity)
+- [Helm findutils](#helm-findutils)
+- [Browse projects with helm](#browse-projects-with-helm)
+- [Helm for buffers](#helm-for-buffers)
+    - [Boring buffers](#boring-buffers)
+    - [Search buffers by major-mode](#search-buffers-by-major-mode)
+    - [Different colors for buffers](#different-colors-for-buffers)
+- [Use migemo in helm](#use-migemo-in-helm)
+- [Special commands](#special-commands)
+- [Helm Resume](#helm-resume)
+- [Other tools](#other-tools)
+- [Helm mode](#helm-mode)
+    - [Customize how helm-mode behave](#customize-how-helm-mode-behave)
+        - [Use helm-mode and ido-mode](#use-helm-mode-and-ido-mode)
+- [Completion in emacs shell](#completion-in-emacs-shell)
+- [Usefuls extensions](#usefuls-extensions)
+- [Interaction of helm with other emacs extensions](#interaction-of-helm-with-other-emacs-extensions)
+    - [linum-relative](#linum-relative)
+- [The Helm workflow with files, directories and buffers](#the-helm-workflow-with-files-directories-and-buffers)
+- [Usefuls links](#usefuls-links)
 
-As you type the display changes (like in all other helm commands). This
-grep is also recursive unlike the Emacs implementation that use
-find/xargs.
-
-It supports wildcards and respects the variables `grep-find-ignored-files`
-and `grep-find-ignored-directories`.
-
-It works with `tramp` (you can grep file on a remote host or
-in su/sudo methods) BUT (read carefully):
-
-Tramp support badly multiples processes launched in a short delay of time (less than 5s actually)
-so I recommend that you suspend helm updating with `C-!` while you write your regexp, once done
-hit again `C-!` to restart helm updating.
-
-If you don't do that it will work, but slowly and you may expect failures.
-
-
--   NOTE: When using it recursively, `grep-find-ignored-files` is not
-    used unless you don`t specify the only extensions of files where you
-    want to search (you will have a prompt). You can now specify more
-    than one extension to search.
-     e.g \*.el \*.py \*.tex
-     will search only in files with these extensions.
-
--   NOTE: Windows users need grep version `2.5.4` of Gnuwin32 on windoze.
-This version should accept the `--exclude-dir` option.
-
--   NOTE: Apple OS X users also need a version of grep that accepts `--exclude-dir`
-
-    Install it from homebrew with:
-
-         brew tap homebrew/dupes
-         brew install homebrew/dupes/grep
-
-    You should also set `helm-grep-default-command` to use `ggrep` instead of `grep`.
-
-## Grep from helm-find-files
-
- From helm-find-files (`helm-command-prefix-key` `C-x C-f`) Open the action
-menu with tab and choose grep. A prefix arg will launch recursive grep.
-
--   NOTE:You can now launch grep with (C-u) M-g s without switching to
-    the action pannel.
-
-## Grep One file
-
- Just launch grep, it will search in file at point.
-if file is a directory, it will search in ALL files of this directory
-like:
-
-    grep -nH -e pattern *
-
-## Grep Marked files
-
- Just mark some files with
-
-    C-<SPACE>
-
-and launch grep.
-
-## Grep marked files from differents directories
-
-This is a very nice feature of helm grep implementation that allows to search
-in specific files located not only in current directory but anywhere in your file system.
-
-To use navigate in your file system and mark files with
-
-    C-<SPACE>
-
-When you have marked all files, just launch grep in action menu.
-
-NOTE: Using prefix-arg (C-u) will start a recursive search with the
-extensions of the marked files except if those are one of
-`grep-find-ignored-files`.
-
-## Grep Directory recursively
-
- From `helm-find-files`, go to the root of the
-directory where you want to search in, then hit TAB to open the action
-menu and choose grep with a prefix arg (i.e C-u RET).
-
-You will be prompted for selecting in which category of files to search:
-Use the wilcard syntax like \*.el for example (search in only `.el`
-files).
-
-By default, the extension of the file at point is used when the cursor
-is on a filename. If the cursor is at root of a directory, all the
-filename extensions found in the directory and not matching
-`grep-find-ignored-files` are inserted into the prompt.
-
-## Use AG, PT or helm-grep-do-git-grep for recursing
-
-Even if using helm grep recursively from `helm-find-files` is nice using [AG](https://github.com/ggreer/the_silver_searcher)
-, [PT](https://github.com/monochromegane/the_platinum_searcher), or git-grep when possible is much faster.
-helm provide `helm-do-grep-ag` (with ag or pt as backend), and `helm-grep-do-git-grep`, all launchable from
-`current-buffer` or from `helm-find-files`.
-
-## Grep Using Wildcard
-
-+ You can use wildcards: If you want for example to search files with
-+.el extension: add \*.el to prompt.
-
-## Grep thing at point
-
- Before lauching helm, put your cursor on the start
-of symbol or sexp you will want to grep. Then launch helm-do-grep or
-helm-find-files, and when in the grep prompt hit C-w as many time as
-needed.
-
-## Grep persistent action
-
- As always, C-z will bring you in the buffer corresponding to the file
-you are grepping. Well nothing new, but using C-u C-z will record this
-place in the mark-ring. So if you want to come back later to these
-places, there is no need to grep again, you will find all these places
-in the mark-ring. Accessing the mark-ring in Emacs is really
-inconvenient, fortunately, you will find in helm-config
-`helm-all-mark-ring` which is a mark-ring browser
-(helm-command-prefix-key C-c SPACE). `helm-all-mark-ring` is in helm
-menu also, in the tool section.
-
--   TIP: Bind `helm-all-mark-ring` to C-c SPACE.
-
-        (global-set-key (kbd "C-c <SPC>") 'helm-all-mark-rings)
-
--   NOTE: `helm-all-mark-ring` handle global-mark-ring also.
-
-## Save grep session
-
- If you want to save the results of your grep
-session, doing `C-x C-s` will save your grep results in a `helm-grep-mode` buffer.
-
-_NOTE:_ You can save differents named helm grep buffers.
-      If you haven't saved your grep session in a named buffer, you can anyway retrieve
-      the last session with `helm-resume`.
-
-Editing the `helm-grep-mode` buffer is possible with [Emacs-wgrep](https://github.com/mhayashi1120/Emacs-wgrep).
-Saving this buffer will apply changes to corresponding files.
-
-## Highlighting grep matched results
-
-By default helm have its own implementation to highlight matched items, however it is better to
-use the backend way to highlight result with ANSI sequences e.g:
-
-For ack-grep:
-
-```emacs-lisp
-(setq helm-grep-default-command
-      "ack-grep -Hn --smart-case --no-group %e %p %f"
-      helm-grep-default-recurse-command
-      "ack-grep -H --smart-case --no-group %e %p %f")
-```
-
-For grep:
-
-```emacs-lisp
-(setq helm-grep-default-command
-      "grep --color=always -d skip %e -n%cH -e %p %f"
-      helm-grep-default-recurse-command
-      "grep --color=always -d recurse %e -n%cH -e %p %f")
-```
-
-For git-grep
-
-```emacs-lisp
-(setq helm-ls-git-grep-command
-      "git grep -n%cH --color=always --full-name -e %p %f")
-```
-
-The color of git-grep can be customized from global .gitconfig file.
-
-See the docstring of `helm-grep-default-command` for more infos.
-
-NOTE: The non--matched part of the resulting lines in grep will be hidden
-when using "--color=always", to fix this you have to set the env var "GREP_COLORS" for emacs:
-
-    (setenv "GREP_COLORS" "ms=30;43:mc=30;43:sl=01;37:cx=:fn=35:ln=32:bn=32:se=36")
-
-This will colorize in black/yellow matched items.
-
+<!-- markdown-toc end -->
 # Helm M-x
 
  It is bound to `helm-command-prefix-key` `M-x`, you should bind it to `M-x`.

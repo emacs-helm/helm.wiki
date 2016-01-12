@@ -18,7 +18,6 @@
     - [Search buffers by major-mode](#search-buffers-by-major-mode)
     - [Different colors for buffers](#different-colors-for-buffers)
 - [Special commands](#special-commands)
-- [Helm Resume](#helm-resume)
 - [Other tools](#other-tools)
 - [Helm mode](#helm-mode)
     - [Customize how helm-mode behave](#customize-how-helm-mode-behave)
@@ -229,12 +228,6 @@ buffers:
  Not complete.
 
 `C-h m` will show you all commands available.
-
-# Helm Resume
-
-You can resume an helm session at any moment.
-
-When called with a prefix arg allow choosing among different sessions.
 
 # Other tools
 

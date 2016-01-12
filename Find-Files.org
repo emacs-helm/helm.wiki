@@ -1,7 +1,25 @@
-~helm-find-files~ is Helm's version of ~find-files~. It allows easy navigation of file hierarchies.
+* Finding Files 							:TOC:
+   - [[#usage][Usage]]
+   - [[#navigation][Navigation]]
+   - [[#actions][Actions]]
+   - [[#create][Create]]
+   - [[#open-files-externally][Open files externally]]
+   - [[#renamemove][Rename/move]]
+   - [[#serial-rename][Serial rename]]
+   - [[#copy][Copy]]
+   - [[#symlink][Symlink]]
+   - [[#hardlink][Hardlink]]
+   - [[#follow-file-after-action][Follow file after action]]
+   - [[#insert-file-name][Insert file name]]
+   - [[#ediff][Ediff]]
+   - [[#eshell-command-on-files][Eshell command on files]]
+   - [[#browse-images][Browse images]]
+   - [[#browse-archives-with-avfs][Browse archives with AVFS]]
 
 ** Usage
-~helm-find-files~ is bound to =<helm-prefix> C-x C-f= by default. For convenience, you should bind it to =C-x C-f=. You can also find it in the menu (Tools > Helm > Files > Find files).
+~helm-find-files~ is Helm's version of ~find-files~; it allows easy navigation of file hierarchies. 
+
+By default, it is bound to =<helm-prefix> C-x C-f=. You can also find it in the menu (Tools > Helm > Files > Find files). For convenience, you should bind it to =C-x C-f=. 
 
 Using universal argument (=C-u=) displays a history of previously visited directories.
 

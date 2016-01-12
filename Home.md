@@ -12,7 +12,6 @@
 - [General helm commands](#general-helm-commands)
     - [Yanking text](#yanking-text)
 - [Overview of preconfigured helm commands](#overview-of-preconfigured-helm-commands)
-- [Copying, deleting part of all minibuffer-contents](#copying-deleting-part-of-all-minibuffer-contents)
 - [Special commands](#special-commands)
 - [Other tools](#other-tools)
 - [Helm mode](#helm-mode)
@@ -154,16 +153,6 @@ convenient like `M-x`. To replace the Emacs original keybinding, paste
 this in your init.el:
 
     (global-set-key (kbd "M-x") 'helm-M-x)
-
-# Copying, deleting part of all minibuffer-contents
-
-You can delete the minibuffer contents with `C-k` bound to `helm-delete-minibuffer-contents`
-You can customize how it behave with  `helm-delete-minibuffer-contents-from-point`, which when
-non-nil allow deleting from point to end of minibuffer instead of deleting the whole contents.
-
-If you want to copy the minibuffer contents, or parts of it (e.g while renaming a file) helm doesn't
-provide a way to mark/copy/kill a region in minibuffer, best is to use an external program for this, namely
-[zop-to-char](https://github.com/thierryvolpiatto/zop-to-char).
 
 
 # Special commands

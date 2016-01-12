@@ -30,7 +30,7 @@ To grep marked files, just mark some files with =C-<space>= and launch =grep=. M
 
 Go to the root of the directory you want to =grep= in, then hit TAB to open the action menu and choose =grep= with a prefix argument (=C-u=).
 
-You will be prompted for types of files to search. Wildcard syntax like =\*.el= (which searches only files ending in =. el=) is allowed.
+You will be prompted for types of files to search. Wildcard syntax like =\*.el= (which searches only files ending in =.el=) is allowed.
 
 By default, the extension of the file at point is used when the cursor is on a file name. If the cursor is at root of a directory, all the file name extensions found in the directory and not matching
 the variable ~grep-find-ignored-files~ are inserted into the prompt.

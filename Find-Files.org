@@ -154,7 +154,7 @@ Most Eshell commands are available only after Eshell has been started once. To s
 
 *** Requirements
 
-The following requires ~image-dired~ and [[http://www.imagemagick.org/script/index.php][ImageMagick]].
+The following requires [[http://www.gnu.org/software/emacs/manual/html_node/emacs/Image_002dDired.html][image-dired]] (built-in) and [[http://www.imagemagick.org/script/index.php][ImageMagick]].
 
 1. Navigate to a directory with images.
 2. Hit =C-u C-z= on first image.

@@ -61,13 +61,25 @@ The value for the ~:buffer~ keyword helps the ~helm-resume~ command retrieve the
 The name of the buffer should be prefixed with =helm= (e.g. =*helm Info*=). This is not mandatory, but it is good practice. It will, among other things, allow Helm to automatically hide the buffer.
 
 ** Creating a Source
-There are three basic functions for creating a Helm source:
+Even if you can still create source with alists, helm provide convenient
+basic classes to build sources, and allow you creating your own
+classes inheriting from these basics classes.
+
+
+Here are the basic classes for creating a Helm source:
 
 - ~helm-source-sync~, which puts candidates in a list.
 - ~helm-source-in-buffer~, which puts candidates in a buffer.
 - ~helm-source-async~, which gets candidates asynchronously using the output of a process.
+- ~helm-source-dummy~, which use the ~helm-pattern~ as candidate.
+- ~helm-source-in-file~, which gets candidates from the lines of a named file using ~helm-source-in-buffer~.
 
 For consistency, prefix your source names with =helm-source-= (e.g. ~helm-source-info-emacs~).
+
+For convenience, ~helm~ provide macros prefixed by =helm-build-= to
+build your sources quickly, see examples below.
+
+All the different slots are documented in docstring of each classes.
 
 *** ~helm-source-sync~
 
@@ -108,12 +120,47 @@ To give a specific help to your Helm source, create a variable ~helm-<my-source>
 ** Creating a Class
 
 *** Create your own class inheriting from one of the main classes
+#+begin_src emacs-lisp
+  (defclass my-helm-class (helm-source-sync)
+    ((candidates :initform '("foo" "bar" "baz"))))
+
+  (helm :sources (helm-make-source "test" 'my-helm-class)
+        :buffer "*helm test*")
+
+#+end_src
+
+Is the same as creating your source with:
+
+#+begin_src emacs-lisp
+  (helm :sources (helm-build-sync-source "test"
+                   :candidates '("foo" "bar" "baz"))
+        :buffer "*helm test*")
+
+#+end_src
 
 *** Create your own class and Inherit from one of helm-type classes
+Here an example from a helm user that store a list of favorite files in a file =~/.fav= to retrieve them quickly:
+
+#+begin_src emacs-lisp
+  (defclass helm-test-fav (helm-source-in-file helm-type-file)
+    ((candidates-file :initform "~/.fav")))
+
+  (helm :sources (helm-make-source "test" 'helm-test-fav)
+        :buffer "*helm test*")
+
+#+end_src
+*** Create your source from your own class
+Once your class is created, you have to use ~helm-make-source~ to build your
+source.
 
 *** Write your own helm-type class
-
-*** Create your source from your own class
+You will find several examples in the helm-types.el file.
+The main thing to remember is to create an empty source and fill it
+using two defmethod's, one empty which should be a primary method and
+one which is a before method, use for this the slots ~:primary~ and
+~:before~ of ~defmethod~.
+This allow you overhiding the different slots of the inheriting type
+class in your new class.
 
 ** Conventions
 

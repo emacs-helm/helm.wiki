@@ -234,32 +234,15 @@ Add an entry to `helm-completing-read-handlers-alist` like this:
 You will find many helm extensions available from MELPA, many are providing features already
 implemented in helm itself, so before installing helm extensions, be sure feature is not already
 implemented in helm.
-Helm extensions provided in emacs-helm organization are generally well maintained and following
+Helm extensions provided in emacs-helm organization are generally well maintained and follow
 the helm development.
 
 # Interaction of helm with other emacs extensions
 
 ## linum-relative
 
-You can use linum-relative in helm by enabling it with following code:
+You can use linum-relative in helm by enabling it `helm-linum-relative-mode` :
 
-```elisp
-(defun helm--turn-on-linum-relative ()
-  (with-helm-buffer (linum-relative-mode 1)))
-
-(define-minor-mode helm-linum-relative-mode
-    "Turn on `linum-relative-mode' in helm."
-  :group 'helm
-  (if helm-linum-relative-mode
-      (progn
-        (add-hook 'helm-move-selection-after-hook 'linum-relative-for-helm)
-        (add-hook 'helm-after-initialize-hook 'helm--turn-on-linum-relative)
-        (add-hook 'helm-after-preselection-hook 'linum-relative-for-helm))
-      (remove-hook 'helm-move-selection-after-hook 'linum-relative-for-helm)
-      (remove-hook 'helm-after-initialize-hook 'helm--turn-on-linum-relative)
-      (remove-hook 'helm-after-preselection-hook 'linum-relative-for-helm)))
-
-```
 
 Once the mode enabled with `(helm-linum-relative-mode 1)` you will see the relative candidates numbers
 in your helm buffers, you can jump to the nine numbered candidates before or after current selection 

@@ -31,8 +31,7 @@ An example usage of ~helm~ is below:
 
 ** Helm attributes
 
-An *attribute* is a keyword that determines the behavior of the ~helm~
-function. There are a large number of attributes in Helm; some are mandatory,
+An *attribute* determines Helm behavior. There are a large number of attributes in Helm; some are mandatory,
 while others are optional.
 
 *** Looking up Helm attributes
@@ -54,7 +53,12 @@ mandatory*; that is, they are mandatory if other attributes are not specified.
 | candidates | Mandatory if the ~candidates-in-buffer~ attribute is not provided. Specifies how to retrieve candidates from the source. It can  either be a variable name, a function called with no parameters or the actual list of candidates. |
 | name       | The name of the source. It is also the heading which appears above the list of matches from the source. Must be unique.                                                                                                            |
 
-**** ~:candidates~
+*** Optional, but important attributes
+
+
+*** ~helm~ keywords
+
+**** ~:sources~
 
 Expects a source of the form:
 
@@ -66,21 +70,18 @@ Examples are below:
 
 #+BEGIN_SRC emacs-lisp
   ;; alist
-  :candidates '((name . "test") (candidates . (a b c d)))
+  :sources '((name . "test") (candidates . (a b c d)))
 
   ;; List of alists
-  :candidates '(((name . "test") (candidates . (a b c d)))
+  :sources '(((name . "test") (candidates . (a b c d)))
                 ((name . "test2") (candidates . (e f g h))))
 
   ;; Symbol
-  :candidates 'helm-source-1
+  :sources 'helm-source-1
 
   ;; List of symbols
-  :candidates '(helm-source-1 helm-source-2 helm-source-3)
+  :sources '(helm-source-1 helm-source-2 helm-source-3)
 #+END_SRC
-
-*** Optional, but important attributes
-
 **** ~:buffer~
 
 *Optional but important*.

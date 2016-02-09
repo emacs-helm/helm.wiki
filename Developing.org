@@ -70,7 +70,7 @@ Examples are below:
 
   ;; List of alists
   :candidates '(((name . "test") (candidates . (a b c d)))
-             ((name . "test2") (candidates . (e f g h))))
+                ((name . "test2") (candidates . (e f g h))))
 
   ;; Symbol
   :candidates 'helm-source-1
@@ -102,9 +102,11 @@ Here are the basic classes for creating a Helm source:
 
 - ~helm-source-sync~, which puts candidates in a list.
 - ~helm-source-in-buffer~, which puts candidates in a buffer.
-- ~helm-source-async~, which gets candidates asynchronously using the output of a process.
+- ~helm-source-async~, which gets candidates asynchronously using the output
+  of a process.
 - ~helm-source-dummy~, which use the ~helm-pattern~ as candidate.
-- ~helm-source-in-file~, which gets candidates from the lines of a named file using ~helm-source-in-buffer~.
+- ~helm-source-in-file~, which gets candidates from the lines of a named file
+  using ~helm-source-in-buffer~.
 
 For consistency, prefix your source names with =helm-source-=
 (e.g. ~helm-source-info-emacs~).

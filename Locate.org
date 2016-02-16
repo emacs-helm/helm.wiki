@@ -50,3 +50,6 @@ where ~dbpath~ is a filename matched by ~helm-locate-db-file-regexp~.
 On Windows, you should use the [[http://download.cnet.com/Everything/3000-2379_4-10890746.html][Everything]], which works like =locate=. It is very fast and does not require manual database updates.
 
 To use =Everything= with ~helm-locate~, you will need the command line tool named =es=. Be sure to modify the =PATH= environment variable to include path to the directory that contain =es=. Also unset ~helm-locate-fuzzy-match~, or =Everything= will give no results.
+
+*** OS X
+To use =mdfind=, disable ~helm-locate-fuzzy-match~. If it is set to `t` and =mdfind= is used, ~helm-locate~ won't show any results.

@@ -33,4 +33,4 @@ The following example works well:
   (add-hook 'helm-cleanup-hook #'*-popwin-help-mode-on)
 #+END_SRC
 
-This example is about Help buffers, but the general idea of turning Popwin off only while using Helm applies generally.
+This example is about Help buffers, but the idea of turning Popwin off only while using Helm applies generally.

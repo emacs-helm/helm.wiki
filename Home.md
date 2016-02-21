@@ -45,7 +45,7 @@ To get it with git:
 
     git clone https://github.com/emacs-helm/helm
 
-Once you have the helm directory, `cd` into it and run `make`.
+After helm directory is downloaded by git, cd into it and run `make`.
 Edit your `init.el` file and add:
 
 ```emacs-lisp
@@ -53,160 +53,112 @@ Edit your `init.el` file and add:
 (require 'helm-config)
 ```
 
-For a quick try, you can also run the shell script provided with helm if your system support it:
+For a quick tryout, use the shell script provided with helm. Run it in shell: 
 
     ./emacs-helm.sh
 
-NOTE: If you install Helm in a different way using your own autoloads and personal configuration,
-      be sure to know and understand what you are doing, otherwise expect diverse bugs and failures.
-      You are warned!
+WARNING: When helm is installed using custom autoloads or with a personal configurations, debug them properly to avoid random failures.
 
 # Emacs completion vs Helm
 
-Emacs' default minibuffer completion is subtly different to Helm, and many
-([1][mental1], [2][mental2], [3][mental3]) new comers struggle with the difference.
+The default minibuffer completion in Emacs changes in subtle ways in Helm that trip new Helm users
+([1][mental1], [2][mental2], [3][mental3]). 
 
 ## Emacs default completion is **minibuffer centric**
 
-Emacs helps you narrow down your selection by transforming your minibuffer
-input when you hit `<tab>`.  And then your give it some more detail and hit
-`<tab>` again, until finally,the **minibuffer** contains the desired input and
-you hit `<enter>` to select it.
+`<tab>` in Emacs narrows selections in the minibuffer. Typing more keys followed by `<tab>` keeps narrowing the selections in the minibuffer. At anytime, hitting `<enter>` selects the item from the minibuffer. All the interactivity happens in the **minibuffer**.
 
 ## Helm is **completion window centric**
 
-In Helm, you don't pay attention to the minibuffer.  Instead, you look at the
-completion window *and* the currently highlighted item.
+In Helm, all the interactivity happens in the completion window (and not the minibuffer). More specifically on the currently highlighted item in the completion window. 
 
-You narrow the list shown in the **completion window** by providing more input.
+Typing new keystrokes narrows the **completion window**. Finish typing until the desired item is highlighted. Or navigate to it using `<C-n>`.  At anytime, hitting `<enter>` selects the item from the **completion window**.
 
-When the item is close enough to the current highlight, you navigate to it
-with `<C-n>` and hit `<enter>` to select it.
+## The main change when using helm way of completion
 
-## The key implications of the helm "mental model"
+1. `<tab>` is unneeded
 
-1. `<tab>` is not needed to expand the minibuffer input.
+    - Narrowing and selecting does not use the minibuffer. No point transforming it like the regular Emacs completion.
 
-    - The minibuffer need not *ever* contain the selection you want, so
-      there is no point in transforming it.
+2. `<tab>` in Helm is used for alternate **actions**. 
 
-2. Therefore `<tab>` is used to select a different action in Helm.
-
-    - In Emacs completion, there is only one action available, but Helm
-      offers many actions.
-    - This is a feature.  Please don't ask how to make `<tab>` do expansion.
+    - Helm offers multiple actions for completion through `<tab>`. This is a primary feature of Helm completion process.     
+    - Helm does not do expansions with `<tab>`. 
 
 # General helm commands
 
- Helm needs you to remember only a few binding unlike all other Emacs
-applications. Thus, all bindings are auto documented.
+Helm depends on knowing just a few key bindings, which are auto documented in the mode-line. Where appropriate, more bindings are displayed in Helm buffer's header.
 
-By default, Helm shows you the most useful bindings in the mode-line.
-You will see some more specific commands in the header of the helm
-buffer.
-
-So when helm starts, you have to remember:
-
--   Access to action menu with
+-   To list available actions 
 
         TAB
 
--   Use persistent actions with
+-   To invoke persistent action
 
         C-z
 
--   Mark candidate with
+-   To mark a candidate
 
         M-<SPACE>
 
-So there are three bindings to remember and they are also documented
-in mode-line. For more, hitting
+For other key bindings not shown in the mode-line, 
 
         C-h m
 
-while in helm session will show you all other bindings.
-
 ## Yanking text
 
-To yank the symbol at point from `helm-current-buffer` (i.e. buffer where a
-helm command originated) to minibuffer:
+Yank symbol at point from `helm-current-buffer` (i.e. buffer where a helm command was invoked) and copy it to the minibuffer:
 
         M-n
 
-To append the next word at point from `helm-current-buffer` to minibuffer:
+To append next word at point from `helm-current-buffer` to the minibuffer:
 
         C-w
 
-# Overview of preconfigured helm commands
+# Preconfigured helm commands
 
- To start with helm, a set of commands have
-been set for you in the helm menu. The bindings of all these commands are
-prefixed with `helm-command-prefix-key` (default to `C-x c`).
+ Helm comes preconfigured with a Helm menu. Key bindings for these commands are prefixed with `helm-command-prefix-key` (default is `C-x c`).
 
-To discover more helm commands run `helm all commands`
-(helm-execute-helm-command) from the menu. Or run helm-M-x (`helm-command-prefix-key` `M-x`) and type helm.
+The menu item `helm all commands` is another way to discover Helm commands. It runs (helm-execute-helm-command). Another way is to run helm-M-x (`helm-command-prefix-key` `M-x`) and type helm.
 
-Typing `helm-command-prefix-key` before a normal command like `M-x`
-will run the helm version of that command: `helm-M-x`. If you prefer
-the helm version of a command, you should bind it to something more
-convenient like `M-x`. To replace the Emacs original keybinding, paste
-this in your init.el:
+To invoke a helm version of a command, run `helm-command-prefix-key` first. `helm-M-x` for `M-x` for example. To replace the key bindings with helm version, set it in the init.el as follows:
 
     (global-set-key (kbd "M-x") 'helm-M-x)
 
+# Special command
 
-# Special commands
-
- Not complete.
-
-`C-h m` will show you all commands available.
+`C-h m` shows Helm commands.
 
 # Other tools
 
-In addition to the above, you will find a bunch of powerful tools that
-come with helm, just browse the available helm commands with
-`M-x` `helm-`.
-
-Not complete.
+`M-x` `helm-` to browse other powerful tools that come with helm: 
 
 # Helm mode
 
- `helm-mode` will enable
-helm completion in all Emacs commands using `completing-read` or `read-file-name`.
+`helm-mode` enables helm completion globally for any Emacs command using `completing-read` or `read-file-name`.
 
-Starting with emacs-24.4 `helm-mode` provide also completion with `completion-at-point`
-and `completing-read-multiple` by implementing a helm `completion-in-region-function`.
+`helm-mode` completes with `completion-at-point` and implements `completion-in-region-function` for `completing-read-multiple` for Emacs 24.4 and later versions.
 
-What helm is providing for those native emacs commands is a generic helm function providing
-exactly the same feature emacs provides but with helm completion instead of the usual TAB completion
-provided by emacs. This generic helm completion have nothing to do with their counterparts provided
-natively by helm, e.g `execute-extended-command` vs `helm-M-x`, `find-file` vs `helm-find-files` etc...
-even if at first they may look similar. You have better time using and bounding these native helm commands
-when they are provided instead of using the generic ones.
-
-e.g:
+Helm provides generic functions for completions to replace TAB completion in Emacs with no loss of functionality. To use Helm's generic functions, first set them in init.el as follows:
 
     (global-set-key (kbd "M-x")                          'undefined)
     (global-set-key (kbd "M-x")                          'helm-M-x)
     (global-set-key (kbd "C-x r b")                      'helm-filtered-bookmarks)
     (global-set-key (kbd "C-x C-f")                      'helm-find-files)
 
-etc...
-
- To use it:
-
-    M-x helm-mode
-
-Turn it on in `init.el` with:
+Then enable in the `init.el` with:
 
     (helm-mode 1)
 
-## Customize how helm-mode behave
+Or enable interactively with: 
 
-You can disable or change the completion interface you want to use for a specific command by
-customizing `helm-completing-read-handlers-alist`.
+    M-x helm-mode
 
-See C-h v `helm-completing-read-handlers-alist` for more infos.
+## Customize helm-mode
+
+`helm-mode` behavior can be customized as follows:
+
+To disable completion or change the completion interface for a specific command, customize `helm-completing-read-handlers-alist`. See C-h v `helm-completing-read-handlers-alist` for details.
 
 ### Use helm-mode and ido-mode
 

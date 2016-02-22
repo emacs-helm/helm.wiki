@@ -156,89 +156,67 @@ Or enable interactively with:
 
 ## Customize helm-mode
 
-`helm-mode` behavior can be customized as follows:
-
-To disable completion or change the completion interface for a specific command, customize `helm-completing-read-handlers-alist`. See C-h v `helm-completing-read-handlers-alist` for details.
+To customize completion interface or disable completion for specific commands in `helm-mode`, edit `helm-completing-read-handlers-alist`. See C-h v `helm-completing-read-handlers-alist` for details.
 
 ### Use helm-mode and ido-mode
 
-If you like ido for some commands and helm for other commands, you should not enable `ido-mode`,
-instead customize `helm-completing-read-handlers-alist`; For example, you want `ido-mode`
-for `find-file-read-only` and `helm-mode` for `find-file`:
-1) In your config you turn on `helm-mode`.
-2) In customize-group `helm-mode` add to `helm-completing-read-handlers-alist`
-`find-file-read-only` as key and `ido` as value.
-In elisp it looks like this:
+To use `ido` for some commands and `helm` for others, then do not enable `ido-mode`. Instead customize `helm-completing-read-handlers-alist` to specify which command uses `ido`. 
+
+Say for example, we want `find-file-read-only` to use `ido` and  `find-file` to use `helm`, then 
+1) In your emacs init file, turn on `helm-mode`.
+2) In customize-group `helm-mode` add a key to `helm-completing-read-handlers-alist` for `find-file-read-only` with `ido` value. In elisp, it is: 
 
      (find-file-read-only . ido)
 
-That's it, now `find-file-read-only` is now using ido an `find-file` (because you did nothing)
-is using `helm-mode`.
-
-Now you want `find-alternate-file` to not use ido and to not use helm, only the vanilla emacs
-completion:
-Add an entry to `helm-completing-read-handlers-alist` like this:
+With `helm-mode` active, to specify emacs default completion instead of either `ido` or `helm`, then use nil for the key value: 
 
      (find-alternate-file . nil)
 
-# Usefuls extensions
+# Other Useful extensions
 
-You will find many helm extensions available from MELPA, many are providing features already
-implemented in helm itself, so before installing helm extensions, be sure feature is not already
-implemented in helm.
-Helm extensions provided in emacs-helm organization are generally well maintained and follow
-the helm development.
+MELPA and other repositories have many useful extensions, some of which are redundant as `helm` already provides them now. Review if they already exist as part of the default `helm-mode` before downloading new extensions. 
 
 # Interaction of helm with other emacs extensions
 
 ## linum-relative
 
-You can use linum-relative in helm by enabling it `helm-linum-relative-mode` :
+`(helm-linum-relative-mode 1)` enables linum-relative in helm. Helm buffers then display nine numbered candidates before an  after the current selection (highlighted line). `C-x <n>` jumps to before, and `C-c <n>` jumps to after the highlighted line.
+
+# The Helm workflow for files, directories and buffers
+
+New Helm workflow uses fewer buffers. Whereas the old workflow opened many dired buffers stacked in the workspace, the new approach uses virtual dired buffers without cluttering the buffer list with many dired buffers.  The decluttering of buffers also helps with running `helm-locate` without conflicts; there's also less need to resort to other workarounds, such as running `helm-multi-files`. 
+
+The new approach uses `helm-find-files` as the starting point, never opens dired buffers yet provides easy access to common helm commands, such as grep, locate, find, etc. These helm commands, moreover, are not limited to current directory because helm now allows marking files in other directories before running the commands. 
+
+Other quick jumping off features of `helm-find-files`:
 
 
-Once the mode enabled with `(helm-linum-relative-mode 1)` you will see the relative candidates numbers
-in your helm buffers, you can jump to the nine numbered candidates before or after current selection 
-(the line highlighted in your helm buffer) by using `C-x <n>` for the ones before selection and `C-c <n>` for the ones after.
+`C-x C-d` (`helm-browse-project`) shows buffers and files in the project
 
-# The Helm workflow with files, directories and buffers
+`C-c C-d` with prefix argument shows files in this directory and its subdirectories recursively
 
-Old helm users were used to throw many sources in one buffer (e.g helm-mini, helm-for-files)
-and just type in pattern to find their files, and use dired to open their directories.
-This approach is like in emacs based on default-directory and current-buffer and limit you to this
-zone, thus it leave tons of dired buffers open.
-Also one of the thing people like which is particularly inefficient is running helm-locate at the same
-time with all others source, an alternative of this have been done with `helm-multi-files` which prevent
-running locate at the same time with all other sources, but it is not the best you can do with helm.
+When using [helm-ls-git](https://github.com/emacs-helm/helm-ls-git) and [helm-ls-hg](https://github.com/emacs-helm/helm-ls-hg), files under version control have a corresponding backend indicator.
 
-The new approach is using `helm-find-files` as a starting point and never open a dired buffer.
-You can see `helm-find-files` like a virtual dired buffer that you can use anywhere.
-From `helm-find-files`, you have access to many other helm commands (e.g grep, locate, find, etc...) and
-you are not limited to current directory, you can for example mark several files from different directories and
-run helm grep on them.
-Always from `helm-find-files` you can run `C-x C-d` (`helm-browse-project`) which allow you to see
-all buffers under this directory and all files in project.
-If you use [helm-ls-git](https://github.com/emacs-helm/helm-ls-git) and [helm-ls-hg](https://github.com/emacs-helm/helm-ls-hg)
-the files under this directory will be shown using the corresponding backend, otherwise, if the directory is not
-under version controls you will have to give a prefix arg the first time you run `C-c C-d` to see all files under
-this directory (recursively).
-At any time, you can switch back to `helm-find-files` using `C-x C-f`.
-During this session you can also switch back to the resumed helm sources you ran previously using `C-x C-b`, or the very last
-with `C-x b`.
-The history of your directories from `helm-find-files` is accessed with `M-p` and the full history of files (`file-name-history`) is
-accessed via `C-c h`.
+`C-x C-b` to switch back to the resumed helm sources 
+
+`M-p` to access history of directories access by `helm-find-files`
+
+`C-c h` to access the full history of files (`file-name-history`)
+
+`C-x C-f` switches back to `helm-find-files`
 
 # Usefuls links
 
-You can have infos about helm on Github.
- <https://github.com/emacs-helm/helm>
-
- And a very detailed tutorial about the possibilities of Helm by the user Tuhdo:
+Helm on Github.
+  <https://github.com/emacs-helm/helm>
+ 
+A tutorial showing Helm's versatility (by helm user, Tuhdo):
   <http://tuhdo.github.io/helm-intro.html>
 
-You can ask on the helm mailing-list by subscribing at:
+Subscribe to helm mailing-list: 
  <https://groups.google.com/group/emacs-helm?hl=en>
 
-Or at gmane: [gmane.emacs.helm.user](http://dir.gmane.org/gmane.emacs.helm.user)
+Helm on gmane: [gmane.emacs.helm.user](http://dir.gmane.org/gmane.emacs.helm.user)
 
 !REF
 

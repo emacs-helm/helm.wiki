@@ -199,7 +199,7 @@ When using [helm-ls-git](https://github.com/emacs-helm/helm-ls-git) and [helm-ls
 
 `C-x C-b` to switch back to the resumed helm sources 
 
-`M-p` to access history of directories access by `helm-find-files`
+`M-p` to access history of `helm-find-files`
 
 `C-c h` to access the full history of files (`file-name-history`)
 

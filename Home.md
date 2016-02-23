@@ -5,14 +5,14 @@
 
 - [Helm wiki maintainer instructions](#helm-wiki-maintainer-instructions)
 - [Install](#install)
-- [Emacs completion vs Helm](#emacs-completion-vs-helm)
+- [Completion in Emacs vs. Helm](#emacs-completion-vs-helm)
     - [Emacs default completion is **minibuffer centric**](#emacs-default-completion-is-minibuffer-centric)
     - [Helm is **completion window centric**](#helm-is-completion-window-centric)
-    - [The key implications of the helm "mental model"](#the-key-implications-of-the-helm-mental-model)
-- [General helm commands](#general-helm-commands)
+    - [The key to helm's "mental model"](#the-key-implications-of-the-helm-mental-model)
+- [Helm commands, general](#general-helm-commands)
     - [Yanking text](#yanking-text)
-- [Overview of preconfigured helm commands](#overview-of-preconfigured-helm-commands)
-- [Special commands](#special-commands)
+- [Helm commands, preconfigured](#overview-of-preconfigured-helm-commands)
+- [Helm commands, special](#special-commands)
 - [Other tools](#other-tools)
 - [Helm mode](#helm-mode)
     - [Customize how helm-mode behave](#customize-how-helm-mode-behave)
@@ -39,9 +39,9 @@ First get the files from the git repo:
 
 The Helm git repo is at:
  <https://github.com/emacs-helm/helm>
- There, you will find tarballs of differents versions in the `Tags` section.
+See the `Tags` section for tarballs for different versions. 
 
-To get it with git:
+To get the files with git:
 
     git clone https://github.com/emacs-helm/helm
 
@@ -117,7 +117,7 @@ To append next word at point from `helm-current-buffer` to the minibuffer:
 
 # Preconfigured helm commands
 
- Helm comes preconfigured with a Helm menu. Key bindings for these commands are prefixed with `helm-command-prefix-key` (default is `C-x c`).
+Helm comes preconfigured with a Helm menu. Key bindings for these commands are prefixed with `helm-command-prefix-key` (default is `C-x c`).
 
 The menu item `helm all commands` is another way to discover Helm commands. It runs (helm-execute-helm-command). Another way is to run helm-M-x (`helm-command-prefix-key` `M-x`) and type helm.
 

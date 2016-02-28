@@ -5,23 +5,21 @@
 
 - [Helm wiki maintainer instructions](#helm-wiki-maintainer-instructions)
 - [Install](#install)
-- [Completion in Emacs vs. Helm](#emacs-completion-vs-helm)
-    - [Emacs default completion is **minibuffer centric**](#emacs-default-completion-is-minibuffer-centric)
-    - [Helm is **completion window centric**](#helm-is-completion-window-centric)
-    - [The key to helm's "mental model"](#the-key-implications-of-the-helm-mental-model)
-- [Helm commands, general](#general-helm-commands)
+- [Emacs completion vs Helm](#emacs-completion-vs-helm)
+    - [Helm's "mental model"](#helms-mental-model)
+- [General helm commands](#general-helm-commands)
     - [Yanking text](#yanking-text)
-- [Helm commands, preconfigured](#overview-of-preconfigured-helm-commands)
-- [Helm commands, special](#special-commands)
-- [Other tools](#other-tools)
-- [Helm mode](#helm-mode)
-    - [Customize how helm-mode behave](#customize-how-helm-mode-behave)
-        - [Use helm-mode and ido-mode](#use-helm-mode-and-ido-mode)
-- [Usefuls extensions](#usefuls-extensions)
-- [Interaction of helm with other emacs extensions](#interaction-of-helm-with-other-emacs-extensions)
+- [Preconfigured helm commands](#preconfigured-helm-commands)
+- [Show helm commands](#show-helm-commands)
+- [Browse other tools](#browse-other-tools)
+- [helm-mode](#helm-mode)
+    - [Customize helm-mode](#customize-helm-mode)
+    - [Use helm-mode and ido-mode](#use-helm-mode-and-ido-mode)
+- [Other useful extensions](#other-useful-extensions)
+- [Helm with other emacs extensions](#helm-with-other-emacs-extensions)
     - [linum-relative](#linum-relative)
-- [The Helm workflow with files, directories and buffers](#the-helm-workflow-with-files-directories-and-buffers)
-- [Usefuls links](#usefuls-links)
+- [Helm workflow for files, directories and buffers](#helm-workflow-for-files-directories-and-buffers)
+- [Useful links](#useful-links)
 
 <!-- markdown-toc end -->
 
@@ -62,19 +60,13 @@ WARNING: When helm is installed using custom autoloads or with a personal config
 # Emacs completion vs Helm
 
 The default minibuffer completion in Emacs changes in subtle ways in Helm that trip new Helm users
-([1][mental1], [2][mental2], [3][mental3]). 
+([1][mental1], [2][mental2], [3][mental3]).  Emacs default completion is **minibuffer centric**. Helm is **completion-window centric**. 
 
-## Emacs default completion is **minibuffer centric**
+In Emacs default, `<tab>` narrows selections in the **minibuffer**. Typing more keys followed by `<tab>` keeps narrowing the selections in the minibuffer. At anytime, hitting `<enter>` selects the item from the minibuffer. All the interactivity happens in the **minibuffer**.
 
-`<tab>` in Emacs narrows selections in the minibuffer. Typing more keys followed by `<tab>` keeps narrowing the selections in the minibuffer. At anytime, hitting `<enter>` selects the item from the minibuffer. All the interactivity happens in the **minibuffer**.
+In Helm, all the interactivity happens in the **completion window** (and not in the minibuffer). The currently highlighted item in the completion window is where the action takes place.  Typing new keystrokes narrows the **completion window**. Finish typing until the desired item is highlighted. Or navigate to it using `<C-n>`. Hitting `<enter>` at anytime selects the highlighted item from the **completion window**.
 
-## Helm is **completion window centric**
-
-In Helm, all the interactivity happens in the completion window (and not the minibuffer). More specifically on the currently highlighted item in the completion window. 
-
-Typing new keystrokes narrows the **completion window**. Finish typing until the desired item is highlighted. Or navigate to it using `<C-n>`.  At anytime, hitting `<enter>` selects the item from the **completion window**.
-
-## The main change when using helm way of completion
+## Helm's mental model
 
 1. `<tab>` is unneeded
 
@@ -83,57 +75,55 @@ Typing new keystrokes narrows the **completion window**. Finish typing until the
 2. `<tab>` in Helm is used for alternate **actions**. 
 
     - Helm offers multiple actions for completion through `<tab>`. This is a primary feature of Helm completion process.     
-    - Helm does not do expansions with `<tab>`. 
+    - Helm therefore does not do expansions with `<tab>`. 
 
 # General helm commands
 
-Helm depends on knowing just a few key bindings, which are auto documented in the mode-line. Where appropriate, more bindings are displayed in Helm buffer's header.
+Helm's functionality needs only a few general key bindings as shown below. These are also auto documented in the mode-line. 
 
--   To list available actions 
+`TAB` lists available actions  
 
-        TAB
+`C-z` invokes the persistent action
 
--   To invoke persistent action
+`M-<SPACE>` marks a candidate
 
-        C-z
+`C-h m` shows other key bindings besides those shown in the modeline 
 
--   To mark a candidate
-
-        M-<SPACE>
-
-For other key bindings not shown in the mode-line, 
-
-        C-h m
+Also look in the Helm buffer's header for any other active key bindings.
 
 ## Yanking text
 
-Yank symbol at point from `helm-current-buffer` (i.e. buffer where a helm command was invoked) and copy it to the minibuffer:
+Yank symbol at point from `helm-current-buffer` (i.e. buffer where a helm command was invoked):
 
-        M-n
+`M-n` copies yanked symbol to minibuffer
 
-To append next word at point from `helm-current-buffer` to the minibuffer:
-
-        C-w
+`C-w` appends word next to point to the minibuffer
 
 # Preconfigured helm commands
 
-Helm comes preconfigured with a Helm menu. Key bindings for these commands are prefixed with `helm-command-prefix-key` (default is `C-x c`).
+`helm-command-prefix-key` is the prefix for the preconfigured helm menu
 
-The menu item `helm all commands` is another way to discover Helm commands. It runs (helm-execute-helm-command). Another way is to run helm-M-x (`helm-command-prefix-key` `M-x`) and type helm.
+`C-x c` is the default key binding for `helm-command-prefix-key`
 
-To invoke a helm version of a command, run `helm-command-prefix-key` first. `helm-M-x` for `M-x` for example. To replace the key bindings with helm version, set it in the init.el as follows:
+`helm-M-x` and then type `helm` to discover helm commands. This is the same as running (`helm-command-prefix-key` `M-x`).
+
+`helm all commands` menu item is another way to discover helm commands. It runs `(helm-execute-helm-command)`. 
+
+`helm-command-prefix-key` followed by any regular emacs key invokes the helm version of the same command. For example, `helm-M-x` for `M-x`.
+
+To run the helm version of a command with a key binding, set it in the init.el as follows:
 
     (global-set-key (kbd "M-x") 'helm-M-x)
 
-# Special command
+# Show helm commands
 
-`C-h m` shows Helm commands.
+`C-h m` shows helm commands and currently active key bindings
 
-# Other tools
+# Browse other tools
 
-`M-x` `helm-` to browse other powerful tools that come with helm: 
+`M-x` `helm-` to browse other installed helm tools. 
 
-# Helm mode
+# helm-mode
 
 `helm-mode` enables helm completion globally for any Emacs command using `completing-read` or `read-file-name`.
 
@@ -172,17 +162,17 @@ With `helm-mode` active, to specify emacs default completion instead of either `
 
      (find-alternate-file . nil)
 
-# Other Useful extensions
+# Other useful extensions
 
 MELPA and other repositories have many useful extensions, some of which are redundant as `helm` already provides them now. Review if they already exist as part of the default `helm-mode` before downloading new extensions. 
 
-# Interaction of helm with other emacs extensions
+# Helm with other emacs extensions
 
 ## linum-relative
 
 `(helm-linum-relative-mode 1)` enables linum-relative in helm. Helm buffers then display nine numbered candidates before an  after the current selection (highlighted line). `C-x <n>` jumps to before, and `C-c <n>` jumps to after the highlighted line.
 
-# The Helm workflow for files, directories and buffers
+# Helm workflow for files, directories and buffers
 
 New Helm workflow uses fewer buffers. Whereas the old workflow opened many dired buffers stacked in the workspace, the new approach uses virtual dired buffers without cluttering the buffer list with many dired buffers.  The decluttering of buffers also helps with running `helm-locate` without conflicts; there's also less need to resort to other workarounds, such as running `helm-multi-files`. 
 
@@ -205,7 +195,7 @@ When using [helm-ls-git](https://github.com/emacs-helm/helm-ls-git) and [helm-ls
 
 `C-x C-f` switches back to `helm-find-files`
 
-# Usefuls links
+# Useful links
 
 Helm on Github.
   <https://github.com/emacs-helm/helm>

@@ -6,7 +6,7 @@
 - [Helm wiki maintainer instructions](#helm-wiki-maintainer-instructions)
 - [Install](#install)
 - [Emacs completion vs Helm](#emacs-completion-vs-helm)
-    - [Helm's "mental model"](#helms-mental-model)
+    - [Helm interaction model](#helm-interaction-model)
 - [General helm commands](#general-helm-commands)
     - [Yanking text](#yanking-text)
 - [Preconfigured helm commands](#preconfigured-helm-commands)
@@ -66,16 +66,15 @@ In Emacs default, `<tab>` narrows selections in the **minibuffer**. Typing more 
 
 In Helm, all the interactivity happens in the **completion window** (and not in the minibuffer). The currently highlighted item in the completion window is where the action takes place.  Typing new keystrokes narrows the **completion window**. Finish typing until the desired item is highlighted. Or navigate to it using `<C-n>`. Hitting `<enter>` at anytime selects the highlighted item from the **completion window**.
 
-## Helm's mental model
+## Helm interaction model
 
-1. `<tab>` is unneeded
+Helm's interactivity makes the `<tab>` key redundant for expansions because the selection candidates are already made visible in the Helm window by default. So, 
 
-    - Narrowing and selecting does not use the minibuffer. No point transforming it like the regular Emacs completion.
+1. `<tab>` is unneeded. Moreover, narrowing and selecting do not use the minibuffer area; no point transforming minibuffer with completion candidates.
 
-2. `<tab>` in Helm is used for alternate **actions**. 
+2. `<tab>` in Helm is therefore used for alternate **actions**. Since this feature is essential part of Helm completion process, Helm therefore does not do expansions with `<tab>`. 
 
-    - Helm offers multiple actions for completion through `<tab>`. This is a primary feature of Helm completion process.     
-    - Helm therefore does not do expansions with `<tab>`. 
+Because the `<tab>` key is so ingrained in the muscle memory of long-time Emacs users, transition to Helm's interactivity will require a conscious mental adjustment to ignore `<tab>` key when completing and go straight to `<RET>` key. Helm's approach to completion on the whole takes fewer keystrokes yet provides better visual cues.
 
 # General helm commands
 

@@ -5,7 +5,7 @@
 
 - [Helm wiki maintainer instructions](#helm-wiki-maintainer-instructions)
 - [Install](#install)
-- [Emacs completion vs Helm](#emacs-completion-vs-helm)
+- [Helm completion vs Emacs completion](#helm-completion-vs-emacs-completion)
     - [Helm interaction model](#helm-interaction-model)
 - [General helm commands](#general-helm-commands)
     - [Yanking text](#yanking-text)
@@ -57,24 +57,25 @@ For a quick tryout, use the shell script provided with helm. Run it in shell:
 
 WARNING: When helm is installed using custom autoloads or with a personal configurations, debug them properly to avoid random failures.
 
-# Emacs completion vs Helm
+# Helm completion vs Emacs completion
 
-The default minibuffer completion in Emacs changes in subtle ways in Helm that trip new Helm users
-([1][mental1], [2][mental2], [3][mental3]).  Emacs default completion is **minibuffer centric**. Helm is **completion-window centric**. 
+Helm completion changes the default minibuffer completion in Emacs. Since this change is subtle in key bindings yet novel in visual feedback, new Helm users have been tripped ([1][mental1], [2][mental2], [3][mental3]). 
+
+Why the change? Because Emacs default completion is **minibuffer centric**, whereas Helm is **completion-window centric**. 
 
 In Emacs default, `<tab>` narrows selections in the **minibuffer**. Typing more keys followed by `<tab>` keeps narrowing the selections in the minibuffer. At anytime, hitting `<enter>` selects the item from the minibuffer. All the interactivity happens in the **minibuffer**.
 
-In Helm, all the interactivity happens in the **completion window** (and not in the minibuffer). The currently highlighted item in the completion window is where the action takes place.  Typing new keystrokes narrows the **completion window**. Finish typing until the desired item is highlighted. Or navigate to it using `<C-n>`. Hitting `<enter>` at anytime selects the highlighted item from the **completion window**.
+In Helm, on the other-hand, all the interactivity happens in the **completion window** (and **not** in the minibuffer). The action takes place at currently highlighted item in the completion window.  Typing new keystrokes narrows the **completion window**. Finish typing until the desired item is highlighted or navigate to it using `<C-n>`. Hitting `<enter>` at anytime selects the highlighted item from the **completion window**.
 
 ## Helm interaction model
 
-Helm's interactivity makes the `<tab>` key redundant for expansions because the selection candidates are already made visible in the Helm window by default. So, 
+Helm's interactivity makes the `<tab>` key redundant for expansions because the selection candidates are already made visible in the Helm completion window by default. So, 
 
 1. `<tab>` is unneeded. Moreover, narrowing and selecting do not use the minibuffer area; no point transforming minibuffer with completion candidates.
 
 2. `<tab>` in Helm is therefore used for alternate **actions**. Since this feature is essential part of Helm completion process, Helm therefore does not do expansions with `<tab>`. 
 
-Because the `<tab>` key is so ingrained in the muscle memory of long-time Emacs users, transition to Helm's interactivity will require a conscious mental adjustment to ignore `<tab>` key when completing and go straight to `<RET>` key. Helm's approach to completion on the whole takes fewer keystrokes yet provides better visual cues.
+Because the `<tab>` key is so ingrained in the muscle memory of long-time Emacs users, transition to Helm's interactivity will require a conscious visual adjustment (to look in the completion window), and a conscious mental adjustment to ignore `<tab>` key when completing and go straight to `<RET>` key. Helm's approach to completion on the whole takes fewer keystrokes, provides better visual cues, yet completes quicker.
 
 # General helm commands
 

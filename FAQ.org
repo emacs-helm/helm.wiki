@@ -1,13 +1,15 @@
 * Frequently Asked Questions (FAQ). 					:TOC:
+   
    - [[#where-is-helm-documentation][Where is Helm documentation?]]
    - [[#why-does-melpa-update-give-errors][Why does MELPA update give errors?]]
+   - [[#why-is-calling-helm-m-x-with-a-prefix-argument-giving-an-error][Why is calling ~helm-M-x~ with a prefix argument giving an error?]]
+   - [[#how-do-i-get-helm-and-popwin-to-play-nice][How do I get Helm and Popwin to play nice?]]
+   - [[#what-happened-to-the-grep-and-multi-occur-commands][What happened to the =grep= and =multi-occur= commands?]]
+   - [[#why-cant-i-exit-completing-read-with-an-empty-string][Why can't I exit ~completing-read~ with an empty string?]]
    - [[#why-am-i-getting-warnings-when-compiling-with-emacs-2431][Why am I getting warnings when compiling with emacs-24.3.1?]]
    - [[#why-is-function-put-void][Why is ~function-put~ void?]]
-   - [[#why-is-calling-helm-m-x-with-a-prefix-argument-giving-an-error][Why is calling ~helm-M-x~ with a prefix argument giving an error?]]
-   - [[#why-cant-i-exit-completing-read-with-an-empty-string][Why can't I exit ~completing-read~ with an empty string?]]
    - [[#why-is-a-customizable-helm-source-nil][Why is a customizable Helm source ~nil~?]]
    - [[#why-did-the-debugger-enter-lisp-error-void-variable-\\\][Why did the debugger enter Lisp error: ~(void-variable \.\.\.)~?]]
-   - [[#what-happened-to-the-grep-and-multi-occur-commands][What happened to the =grep= and =multi-occur= commands?]]
 
 ** Where is Helm documentation?
 
@@ -34,6 +36,27 @@ If problem persists, [[https://github.com/emacs-helm/helm/issues][report an issu
 - After upgrading (helm or whatever), you will have to restart emacs (expect problems otherwise).
 - [[https://github.com/jwiegley/emacs-async][emacs-async]] is available as [[https://melpa.org/#/async][async]] in MELPA.
 - Async compilation of packages can be disabled per package or globally in =async-bytecomp.el=. If you do so, don't complain if you have errors after upgrading Helm or Helm modules.
+** Why is calling ~helm-M-x~ with a prefix argument giving an error?
+
+*Use prefix args after starting helm-M-x, not before*.
+
+Read the Helm documentation (~helm-documentation~, bound by default to =<helm-prefix> h h=).
+
+Also see Wiki page for ~helm-M-x~.
+
+** How do I get Helm and Popwin to play nice?
+*See the [[https://github.com/emacs-helm/helm/wiki/Popwin][wiki page on working with Popwin]]*.
+
+** What happened to the =grep= and =multi-occur= commands?
+*They have been removed due to redundancy*.
+
+The =grep= (~helm-do-grep~, ~helm-do-zgrep~, ~helm-do-pdfgrep~) and =multi-occur= (~helm-multi-occur~)commands can be started from ~helm-find-files~ and file-related commands (e.g. ~helm-locate~).
+
+** Why can't I exit ~completing-read~ with an empty string?
+
+*Hit C-RET or M-RET*.
+
+This can be seen in the mode line.
 
 ** Why am I getting warnings when compiling with emacs-24.3.1?
 
@@ -46,20 +69,6 @@ Helm has no warnings when compiling with emacs-24.4 or later. When compiling wit
 *Reinstall Helm*.
 
 This is due to a bad installation of Helm (see [[https://github.com/emacs-helm/helm/wiki#ihaveupdatedfrommelpaandihaveerrors][here]]). 
-
-** Why is calling ~helm-M-x~ with a prefix argument giving an error?
-
-*Use prefix args after starting helm-M-x, not before*.
-
-Read the Helm documentation (~helm-documentation~, bound by default to =<helm-prefix> h h=).
-
-Also see Wiki page for ~helm-M-x~.
-
-** Why can't I exit ~completing-read~ with an empty string?
-
-*Hit C-RET or M-RET*.
-
-This can be seen in the mode line.
 
 ** Why is a customizable Helm source ~nil~?
 
@@ -99,9 +108,3 @@ You can also set up the source yourself:
 *May be due to using session.el*.
 
 See [[https://github.com/emacs-helm/helm/issues/94][here]] for how to fix this.
-
-** What happened to the =grep= and =multi-occur= commands?
-
-*They have been removed due to redundancy*.
-
-The =grep= (~helm-do-grep~, ~helm-do-zgrep~, ~helm-do-pdfgrep~) and =multi-occur= (~helm-multi-occur~)commands can be started from ~helm-find-files~ and file-related commands (e.g. ~helm-locate~).

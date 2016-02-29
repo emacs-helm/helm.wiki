@@ -18,7 +18,7 @@ The ~helm-info-at-point~ command searches for the symbol at point in the Helm so
 
 The default sources are:
 
-- [[GNU%20Emacs%20Lisp%20Reference%20Manual][GNU Emacs Lisp Reference]] manual
+- [[https://www.gnu.org/software/emacs/manual/html_node/elisp/index.html][GNU Emacs Lisp Reference]] manual
 - [[http://www.gnu.org/software/emacs/manual/html_mono/cl.html][GNU Emacs Common Lisp Emulation]] manual
 - [[https://www.gnu.org/software/emacs/manual/html_node/eieio/][EIEIO]] manual
 - Info =dir= node

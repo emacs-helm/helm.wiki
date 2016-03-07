@@ -23,7 +23,7 @@ An example usage of ~helm~ is below:
 #+BEGIN_SRC emacs-lisp
   (defun my-first-helm-command ()
     (interactive)
-    (helm :candidates 'my-source
+    (helm :sources 'my-source
           :buffer "*helm my command*"))
 #+END_SRC
 

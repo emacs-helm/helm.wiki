@@ -125,8 +125,8 @@ You can rename your files by replacing only part of filenames matching
 a regexp.
 e.g Rename recursively all files with ~.JPG~ extension to ~.jpg~:
 Use the ~helm-file-globstar~ feature described in previous section by
-entering at end of ~helm-find-files pattern~ ~**.JPG~, then hit ~M-%~,
-at first prompt enter "JPG", at second "jpg" and hit ~RET~.
+entering at end of ~helm-find-files~ pattern ~**.JPG~, then hit ~M-%~,
+at first prompt enter ~JPG~, at second ~jpg~ and hit ~RET~.
 
 ** Copy
 

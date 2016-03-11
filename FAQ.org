@@ -97,7 +97,7 @@ You can also set up the source yourself:
 #+BEGIN_SRC emacs-lisp
 (with-eval-after-load "helm-regexp.el"
   (setq helm-source-occur (helm-make-source "Occur" 'helm-source-multi-occur))
-  (setq helm-source-occur (helm-make-source "Moccur" 'helm-source-multi-occur)))
+  (setq helm-source-moccur (helm-make-source "Moccur" 'helm-source-multi-occur)))
 #+END_SRC
 
 *** Notes

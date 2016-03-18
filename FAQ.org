@@ -50,10 +50,7 @@ Also see Wiki page for ~helm-M-x~.
 ** What happened to the =grep= and =multi-occur= commands?
 *They have been removed due to redundancy*.
 
-The =grep= (~helm-do-grep~, ~helm-do-zgrep~, ~helm-do-pdfgrep~) and =multi-occur= (~helm-multi-occur~) commands
-got removed because they were unuseful as you can use them from ~helm-find-files~ and file-related commands (e.g. ~helm-locate~).
-So now if you want to run helm grep, start ~helm-find-files~, choose you files and hit ~C-s~.
-The only difference now is that you hit ~C-s~ instead of ~RET~.  Not the end of the world! 
+The =grep= (~helm-do-grep~, ~helm-do-zgrep~, ~helm-do-pdfgrep~) and =multi-occur= (~helm-multi-occur~)commands can be started from ~helm-find-files~ and file-related commands (e.g. ~helm-locate~).
 
 ** Why can't I exit ~completing-read~ with an empty string?
 

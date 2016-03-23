@@ -3,7 +3,7 @@ If your system supports it, you should run the =emacs-helm.sh= script to start a
 
 This is useful for debugging, and easier than starting Emacs with =emacs -Q= and configuring Helm from from scratch.
 
-If Helm is installed via MELPA, the =emacs-helm.sh= script should be located at `~/.emacs.d/elpa/helm-<version>/emacs-helm.sh`.
+If Helm is installed via MELPA, the =emacs-helm.sh= script should be located at =~/.emacs.d/elpa/helm-<version>/emacs-helm.sh=.
 
 ** =emacs -Q=
 

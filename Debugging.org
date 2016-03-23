@@ -1,3 +1,6 @@
 If you experience problems with Helm, be sure to reproduce the problem starting with =emacs -Q= and then installing Helm as described in the Install section. 
 
-You can also run =emacs-helm.sh= directly if it is supported by your system.
+** =emacs-helm.sh=
+You can also run the =emacs-helm.sh= script to start an Emacs instance with minimal, Helm-specific configuration. This is useful for debugging.
+
+If Helm is installed via MELPA, the =emacs-helm.sh= script should be located at `~/.emacs.d/elpa/helm-<version>/emacs-helm.sh`.

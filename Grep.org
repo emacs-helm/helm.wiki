@@ -4,7 +4,8 @@ Features include:
 
 - Incremental
 - Recursive
-- Supports wildcards 
+- Supports wildcards
+- Allow multi matching
 - Respects ~grep-fine-ignored-files~ and ~grep-find-ignored-directories~ variables
 - Faster than Emacs =grep=
 
@@ -31,6 +32,7 @@ To grep marked files, just mark some files with =C-<space>= and launch =grep=. M
 Go to the root of the directory you want to =grep= in, then hit TAB to open the action menu and choose =grep= with a prefix argument (=C-u=).
 
 You will be prompted for types of files to search. Wildcard syntax like =\*.el= (which searches only files ending in =.el=) is allowed.
+With ack-grep you will be prompted instead for ack-grep types, see ack-grep documentation on how define types in your .ackrc file.
 
 By default, the extension of the file at point is used when the cursor is on a file name. If the cursor is at root of a directory, all the file name extensions found in the directory and not matching
 the variable ~grep-find-ignored-files~ are inserted into the prompt.
@@ -66,21 +68,13 @@ This can be done by customizing the ~helm-grep-default-command~ variable. See th
         "grep --color=always -d recurse %e -n%cH -e %p %f")
 #+END_SRC
 
-*Note*:
-The non-matched part of the resulting lines in grep will be hidden when using =--color=always=. To fix this you have to set the environmental variable =GREP_COLORS= for Emacs:
-
-#+BEGIN_SRC emacs-lisp
-  (setenv "GREP_COLORS" "ms=30;43:mc=30;43:sl=01;37:cx=:fn=35:ln=32:bn=32:se=36")
-#+END_SRC
-
-This will colorize matched items in black/yellow.
 
 **** ack-grep
 #+BEGIN_SRC emacs-lisp
   (setq helm-grep-default-command
-        "ack-grep -Hn --smart-case --no-group %e %p %f"
+        "ack-grep -Hn --color --smart-case --no-group %e %p %f"
         helm-grep-default-recurse-command
-        "ack-grep -H --smart-case --no-group %e %p %f")
+        "ack-grep -H --color --smart-case --no-group %e %p %f")
 #+END_SRC
 
 **** git-grep
@@ -91,6 +85,11 @@ This will colorize matched items in black/yellow.
 #+END_SRC
 
 The color of git-grep can be customized from global =.gitconfig= file.
+
+NOTE: Now ~--color~ is enabled everywhere by default.
+Even if by default grep and ack-grep are using --color You should specify this option
+to ensure all patterns are highlighted when using multi matches (i.e add a space between each pattern).
+
 ** Other search tools
 
 Helm =grep= supports other tools like [[https://github.com/ggreer/the_silver_searcher][ag]], [[https://github.com/monochromegane/the_platinum_searcher][pt]], and =git-grep=.

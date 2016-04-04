@@ -5,6 +5,9 @@
 
 - [Helm wiki maintainer instructions](#helm-wiki-maintainer-instructions)
 - [Install](#install)
+    - [From source code](#from-source-code)
+        - [Dependencies](#dependencies)
+    - [From MELPA](#from-melpa)
 - [Helm completion vs Emacs completion](#helm-completion-vs-emacs-completion)
     - [Helm interaction model](#helm-interaction-model)
 - [General helm commands](#general-helm-commands)
@@ -14,7 +17,7 @@
 - [Browse other tools](#browse-other-tools)
 - [helm-mode](#helm-mode)
     - [Customize helm-mode](#customize-helm-mode)
-    - [Use helm-mode and ido-mode](#use-helm-mode-and-ido-mode)
+        - [Use helm-mode and ido-mode](#use-helm-mode-and-ido-mode)
 - [Other useful extensions](#other-useful-extensions)
 - [Helm with other emacs extensions](#helm-with-other-emacs-extensions)
     - [linum-relative](#linum-relative)

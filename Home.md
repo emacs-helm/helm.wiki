@@ -64,9 +64,12 @@ Edit your `init.el` file and add:
 ```
 
 
-For a quick tryout, use the shell script provided with helm. Run it in shell: 
+For a quick tryout, use the shell script provided with helm. Run it in shell from your helm directory: 
 
     ./emacs-helm.sh
+
+_Note:_ You can create a symlink of `emacs-helm.sh`.
+When reporting a bug always verify if helm works as expected from  `emacs-helm.sh`.
 
 _WARNING:_ When helm is installed using custom autoloads or with a personal configurations, debug them properly to avoid random failures.
 
@@ -78,13 +81,17 @@ Helm can also be installed from MELPA repository at http://melpa.org/. No furthe
 
 _WARNING:_ Helm upgrades from MELPA repository encountered errors because of the way package.el fetched and compiled updates for existing packages. To get around these errors, Helm adds Async as a dependency package install. Async forces compilation in a clean environment, which solves those compilation errors. Since async has other benefits as well, both for Helm and other packages, we recommend installing async even for Helm installs using git. See FAQ for details.
 
-_Note:_ Restart Emacs for Helm updates from MELPA repositories to take effect.
+_Note:_ Always restart Emacs for Helm updates from MELPA repositories to take effect.
 
-_Note to Linux Distributions Maintainers_
-
-For a quick tryout, use the shell script provided with helm. Run it in shell: 
+For a quick tryout, use the shell script provided with helm. Run it in shell from your helm directory: 
 
     ./emacs-helm.sh
+
+_Note:_ You can create a symlink of `emacs-helm.sh`.
+When reporting a bug always verify if helm works as expected from  `emacs-helm.sh`.
+
+
+_Note to Linux Distributions Maintainers_
 
 Only the extensions in the github emacs-helm repository are supported.
 

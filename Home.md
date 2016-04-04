@@ -33,6 +33,15 @@
 
 # Install
 
+## From source code
+
+### Dependencies
+
+Only [popup](https://github.com/auto-complete/popup-el) is needed, but
+you should also install [async](https://github.com/jwiegley/emacs-async)
+which will allow you to copy/rename etc... asynchronously from helm.
+Note that async is mandatory when installing from MELPA see below installation from MELPA.
+
 First get the files from the git repo:
 
 The Helm git repo is at:
@@ -51,21 +60,28 @@ Edit your `init.el` file and add:
 (require 'helm-config)
 ```
 
+
 For a quick tryout, use the shell script provided with helm. Run it in shell: 
 
     ./emacs-helm.sh
 
-WARNING: When helm is installed using custom autoloads or with a personal configurations, debug them properly to avoid random failures.
+_WARNING:_ When helm is installed using custom autoloads or with a personal configurations, debug them properly to avoid random failures.
+
+## From MELPA
 
 Helm can also be installed from MELPA repository at http://melpa.org/. No further configuration is necessary to run helm other than perhaps a one-line entry in the Emacs init file:
 
 (require 'helm-config)
 
-WARNING: Helm upgrades from MELPA repository encountered errors because of the way package.el fetched and compiled updates for existing packages. To get around these errors, Helm adds Async as a dependency package install. Async forces compilation in a clean environment, which solves those compilation errors. Since async has other benefits as well, both for Helm and other packages, we recommend installing async even for Helm installs using git. See FAQ for details.
+_WARNING:_ Helm upgrades from MELPA repository encountered errors because of the way package.el fetched and compiled updates for existing packages. To get around these errors, Helm adds Async as a dependency package install. Async forces compilation in a clean environment, which solves those compilation errors. Since async has other benefits as well, both for Helm and other packages, we recommend installing async even for Helm installs using git. See FAQ for details.
 
-Note: Restart Emacs for Helm updates from MELPA repositories to take effect.
+_Note:_ Restart Emacs for Helm updates from MELPA repositories to take effect.
 
-Note to Linux Distributions Maintainers
+_Note to Linux Distributions Maintainers_
+
+For a quick tryout, use the shell script provided with helm. Run it in shell: 
+
+    ./emacs-helm.sh
 
 Only the extensions in the github emacs-helm repository are supported.
 

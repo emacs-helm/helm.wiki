@@ -57,6 +57,18 @@ For a quick tryout, use the shell script provided with helm. Run it in shell:
 
 WARNING: When helm is installed using custom autoloads or with a personal configurations, debug them properly to avoid random failures.
 
+Helm can also be installed from MELPA repository at http://melpa.org/. No further configuration is necessary to run helm other than perhaps a one-line entry in the Emacs init file:
+
+(require 'helm-config)
+
+WARNING: Helm upgrades from MELPA repository encountered errors because of the way package.el fetched and compiled updates for existing packages. To get around these errors, Helm adds Async as a dependency package install. Async forces compilation in a clean environment, which solves those compilation errors. Since async has other benefits as well, both for Helm and other packages, we recommend installing async even for Helm installs using git. See FAQ for details.
+
+Note: Restart Emacs for Helm updates from MELPA repositories to take effect.
+
+Note to Linux Distributions Maintainers
+
+Only the extensions in the github emacs-helm repository are supported.
+
 # Helm completion vs Emacs completion
 
 Helm completion changes the default minibuffer completion in Emacs. Since this change is subtle in key bindings yet novel in visual feedback, new Helm users have been tripped ([1][mental1], [2][mental2], [3][mental3]). 

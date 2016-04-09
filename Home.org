@@ -239,7 +239,7 @@ When using [[https://github.com/emacs-helm/helm-ls-git][helm-ls-git]] and [[http
 
 * Useful links
 
-- [[https://github.com/emacs-helm/helm-ls-hg][Helm on GitHub]]
+- [[https://github.com/emacs-helm/helm][Helm on GitHub]]
 - [[http://tuhdo.github.io/helm-intro.html][Tuhdo's Helm tutorial]]
 - [[https://groups.google.com/group/emacs-helm?hl%3Den][Helm mailing list]] (Google Group)
 - [[http://dir.gmane.org/gmane.emacs.helm.user][Helm Gmane]] (=gmane.emacs.helm.user=)

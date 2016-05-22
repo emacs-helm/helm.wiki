@@ -17,7 +17,7 @@ You can also launch =grep= directly with =(C-u) M-g s= without switching to the 
 
 *** Single file
 
-Just launch =grep=, it will search in file at point. If the file is a directory, =grep= will search recursively in all files of in the directory like:
+Just launch =grep=, it will search in file at point. If the file is a directory, =grep= will search in all files in the directory like:
 
 #+BEGIN_SRC sh
   grep -nH -e pattern *

@@ -106,7 +106,7 @@ You can also set up the source yourself:
 *** Notes
 - Don't define a new ~defmethod~ ~helm-setup-user-source~ with generic classes as specified above.
 
-** Why did the debugger enter Lisp error when using session.el: ~(void-variable \.\.\.)~?
+** Why did the debugger enter Lisp error ~(void-variable \.\.\.)~ when using session.el?
 
 *May be due to using session.el*.
 

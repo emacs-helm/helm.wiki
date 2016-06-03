@@ -9,7 +9,7 @@
    - [[#why-am-i-getting-warnings-when-compiling-with-emacs-2431][Why am I getting warnings when compiling with emacs-24.3.1?]]
    - [[#why-is-function-put-void][Why is ~function-put~ void?]]
    - [[#why-is-a-customizable-helm-source-nil][Why is a customizable Helm source ~nil~?]]
-   - [[#why-did-the-debugger-enter-lisp-error-void-variable-\\\][Why did the debugger enter Lisp error: ~(void-variable \.\.\.)~?]]
+   - [[#why-did-the-debugger-enter-lisp-error-void-variable-when-using-session.el\\\][Why did the debugger enter Lisp error when using session.el: ~(void-variable \.\.\.)~?]]
    - [[#why-helm-mode-is-so-long-to-startup][Why ~helm-mode~ is so long to startup?]]
 ** Where is Helm documentation?
 
@@ -106,7 +106,7 @@ You can also set up the source yourself:
 *** Notes
 - Don't define a new ~defmethod~ ~helm-setup-user-source~ with generic classes as specified above.
 
-** Why did the debugger enter Lisp error: ~(void-variable \.\.\.)~?
+** Why did the debugger enter Lisp error when using session.el: ~(void-variable \.\.\.)~?
 
 *May be due to using session.el*.
 

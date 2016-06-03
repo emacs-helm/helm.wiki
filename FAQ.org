@@ -9,7 +9,7 @@
    - [[#why-am-i-getting-warnings-when-compiling-with-emacs-2431][Why am I getting warnings when compiling with emacs-24.3.1?]]
    - [[#why-is-function-put-void][Why is ~function-put~ void?]]
    - [[#why-is-a-customizable-helm-source-nil][Why is a customizable Helm source ~nil~?]]
-   - [[*Why-did-the-debugger-enter-Lisp-error-when-using-session-el?:][Why did the debugger enter Lisp error when using session.el: ~(void-variable \.\.\.)~?]]
+   - [[*Why-did-the-debugger-enter-Lisp-error-when-using-sessionel:][Why did the debugger enter Lisp error when using session.el: ~(void-variable \.\.\.)~?]]
    - [[#why-helm-mode-is-so-long-to-startup][Why ~helm-mode~ is so long to startup?]]
 ** Where is Helm documentation?
 

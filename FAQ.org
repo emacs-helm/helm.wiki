@@ -10,6 +10,7 @@
    - [[#why-is-a-customizable-helm-source-nil][Why is a customizable Helm source ~nil~?]]
    - [[#why-did-the-debugger-enter-lisp-error-when-using-sessionel][Why did the debugger enter Lisp error when using session.el?]]
    - [[#why-helm-mode-is-so-long-to-startup][Why helm-mode is so long to startup?]]
+   - [[#helm-mode-conflict-with-ido-everywhere][helm-mode conflict with ido-everywhere]]
 
 ** Where is Helm documentation?
 
@@ -114,3 +115,9 @@ See [[https://github.com/emacs-helm/helm/issues/94][here]] for how to fix this.
 
 ** Why helm-mode is so long to startup?
 See [[https://github.com/emacs-helm/helm/issues/1000][Issue 1000]].
+** helm-mode conflict with ido-everywhere
+
+Don't use ~ido-everywhere~ but only ~helm-mode~ and customize which
+commands you want to use ido with variable
+~helm-completing-read-handlers-alist~
+See https://github.com/emacs-helm/helm/issues/1527

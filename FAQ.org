@@ -1,5 +1,4 @@
 * Frequently Asked Questions (FAQ). 					:TOC:
-   
    - [[#where-is-helm-documentation][Where is Helm documentation?]]
    - [[#why-does-melpa-update-give-errors][Why does MELPA update give errors?]]
    - [[#why-is-calling-helm-m-x-with-a-prefix-argument-giving-an-error][Why is calling ~helm-M-x~ with a prefix argument giving an error?]]
@@ -9,8 +8,9 @@
    - [[#why-am-i-getting-warnings-when-compiling-with-emacs-2431][Why am I getting warnings when compiling with emacs-24.3.1?]]
    - [[#why-is-function-put-void][Why is ~function-put~ void?]]
    - [[#why-is-a-customizable-helm-source-nil][Why is a customizable Helm source ~nil~?]]
-   - [[#Why-did-the-debugger-enter-Lisp-error-void-variable-when-using-sessionel?][Why did the debugger enter Lisp error ~(void-variable \.\.\.)~ when using session.el?]]
-   - [[#why-helm-mode-is-so-long-to-startup][Why ~helm-mode~ is so long to startup?]]
+   - [[#why-did-the-debugger-enter-lisp-error-when-using-sessionel][Why did the debugger enter Lisp error when using session.el?]]
+   - [[#why-helm-mode-is-so-long-to-startup][Why helm-mode is so long to startup?]]
+
 ** Where is Helm documentation?
 
 *Hit "C-h m" within a Helm session, or use the "helm-documentation" command*.

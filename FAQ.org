@@ -106,8 +106,8 @@ You can also set up the source yourself:
 *** Notes
 - Don't define a new ~defmethod~ ~helm-setup-user-source~ with generic classes as specified above.
 
-** Why did the debugger enter Lisp error ~(void-variable \.\.\.)~ when using session.el?
-
+** Why did the debugger enter Lisp error when using session.el?
+You may endup with Lisp error ~(void-variable \.\.\.)~
 *May be due to using session.el*.
 
 See [[https://github.com/emacs-helm/helm/issues/94][here]] for how to fix this.

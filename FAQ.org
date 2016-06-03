@@ -120,4 +120,4 @@ See [[https://github.com/emacs-helm/helm/issues/1000][Issue 1000]].
 Don't use ~ido-everywhere~ but only ~helm-mode~ and customize which
 commands you want to use ido with variable
 ~helm-completing-read-handlers-alist~
-See https://github.com/emacs-helm/helm/issues/1527
+See [[https://github.com/emacs-helm/helm/issues/1527][Here]]

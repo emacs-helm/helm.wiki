@@ -63,9 +63,9 @@ If installed from source, add the following:
   (require 'helm-config)
 #+END_SRC
 
-This will do same basic preparation (load autoloads for example), but it will not load helm or turn on the helm minor mode.
+This will do same basic preparation (load autoloads for example), but it will not load Helm or turn on the Helm minor mode.
 
-For further configuration like change bindings in the `helm-map` you will likely want to use a delayed method like =with-eval-after-load= to avoid loading all of helm at startup.
+For further configuration like changing bindings in the =helm-map= you will likely want to use a delayed method like =with-eval-after-load= to avoid loading all of Helm at startup.
 
 * Quick Try
 

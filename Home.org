@@ -65,7 +65,7 @@ If installed from source, add the following:
 
 This will do same basic preparation (load autoloads for example), but it will not load helm or turn on the helm minor mode.
 
-For further configuration like change bindings in the `helm-map` you will likely need a delayed method like `with-eval-after-load` to avoid loading all of helm at startup.
+For further configuration like change bindings in the `helm-map` you will likely want to use a delayed method like =with-eval-after-load= to avoid loading all of helm at startup.
 
 * Quick Try
 

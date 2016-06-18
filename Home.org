@@ -63,6 +63,10 @@ If installed from source, add the following:
   (require 'helm-config)
 #+END_SRC
 
+This will do same basic preparation (load autoloads for example), but it will not load helm or turn on the helm minor mode.
+
+For further configuration like change bindings in the `helm-map` you will likely need a delayed method like `with-eval-after-load` to avoid loading all of helm at startup.
+
 * Quick Try
 
 To try Helm with a default configurations in a minimal Emacs, run the provided =emacs-helm.sh= script in Helm's installation directory. If installed through the Emacs package manager,

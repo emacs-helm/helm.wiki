@@ -188,6 +188,41 @@ Here an example from a helm user that store a list of favorite files in a file
         :buffer "*helm test*")
 
 #+end_src
+
+Sometimes, you may want to inherit from a predefined ~helm-type-*~
+class but with one or more attributes of this class slightly modified
+for your needs, here how to do, reusing the example above we modify
+the actions predefined by helm-type-file:
+
+1) Create a fake class:
+
+#+begin_src emacs-lisp
+  (defclass helm-override-test-fav (helm-source) ())
+
+#+end_src
+2) Create a method for this class
+
+#+begin_src emacs-lisp
+  (defmethod helm--setup-source ((source helm-override-test-fav))
+    (let ((actions (slot-value source 'action))) 
+      (setf (slot-value source 'action)
+            (helm-append-at-nth (symbol-value actions)
+                              '(("test" . ignore)) 1))))
+
+#+end_src
+
+3) Create now your main class inheriting from your new overriding class
+
+#+begin_src emacs-lisp
+  (defclass helm-test-fav (helm-source-in-file helm-type-file helm-override-test-fav)
+      ((candidates-file :initform "~/.fav")))
+
+#+end_src
+
+Now when running helm with a source built from your new class you
+should see the new action you have added in second position to the
+other file action.
+
 *** Create your source from your own class
 Once your class is created, you have to use ~helm-make-source~ to build your
 source.
@@ -195,7 +230,7 @@ source.
 *** Write your own helm-type class
 
 You will find several examples in the helm-types.el file.  The main thing to
-remember is to create an empty source and fill it using two defmethod's, one
+remember is to create an empty class and fill it using two defmethod's, one
 empty which should be a primary method and one which is a before method, use
 for this the slots ~:primary~ and ~:before~ of ~defmethod~. This allows you to
 override different slots of the inheriting type class in your new class.

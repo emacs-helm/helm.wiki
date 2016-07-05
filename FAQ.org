@@ -37,6 +37,7 @@ If problem persists, [[https://github.com/emacs-helm/helm/issues][report an issu
 - After upgrading (helm or whatever), you will have to restart emacs (expect problems otherwise).
 - [[https://github.com/jwiegley/emacs-async][emacs-async]] is available as [[https://melpa.org/#/async][async]] in MELPA.
 - Async compilation of packages can be disabled per package or globally in =async-bytecomp.el=. If you do so, don't complain if you have errors after upgrading Helm or Helm modules.
+
 ** Why is calling ~helm-M-x~ with a prefix argument giving an error?
 
 *Use prefix args after starting helm-M-x, not before*.
@@ -44,6 +45,8 @@ If problem persists, [[https://github.com/emacs-helm/helm/issues][report an issu
 Read the Helm documentation (~helm-documentation~, bound by default to =<helm-prefix> h h=).
 
 Also see Wiki page for ~helm-M-x~.
+
+*Update*: After Helm v1.9.8, using a prefix argument before ~helm-M-x~ is possible. See [[https://github.com/emacs-helm/helm/wiki/Commands]]
 
 ** How do I get Helm and Popwin to play nice?
 *See the [[https://github.com/emacs-helm/helm/wiki/Popwin][wiki page on working with Popwin]]*.

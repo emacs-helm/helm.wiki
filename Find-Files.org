@@ -6,6 +6,8 @@
    - [[#open-files-externally][Open files externally]]
    - [[#renamemove][Rename/move]]
    - [[#serial-rename][Serial rename]]
+   - [[#mark-files-using-wildcard][Mark files using wildcard]]
+   - [[#query-replace-on-filenames][Query replace on filenames]]
    - [[#copy][Copy]]
    - [[#symlink][Symlink]]
    - [[#hardlink][Hardlink]]
@@ -37,7 +39,7 @@ Some common actions and corresponding keys are below:
 
 ** Actions
 *** Persistent action
-=C-z= executes the persistent action, which differs depending on context. The persistent actions for different file types are below:
+=C-j= and =C-z= execute the *persistent action*, which differs depending on context. The persistent actions for different file types are below:
 
 | Type      | Persistent Action                   |
 |-----------+-------------------------------------|
@@ -45,21 +47,9 @@ Some common actions and corresponding keys are below:
 | Directory | Steps into the directory.           |
 | Symlink   | Expand to symlink's true name       |
 
-*** Other actions
-Key bindings are provided for the first few actions in the action menu.
-
-| Action | Key |
-|--------+-----|
-| 2nd    | C-e |
-| 3rd    | C-j |
-
-To bind another action (e.g. the fourth action) to a key, define the key in ~helm-map~.
-
-#+BEGIN_SRC emacs-lisp
-  (define-key helm-map (kbd "<C-tab>") 'helm-select-4th-action)
-#+END_SRC
 ** Create
-Navigate to the directory where you want to create the new file, then type the file's name and hit =RET=. If the name ends in a slash (/), Helm prompts you to create a directory (possibly with parent directories).
+
+Navigate to the directory where you want to create the new file, then type the file's name and hit =RET=. If the name ends in a slash (=/=), Helm prompts you to create a directory (possibly with parent directories).
 
 ** Open files externally
 

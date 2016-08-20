@@ -189,9 +189,16 @@ Here an example from a helm user that store a list of favorite files in a file
 
 #+end_src
 
-Sometimes, you may want to inherit from a predefined ~helm-type-*~
+**** Creating a new class using as parent a class inheriting itself from a ~helm-type-*~ class 
+
+Sometimes, you may want to inherit from a class using itself a  ~helm-type-*~
 class but with one or more attributes of this class slightly modified
-for your needs, here how to do, reusing the example above we modify
+for your needs.
+You may think that you only need to create your new class inheriting
+from the class inheriting itself from the ~helm-type-*~ class, but
+this is not enough.
+ 
+Here how to do, reusing the example above we modify
 the actions predefined by helm-type-file:
 
 1) Create a fake class:
@@ -202,8 +209,15 @@ the actions predefined by helm-type-file:
 #+end_src
 2) Create a method for this class
 
+This method is used as a ~:PRIMARY~ method, which mean that the similar
+parent method, if some will not be used, in particular the
+~helm-source-in-file~ method which calls itself the
+~helm-source-in-buffer~ method, so to be sure these important methods
+are used, use ~call-next-method~, see below.
+
 #+begin_src emacs-lisp
   (defmethod helm--setup-source ((source helm-override-test-fav))
+    (call-next-method)
     (let ((actions (slot-value source 'action))) 
       (setf (slot-value source 'action)
             (helm-append-at-nth (symbol-value actions)

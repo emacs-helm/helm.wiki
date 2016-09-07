@@ -95,17 +95,30 @@ If the source is defined with a specialized class (not a generic class like ~hel
 or
 
 #+BEGIN_SRC emacs-lisp
-(defmethod helm-setup-user-source ((source helm-source-multi-occur))
-  (oset source :follow 1))
+  (defmethod helm-setup-user-source ((source helm-source-multi-occur))
+    (setf (slot-value source 'follow) 1))
 #+END_SRC
 
 You can also set up the source yourself:
 
 #+BEGIN_SRC emacs-lisp
-(with-eval-after-load "helm-regexp.el"
-  (setq helm-source-occur (helm-make-source "Occur" 'helm-source-multi-occur))
-  (setq helm-source-moccur (helm-make-source "Moccur" 'helm-source-multi-occur)))
+  (with-eval-after-load "helm-regexp.el"
+    (setq helm-source-occur (helm-make-source "Occur" 'helm-source-multi-occur
+                              :follow 1))
+    (setq helm-source-moccur (helm-make-source "Moccur" 'helm-source-multi-occur
+                               :follow 1)))
 #+END_SRC
+
+NOTE: In these examples the ~follow~ slot is used, but note that
+starting from helm-2.1.0 to setup follow persistently, the only thing
+you have to do is
+
+#+BEGIN_SRC emacs-lisp
+  (setq helm-follow-mode-persistent t)
+#+END_SRC
+
+and when you hit ~C-c C-f~ in any source helm-follow-mode will be
+turned on now and for next emacs sessions until you hit again ~C-c C-f~.
 
 *** Notes
 - Don't define a new ~defmethod~ ~helm-setup-user-source~ with generic classes as specified above.

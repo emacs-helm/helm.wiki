@@ -47,9 +47,38 @@ where ~dbpath~ is a filename matched by ~helm-locate-db-file-regexp~.
 
 *** Windows
 
-On Windows, you should use [[http://voidtools.com/][Everything]], which works like =locate=. It is very fast and does not require manual database updates.
+On Windows, you should use [[http://voidtools.com/][Everything]], which works like =locate=. It
+is very fast and does not require manual database updates.
 
-To use =Everything= with ~helm-locate~, you will need the command line tool named =es=. Be sure to modify the =PATH= environment variable to include path to the directory that contain =es=. Also unset ~helm-locate-fuzzy-match~, or =Everything= will give no results.
+To use =Everything= with ~helm-locate~, you will need the command line
+tool named =es=. Be sure to modify the =PATH= environment variable to
+include path to the directory that contain =es=. Also unset
+~helm-locate-fuzzy-match~, or =Everything= will give no results.
+
+When using =es= on Windows, you may want to use the sorting feature
+(put the recentest visited files on top) provided by its very last
+version (>=es 1.1.0.4a), for this you will have to add here the required arguments to
+=es= i.e =-sort run-count= and also notify the Everything database
+you jumped to some file by running =es -inc-run-count file= each
+time you visit a file, to achieve this you can add a function doing this to
+`helm-find-many-files-after-hook'.
+
+e.g 
+
+```elisp
+(setq helm-locate-command "es %s -sort run-count %s")
+(defun helm-es-hook ()
+  (when (and (equal (assoc-default 'name (helm-get-current-source)) "Locate")
+             (string-match "\\`es" helm-locate-command))
+    (mapc (lambda (file)
+            (call-process "es" nil nil nil
+                          "-inc-run-count" (convert-standard-filename file))))
+          (helm-marked-candidates))))
+(add-hook 'helm-find-many-files-after-hook 'helm-es-hook)
+
+```
+
+See [[https://www.voidtools.com/forum/viewtopic.php?f=2&t=5762&p=16376#p16376][Topic]] and issue #1645 on github for more infos.
 
 *** OS X
 To use =mdfind=, disable ~helm-locate-fuzzy-match~. If it is set to ~t~ and =mdfind= is used, ~helm-locate~ won't show any results.

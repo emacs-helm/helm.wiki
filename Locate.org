@@ -27,6 +27,7 @@ Example pattern:
 
 *** From ~helm-find-files~
 In ~helm-find-files~, hit =C-x C-f=. With a prefix argument, you can choose a =locatedb= file.
+With two prefix args the database file will be recreated.
 
 *** Launch grep
 When the search is done, you can search in a specific file or directory with the =grep= action in the action menu (TAB). You can also launch Helm =grep= with =(C-u) M-g s= without switching to the action panel.

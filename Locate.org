@@ -78,7 +78,7 @@ e.g
 
 ```
 
-See [[https://www.voidtools.com/forum/viewtopic.php?f=2&t=5762&p=16376#p16376][Topic]] and issue #1645 on github for more infos.
+See [[https://www.voidtools.com/forum/viewtopic.php?f=2&t=5762&p=16376#p16376][Topic]] and issue [[https://github.com/emacs-helm/helm/issues/1645][#1645]] on github for more infos.
 
 *** OS X
 To use =mdfind=, disable ~helm-locate-fuzzy-match~. If it is set to ~t~ and =mdfind= is used, ~helm-locate~ won't show any results.

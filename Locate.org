@@ -73,7 +73,7 @@ e.g
              (string-match "\\`es" helm-locate-command))
     (mapc (lambda (file)
             (call-process "es" nil nil nil
-                          "-inc-run-count" (convert-standard-filename file))))
+                          "-inc-run-count" (convert-standard-filename file)))
           (helm-marked-candidates))))
 (add-hook 'helm-find-many-files-after-hook 'helm-es-hook)
 

@@ -61,7 +61,7 @@ version (>=es 1.1.0.4a), for this you will have to add here the required argumen
 =es= i.e =-sort run-count= and also notify the Everything database
 you jumped to some file by running =es -inc-run-count file= each
 time you visit a file, to achieve this you can add a function doing this to
-`helm-find-many-files-after-hook`.
+~helm-find-many-files-after-hook~.
 
 e.g 
 

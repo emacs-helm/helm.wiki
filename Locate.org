@@ -27,6 +27,11 @@ Example pattern:
   emacs -b -e -n 12
 #+END_SRC
 
+Note that adding options at end of pattern is disabling fuzzy
+matching.
+You should add the =-b= option at end of other options to let helm
+highlight properly the right part (i.e basename) of candidate.
+
 *** From ~helm-find-files~
 In ~helm-find-files~, hit =C-x C-f=. With a prefix argument, you can choose a =locatedb= file.
 With two prefix args the database file will be recreated.

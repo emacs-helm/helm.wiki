@@ -9,6 +9,8 @@ On more recent versions of =locate=, you may want to use multi-matching with the
 #+BEGIN_SRC emacs-lisp
   (setq helm-locate-command "locate %s -e -A --regex %s")
 #+END_SRC
+
+Update: On helm version >=2.4.0 this is now the default.
     
 ** Usage
 Execute the ~helm-locate~ command, then enter a filename or pattern at the prompt. Some options are below:
@@ -43,6 +45,32 @@ To create a user specific db, use:
 #+END_SRC
 
 where ~dbpath~ is a filename matched by ~helm-locate-db-file-regexp~.
+
+*** Search in a list of projects only
+
+For this, populate the list ~helm-locate-project-list~ with a list of
+projects, then run M-x ~helm-projects-find-files~, ~helm-locate~ will
+search for files only in the database of these projects.
+
+** Enable fuzzy matching in locate
+
+The only thing you have to do is:
+
+#+begin_src elisp
+  (setq helm-locate-fuzzy-match t)
+#+end_src
+
+Once this is enabled, ~helm-locate~ will search on the basename of
+files, adding automatically the =-b= flag, so you don't need to add
+it.  As soon as you add spaces between your patterns multi matching
+will happen instead of fuzzy, with regexp matching on each pattern
+(no fuzzy matching of separate pattern), also when switching to multi
+matching, search is done on the whole path and no more on basename.
+
+When fuzzy matching, candidates are sorted with
+~helm-locate-fuzzy-sort-fn~ which use by default the helm fuzzy
+matching default sort fn ~helm-locate-default-fuzzy-sort-fn~, you can
+customize this if needed.
 
 ** Other platforms
 

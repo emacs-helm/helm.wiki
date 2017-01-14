@@ -59,7 +59,7 @@ By default, Helm applies its own highlights to matched items. However, it may be
 
 This can be done by customizing the ~helm-grep-default-command~ variable. See the docstring of ~helm-grep-default-command~ for more information.
 
-**** grep
+**** Grep
 
 #+BEGIN_SRC emacs-lisp
   (setq helm-grep-default-command
@@ -69,7 +69,7 @@ This can be done by customizing the ~helm-grep-default-command~ variable. See th
 #+END_SRC
 
 
-**** ack-grep
+**** Ack-grep
 #+BEGIN_SRC emacs-lisp
   (setq helm-grep-default-command
         "ack-grep -Hn --color --smart-case --no-group %e %p %f"
@@ -77,7 +77,7 @@ This can be done by customizing the ~helm-grep-default-command~ variable. See th
         "ack-grep -H --color --smart-case --no-group %e %p %f")
 #+END_SRC
 
-**** git-grep
+**** Git-grep
 
 #+BEGIN_SRC emacs-lisp
   (setq helm-ls-git-grep-command
@@ -90,6 +90,20 @@ NOTE: Now ~--color~ is enabled everywhere by default.
 Even if by default grep and ack-grep are using --color You should specify this option
 to ensure all patterns are highlighted when using multi matches (i.e add a space between each pattern).
 
+**** Ag (silver-searcher)
+
+#+begin_src emacs-lisp
+(setq helm-grep-ag-command "ag --line-numbers -S --hidden --color --color-match '31;43' --nogroup %s %s %s")
+(setq helm-grep-ag-pipe-cmd-switches '("--color-match '31;43'"))
+
+#+end_src
+**** Rg (ripgrep)
+
+#+begin_src emacs-lisp
+(setq helm-grep-ag-command "rg --color=always --colors 'match:fg:black' --colors 'match:bg:yellow' --smart-case --no-heading --line-number %s %s %s")
+(setq helm-grep-ag-pipe-cmd-switches '("--colors 'match:fg:black'" "--colors 'match:bg:yellow'"))
+
+#+end_src
 ** Other search tools
 
 Helm =grep= supports other tools like [[https://github.com/ggreer/the_silver_searcher][ag]], [[https://github.com/monochromegane/the_platinum_searcher][pt]], and =git-grep=.

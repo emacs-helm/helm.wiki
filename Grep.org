@@ -106,11 +106,14 @@ to ensure all patterns are highlighted when using multi matches (i.e add a space
 #+end_src
 ** Other search tools
 
-Helm =grep= supports other tools like [[https://github.com/ggreer/the_silver_searcher][ag]], [[https://github.com/monochromegane/the_platinum_searcher][pt]], and =git-grep=.
+Helm =grep= supports other tools like [[https://github.com/ggreer/the_silver_searcher][ag]], [[https://github.com/monochromegane/the_platinum_searcher][pt]], [[https://github.com/BurntSushi/ripgrep][rg]] and =git-grep=.
 
-Both =ag= and =pt= can be used with ~helm-do-grep-ag~. The variable ~helm-grep-ag-command~ controls the exact command used.
+Both =ag=, =pt= and =rg= can be used with ~helm-do-grep-ag~. The
+variable ~helm-grep-ag-command~ controls the exact command used, see
+its docstring for more infos.
 
-=git-grep= can be used with ~helm-grep-do-git-grep~.
+=git-grep= can be used with ~helm-grep-do-git-grep~, see git-grep
+documentation for configuring =.gitconfig=.
 
 ** TRAMP
 

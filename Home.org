@@ -162,7 +162,7 @@ To run the helm version of a command with a key binding, set it in your init fil
 
 * Browse Other Tools
 
-- Invoke =M-x=, then hype "helm" to browse other Helm tools.
+- Invoke =M-x=, then type "helm" to browse other Helm tools.
 
 * ~helm-mode~
 

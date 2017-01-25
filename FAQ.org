@@ -11,6 +11,7 @@
    - [[#why-did-the-debugger-enter-lisp-error-when-using-sessionel][Why did the debugger enter Lisp error when using session.el?]]
    - [[#why-helm-mode-is-so-long-to-startup][Why helm-mode is so long to startup?]]
    - [[#helm-mode-conflict-with-ido-everywhere][helm-mode conflict with ido-everywhere]]
+   - [[#why-after-enabling-helm-mode-m-x-and-c-x-c-f-are-not-helmized][Why after enabling helm-mode =M-x= and =C-x C-f= are not helmized?]]
 
 ** Where is Helm documentation?
 
@@ -137,3 +138,11 @@ Don't use ~ido-everywhere~ but only ~helm-mode~ and customize which
 commands you want to use ido with variable
 ~helm-completing-read-handlers-alist~
 See [[https://github.com/emacs-helm/helm/issues/1527][Here]]
+** Why after enabling helm-mode =M-x= and =C-x C-f= are not helmized?
+Commands ~execute-extended-command~ and ~find-file~ bound respectively
+to =M-x= and =C-x C-f= have been disabled to force people using the
+real things that are ~helm-M-x~ and ~helm-find-files~, the only thing
+you have to do to use these commands is to bound them respectively to
+=M-x= and =C-x C-f=.
+If you really want to have back the helmized commands (less powerfull
+and slower for =M-x=), remove them from =helm-completing-read-handlers-alist=.

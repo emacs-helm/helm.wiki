@@ -12,6 +12,7 @@
    - [[#why-helm-mode-is-so-long-to-startup][Why helm-mode is so long to startup?]]
    - [[#helm-mode-conflict-with-ido-everywhere][helm-mode conflict with ido-everywhere]]
    - [[#why-after-enabling-helm-mode-m-x-and-c-x-c-f-are-not-helmized][Why after enabling helm-mode =M-x= and =C-x C-f= are not helmized?]]
+   - [[#can-you-modify-the-emacs-vanilla-helmized-command-to-behave-differently][Can you modify the emacs vanilla helmized command to behave differently?]]
 
 ** Where is Helm documentation?
 
@@ -146,3 +147,7 @@ you have to do to use these commands is to bound them respectively to
 =M-x= and =C-x C-f=.
 If you really want to have back the helmized commands (less powerfull
 and slower for =M-x=), remove them from =helm-completing-read-handlers-alist=.
+** Can you modify the emacs vanilla helmized command to behave differently?
+No, helm uses a generic function for helmizing emacs vanilla commands
+and should behave exactly like them except for the completion model.
+When available use instead its native helm counterpart.

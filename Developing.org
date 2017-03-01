@@ -289,15 +289,12 @@ actions easily, it allow also to create actions with condition, e.g
 
 ** Writing persistent actions
 
-The way to specify persistent-action is to use the slot
-`:persistent-action ` to specify the function helm will run when using
-C-j or C-z. If you don't specify this helm will run the first action of
-the action list as persistent action.
-But of course you can specify additional persistent actions, of course
-they will be bound to other keys than C-j/z.
-Here how to do:
+The way to specify persistent-action is to use the slot ~:persistent-action~ to specify the function Helm will run when using =C-j= or =C-z=. If you don't specify this helm will run the first action of
+the action.
 
-#+begin_src elisp
+You can also specify additional persistent actions, which must be bound to keys other than =C-j/z=.
+
+#+begin_src emacs-lisp
 (defun helm-foo-persistent-action ()
   "Bind a new persistent action 'foo-action to foo function.
 foo function is an action function called with one arg candidate."
@@ -309,11 +306,9 @@ foo function is an action function called with one arg candidate."
     ;; persistent action (if it needs one to display something).
     (helm-attrset 'foo-action '(foo . never-split))
     (helm-execute-persistent-action 'foo-action)))
-
 #+end_src
 
-Then you bind your new persistent action to something else than C-j/z
-and you are done.
+Then you bind your new persistent action to something else than =C-j/z=.
 
 ** Conventions
 

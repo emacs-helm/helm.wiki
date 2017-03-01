@@ -4,6 +4,8 @@
    - [[#helm-attributes][Helm attributes]]
    - [[#creating-a-source][Creating a Source]]
    - [[#creating-a-class][Creating a Class]]
+   - [[#writing-actions][Writing actions]]
+   - [[#writing-persistent-actions][Writing persistent actions]]
    - [[#conventions][Conventions]]
 
 ** Introduction
@@ -256,6 +258,62 @@ remember is to create an empty class and fill it using two defmethod's, one
 empty which should be a primary method and one which is a before method, use
 for this the slots ~:primary~ and ~:before~ of ~defmethod~. This allows you to
 override different slots of the inheriting type class in your new class.
+
+** Writing actions
+
+Actions are specified in the :action slot of your class, it is an
+alist composed of (ACTION_NAME . FUNCTION), it can be also a symbol
+defining a customizable action alist.
+
+#+begin_src elisp
+(defcustom helm-source-foo
+  '(("Do this" . foo)
+    ("Do that" . bar))
+  "A customizable action list."
+  :group 'helm
+  :type '(alist :key-type string :value-type function))
+
+#+end_src
+
+It is recommended however to use ~helm-make-actions~ to define your
+actions easily, it allow also to create actions with condition, e.g
+
+#+BEGIN_SRC emacs-lisp
+(helm-make-actions "Do this"
+                   'foo
+                   (lambda ()
+                     (when (featurep 'something)
+                       "Do that"))
+                   'bar)
+#+END_SRC
+
+** Writing persistent actions
+
+The way to specify persistent-action is to use the slot
+`:persistent-action ` to specify the function helm will run when using
+C-j or C-z. If you don't specify this helm will run the first action of
+the action list as persistent action.
+But of course you can specify additional persistent actions, of course
+they will be bound to other keys than C-j/z.
+Here how to do:
+
+#+begin_src elisp
+(defun helm-foo-persistent-action ()
+  "Bind a new persistent action 'foo-action to foo function.
+foo function is an action function called with one arg candidate."
+  (interactive)
+  (with-helm-alive-p
+    ;; never split means to not split the helm window when executing
+    ;; this persistent action. If your source is using full frame you
+    ;; will want your helm buffer to split to display a buffer for the
+    ;; persistent action (if it needs one to display something).
+    (helm-attrset 'foo-action '(foo . never-split))
+    (helm-execute-persistent-action 'foo-action)))
+
+#+end_src
+
+Then you bind your new persistent action to something else than C-j/z
+and you are done.
 
 ** Conventions
 

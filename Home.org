@@ -3,6 +3,7 @@
    - [[#from-melpa][From MELPA]]
    - [[#from-source][From source]]
  - [[#configure][Configure]]
+ - [[#general-concept][General concept]]
  - [[#quick-try][Quick Try]]
  - [[#helm-completion-vs-emacs-completion][Helm Completion v.s. Emacs Completion]]
    - [[#helm-interaction-model][Helm interaction model]]
@@ -67,6 +68,27 @@ This will do same basic preparation (load autoloads for example), but it will no
 
 For further configuration like changing bindings in the =helm-map= you will likely want to use a delayed method like =with-eval-after-load= to avoid loading all of Helm at startup.
 
+* General concept
+
+People often think helm is just something like ido but displaying
+completion in a vertical layout instead of an horizontal one, it is
+not, helm is much more powerful than that.
+
+- Helm is able to complete multiple lists dispatched in differents
+  sources against a pattern.
+- Helm allow executing an unlimited number of actions on candidates.
+- Helm allow marking candidates to execute choosen action against this
+  set of candidates.
+
+However Helm is divided in two distincts categories of commands, the helm
+natives commands that provide a feature not existing in Emacs or a new
+implementation of an existing Emacs feature and the helmized commands
+that are Emacs native commands modified by helm-mode to provide helm
+completion and only that.
+When both are provided e.g ~switch-to-buffer~ vs ~helm-buffers-list~
+you will prefer the native helm commands generally more featured (more
+than one action, allows marking candidates, better display etc...).
+
 * Quick Try
 
 To try Helm with a default configurations in a minimal Emacs, run the provided =emacs-helm.sh= script in Helm's installation directory. If installed through the Emacs package manager,
@@ -77,7 +99,8 @@ To try Helm with a default configurations in a minimal Emacs, run the provided =
 
 =emacs-helm.sh= should also be used when [[https://github.com/emacs-helm/helm/wiki/Bugs][reporting bugs]].
 
-*Note*: for convenience, consider creating a symlink of =emacs-helm.sh=.
+*Note*: for convenience, consider creating a symlink of
+=emacs-helm.sh= to e.g ~~/bin~.
 
 * Helm Completion v.s. Emacs Completion
 
@@ -117,21 +140,24 @@ Because the =<tab>= key is so ingrained in the muscle memory of long-time Emacs 
 
 Helm's functionality needs only a few general key bindings as shown below. These are also documented in the mode line.
 
-- =<tab>= lists available actions
+- =<tab>= or =C-i= lists available actions
 
-- =C-z= invokes the persistent action
+- =C-j= or =C-z= invokes the persistent action
 
 - =M-SPC= or =C-SPC= marks a candidate
 
 - =C-h m= displays the embeded help in an org buffer without quitting helm session.
 
+- =RET= runs the first action of action list
+
 ** Yanking text
 
 Yank symbol at point from ~helm-current-buffer~ (i.e. buffer where a helm command was invoked):
 
-=M-n= copies yanked symbol to minibuffer
+=M-n= copies symbol at point to minibuffer
 
-=C-w= appends word next to point to the minibuffer
+=C-w= appends word next to point to the minibuffer and advance to next
+word, hitting =C-_= undo last insertion and rewind yank point in ~helm-current-buffer~
 
 *  Preconfigured Helm Commands
 

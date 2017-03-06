@@ -80,9 +80,9 @@ not, helm is much more powerful than that.
 - Helm allow marking candidates to execute choosen action against this
   set of candidates.
 
-However Helm is divided in two distincts categories of commands, the helm
-natives commands that provide a feature not existing in Emacs or a new
-implementation of an existing Emacs feature and the helmized commands
+However Helm is divided in two distincts categories of commands, the *helm
+natives commands* that provide a feature not existing in Emacs or a new
+implementation of an existing Emacs feature and the *helmized commands*
 that are Emacs native commands modified by helm-mode to provide helm
 completion and only that.
 When both are provided e.g ~switch-to-buffer~ vs ~helm-buffers-list~

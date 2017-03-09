@@ -160,11 +160,10 @@ All the different slots are documented in docstring of each classes.
 #+begin_src emacs-lisp
 (helm :sources (helm-build-in-file-source
                    "test" "~/.emacs.d/init.el"
-                   :get-line 'buffer-substring
                    :action (lambda (candidate)
                              (let ((linum (with-helm-buffer
                                             (get-text-property
-                                             1 'helm-cand-num
+                                             1 'helm-linum
                                              (helm-get-selection nil 'withprop)))))
                                (find-file (with-helm-buffer
                                             (helm-attr 'candidates-file)))

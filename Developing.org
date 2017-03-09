@@ -155,6 +155,24 @@ All the different slots are documented in docstring of each classes.
       :buffer "*helm test*")
 #+END_SRC
 
+*** ~helm-source-in-file~
+
+#+begin_src emacs-lisp
+(helm :sources (helm-build-in-file-source
+                   "test" "~/.emacs.d/init.el"
+                   :get-line 'buffer-substring
+                   :action (lambda (candidate)
+                             (let ((linum (with-helm-buffer
+                                            (get-text-property
+                                             1 'helm-cand-num
+                                             (helm-get-selection nil 'withprop)))))
+                               (find-file (with-helm-buffer
+                                            (helm-attr 'candidates-file)))
+                               (goto-line linum))))
+      :buffer "*helm test*")
+
+#+end_src
+
 *** Help
 
 To give a specific help to your Helm source, create a variable

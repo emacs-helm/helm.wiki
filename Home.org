@@ -39,7 +39,8 @@ To get around these errors, Helm has [[https://github.com/jwiegley/emacs-async][
 
 ** From source
 
-Helm needs [[https://github.com/auto-complete/popup-el][popup-el]] as a dependency, but we recommend installing =emacs-async=, since =emacs-async= has other benefits as well, both for Helm and other packages. See the [[https://github.com/emacs-helm/helm/wiki/FAQ][FAQ]] for more information.
+Helm needs [[https://github.com/auto-complete/popup-el][popup-el]] as a dependency, but we recommend installing also [[https://github.com/jwiegley/emacs-async][Emacs-async]] even if not mandatory since it fixes packages compilation errors and allow copying files asynchronously among other things.
+See the [[https://github.com/emacs-helm/helm/wiki/FAQ][FAQ]] for more information.
 
 To install, get the files from the [[https://github.com/emacs-helm/helm/wiki/Bugs][Git repo]] (see the [[https://github.com/emacs-helm/helm/tags][tagged releases]] for older versions):
 

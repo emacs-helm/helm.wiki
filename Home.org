@@ -62,15 +62,22 @@ several way to do this, the simplest is specifying the emacs-async
 path in the ~EMACSLOADPATH~ environment variable.
 
 So after downloading, go to the resulting Helm directory and run
-~EMACSLOADPATH="/path/to/emacs-async:" make~.
+
+#+BEGIN_SRC sh
+EMACSLOADPATH="/path/to/emacs-async:" make
+#+END_SRC
 
 Don't forget the final ":" to not override other load-paths and use an
 absolute path not abbreviated, i.e =/home/you/foo/bar:= and not
 =~/foo/bar:= to specify =EMACSLOADPATH=. 
 
 NOTE: If [[https://github.com/jwiegley/emacs-async][emacs-async]] is installed to a standard location i.e somewhere in
-default LOAD-PATH, you can run directly =make= without specifying
+default =load-path= [1], you can run directly =make= without specifying
 =EMACSLOADPATH=.
+
+[1] Default =load-path= is the value of =load-path= you have when evaled
+from emacs-q.
+
 
 * Configure
 

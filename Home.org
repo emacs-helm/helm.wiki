@@ -27,7 +27,7 @@
 
 Helm is available on two major =package.el= community-maintained repos: [[http://melpa.org/#/helm][MELPA]] and [[http://stable.melpa.org/#/helm][MELPA Stable]]. Follow the [[https://melpa.org/#/getting-started][instructions]] to set up the MELPA (Stable) repository.
 
-Install Helm with =M-x package install RET helm RET=.
+Install Helm with =M-x package-install RET helm RET=.
 
 *Note*: always restart Emacs after reinstalling Helm (or other packages) for the updates to take effect.
 

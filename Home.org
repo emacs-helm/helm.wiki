@@ -39,15 +39,38 @@ To get around these errors, Helm has [[https://github.com/jwiegley/emacs-async][
 
 ** From source
 
-Helm needs [[https://github.com/auto-complete/popup-el][popup-el]] as a dependency, but we recommend installing =emacs-async=, since =emacs-async= has other benefits as well, both for Helm and other packages. See the [[https://github.com/emacs-helm/helm/wiki/FAQ][FAQ]] for more information.
+Helm needs [[https://github.com/jwiegley/emacs-async][emacs-async]] and [[https://github.com/auto-complete/popup-el][popup-el]] as dependencies, install them
+somewhere in your ~load-path~.
 
-To install, get the files from the [[https://github.com/emacs-helm/helm/wiki/Bugs][Git repo]] (see the [[https://github.com/emacs-helm/helm/tags][tagged releases]] for older versions):
+NOTE: When installing [[https://github.com/jwiegley/emacs-async][emacs-async]] from sources you should install it
+using make and make install to ensure helm will find it when running
+make, otherwise you will have to specify its location from the command
+line, see below.
+
+To install Helm, get the files from the [[https://github.com/emacs-helm/helm][helm git repo]] (see the [[https://github.com/emacs-helm/helm/tags][tagged
+releases]] for older versions) with ~git~ (see command below) or by
+downloading and archive and decompressing it.
 
 #+BEGIN_SRC sh
   git clone https://github.com/emacs-helm/helm
 #+END_SRC
 
-After downloading, go to the Helm directory and run =make=.
+Since helm version 2.7.0, helm wont compile with just =make= if you
+don't specify where [[https://github.com/jwiegley/emacs-async][emacs-async]] live on the command line, unless you
+have installed it in a standard location using ~make install~. There is
+several way to do this, the simplest is specifying the emacs-async
+path in the ~EMACSLOADPATH~ environment variable.
+
+So after downloading, go to the resulting Helm directory and run
+~EMACSLOADPATH="/path/to/emacs-async:" make~.
+
+Don't forget the final ":" to not override other load-paths and use an
+absolute path not abbreviated, i.e =/home/you/foo/bar:= and not
+=~/foo/bar:= to specify =EMACSLOADPATH=. 
+
+NOTE: If [[https://github.com/jwiegley/emacs-async][emacs-async]] is installed to a standard location i.e somewhere in
+default LOAD-PATH, you can run directly =make= without specifying
+=EMACSLOADPATH=.
 
 * Configure
 

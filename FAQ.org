@@ -1,4 +1,5 @@
 * Frequently Asked Questions (FAQ). 					:TOC:
+   - [[#errors-when-running-make][Errors when running make]]
    - [[#where-is-helm-documentation][Where is Helm documentation?]]
    - [[#why-does-melpa-update-give-errors][Why does MELPA update give errors?]]
    - [[#why-is-calling-helm-m-x-with-a-prefix-argument-giving-an-error][Why is calling ~helm-M-x~ with a prefix argument giving an error?]]
@@ -13,6 +14,24 @@
    - [[#helm-mode-conflict-with-ido-everywhere][helm-mode conflict with ido-everywhere]]
    - [[#why-after-enabling-helm-mode-m-x-and-c-x-c-f-are-not-helmized][Why after enabling helm-mode =M-x= and =C-x C-f= are not helmized?]]
    - [[#can-you-modify-the-emacs-vanilla-helmized-command-to-behave-differently][Can you modify the emacs vanilla helmized command to behave differently?]]
+
+** Errors when running make
+
+#+begin_src sh
+helm.el:32:1:Error: Cannot open load file: aucun fichier ou dossier de ce type, async
+#+end_src
+
+If you have such error, that's mean [[https://github.com/jwiegley/emacs-async][emacs-async]] package is not
+installed, or it is installed but not in a standard place and helm
+can't find it, so you have to specify where to find it with
+=EMACSLOADPATH= environment variable. Specify it on the command line
+like this:
+
+#+begin_src sh
+EMACSLOADPATH="/path/to/emacs-async:" make
+#+end_src
+
+See [[https://github.com/emacs-helm/helm/wiki#from-source][Installation]] for more details.
 
 ** Where is Helm documentation?
 

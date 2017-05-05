@@ -1,4 +1,5 @@
 * Frequently Asked Questions (FAQ). 					:TOC:
+   - [[#errors-with-helm-adaptive-mode][Errors with helm-adaptive-mode]]
    - [[#errors-when-running-make][Errors when running make]]
    - [[#where-is-helm-documentation][Where is Helm documentation?]]
    - [[#why-does-melpa-update-give-errors][Why does MELPA update give errors?]]
@@ -15,6 +16,13 @@
    - [[#why-after-enabling-helm-mode-m-x-and-c-x-c-f-are-not-helmized][Why after enabling helm-mode =M-x= and =C-x C-f= are not helmized?]]
    - [[#can-you-modify-the-emacs-vanilla-helmized-command-to-behave-differently][Can you modify the emacs vanilla helmized command to behave differently?]]
 
+** Errors with helm-adaptive-mode
+
+Probably your `helm-adaptive-history-file` is corrupted reset it with
+M-x helm-reset-adaptive-history.
+
+See [[https://github.com/emacs-helm/helm/issues/1764][Issue #1764]] for more infos.
+
 ** Errors when running make
 
 #+begin_src sh
@@ -30,6 +38,9 @@ like this:
 #+begin_src sh
 EMACSLOADPATH="/path/to/emacs-async:" make
 #+end_src
+
+Or even better install [[https://github.com/jwiegley/emacs-async][emacs-async]] from sources with =make= and =make
+install= and use only =make= to compile helm.
 
 See [[https://github.com/emacs-helm/helm/wiki#from-source][Installation]] for more details.
 

@@ -102,13 +102,13 @@ People often think helm is just something like ido but displaying
 completion in a vertical layout instead of an horizontal one, it is
 not, helm is much more powerful than that.
 
-- Helm is able to complete multiple lists dispatched in differents
+- Helm is able to complete multiple lists dispatched in different
   sources against a pattern.
-- Helm allow executing an unlimited number of actions on candidates.
-- Helm allow marking candidates to execute choosen action against this
+- Helm allows executing an unlimited number of actions on candidates.
+- Helm allows marking candidates to execute chosen action against this
   set of candidates.
 
-However Helm is divided in two distincts categories of commands, the *helm
+However Helm is divided in two distinct categories of commands, the *helm
 natives commands* that provide a feature not existing in Emacs or a new
 implementation of an existing Emacs feature and the *helmized commands*
 that are Emacs native commands modified by helm-mode to provide helm
@@ -128,7 +128,7 @@ To try Helm with a default configurations in a minimal Emacs, run the provided =
 =emacs-helm.sh= should also be used when [[https://github.com/emacs-helm/helm/wiki/Bugs][reporting bugs]].
 
 *Note*: for convenience, consider creating a symlink of
-=emacs-helm.sh= to e.g ~~/bin~.
+=emacs-helm.sh= to e.g =~/bin=.
 
 * Helm Completion v.s. Emacs Completion
 

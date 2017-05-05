@@ -25,6 +25,9 @@ See [[https://github.com/emacs-helm/helm/issues/1764][Issue #1764]] for more inf
 
 ** Errors when running make
 
+When installing Helm from sources you may have such error when
+compiling with make:
+
 #+begin_src sh
 helm.el:32:1:Error: Cannot open load file: aucun fichier ou dossier de ce type, async
 #+end_src
@@ -39,8 +42,8 @@ like this:
 EMACSLOADPATH="/path/to/emacs-async:" make
 #+end_src
 
-Or even better install [[https://github.com/jwiegley/emacs-async][emacs-async]] from sources with =make= and =make
-install= and use only =make= to compile helm.
+Or even better install [[https://github.com/jwiegley/emacs-async][emacs-async]] from sources with =make= and =make install= 
+or from (M)ELPA.
 
 See [[https://github.com/emacs-helm/helm/wiki#from-source][Installation]] for more details.
 

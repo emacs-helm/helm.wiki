@@ -43,23 +43,29 @@ Helm needs [[https://github.com/jwiegley/emacs-async][emacs-async]] and [[https:
 somewhere in your ~load-path~.
 
 NOTE: When installing [[https://github.com/jwiegley/emacs-async][emacs-async]] from sources you should install it
-using make and make install to ensure helm will find it when running
+using =make= and =make install= to ensure helm will find it when running
 make, otherwise you will have to specify its location from the command
 line, see below.
 
-To install Helm, get the files from the [[https://github.com/emacs-helm/helm][helm git repo]] (see the [[https://github.com/emacs-helm/helm/tags][tagged
-releases]] for older versions) with ~git~ (see command below) or by
-downloading and archive and decompressing it.
+To install Helm, get the files from the [[https://github.com/emacs-helm/helm][helm git repo]] (see the
+[[https://github.com/emacs-helm/helm/tags][tagged releases]] for older versions) with ~git~ (see command below) 
+or by downloading an archive and decompressing it.
 
 #+BEGIN_SRC sh
   git clone https://github.com/emacs-helm/helm
 #+END_SRC
 
-Since helm version 2.7.0, helm wont compile with just =make= if you
-don't specify where [[https://github.com/jwiegley/emacs-async][emacs-async]] live on the command line, unless you
-have installed it in a standard location using ~make install~. There is
-several way to do this, the simplest is specifying the emacs-async
-path in the ~EMACSLOADPATH~ environment variable.
+Then go to the resulting Helm directory and run
+
+#+BEGIN_SRC sh
+  make
+#+END_SRC
+
+NOTE:
+Since helm version 2.7.0, [[https://github.com/emacs-helm/helm/wiki/FAQ#errors-when-running-make][helm wont compile]] with just =make= if you
+have installed [[https://github.com/jwiegley/emacs-async][emacs-async]] in a non standard location, in that case
+you will have to specify where [[https://github.com/jwiegley/emacs-async][emacs-async]] live on the command line,
+with the ~EMACSLOADPATH~ environment variable.
 
 So after downloading, go to the resulting Helm directory and run
 
@@ -70,14 +76,6 @@ EMACSLOADPATH="/path/to/emacs-async:" make
 Don't forget the final ":" to not override other load-paths and use an
 absolute path not abbreviated, i.e =/home/you/foo/bar:= and not
 =~/foo/bar:= to specify =EMACSLOADPATH=. 
-
-NOTE: If [[https://github.com/jwiegley/emacs-async][emacs-async]] is installed to a standard location i.e somewhere in
-default =load-path= [1], you can run directly =make= without specifying
-=EMACSLOADPATH=.
-
-[1] Default =load-path= is the value of =load-path= you have when evaled
-from emacs-q.
-
 
 * Configure
 

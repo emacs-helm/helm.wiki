@@ -178,6 +178,21 @@ To give a specific help to your Helm source, create a variable
 ~helm-<my-source>-help-string~ and bind it in your source with the
 ~helm-message~ slot. It will then appear when you use =C-h m= or =C-c ?=.
 
+*** Pre-filtering lines in a buffer
+
+Here's an example of an in-buffer source that pre-filters lines to those matching a certain regular expression.  Then the pre-filtered lines are narrowed as the user types.  This uses [[https://github.com/tarsius/hl-todo][hl-todo-mode]].  The =:init= function switches to the automatically created buffer, which is returned by ~(helm-candidate-buffer 'global)~, then it deletes uninteresting lines, after which Helm presents the remaining lines to the user.  The =:get-line= function is changed to =buffer-substring= so that the face properties are preserved.
+
+#+begin_src emacs-lisp
+(defun helm-hl-todo-items ()
+    "Show `hl-todo'-keyword items in buffer."
+    (helm :sources (helm-build-in-buffer-source "hl-todo items"
+                     :init (lambda ()
+                             (with-current-buffer (helm-candidate-buffer 'global)
+                               (goto-char (point-min))
+                               (delete-non-matching-lines hl-todo-regexp)))
+                     :get-line #'buffer-substring)))
+#+end_src
+
 ** Creating a Class
 
 *** Create your own class inheriting from one of the main classes

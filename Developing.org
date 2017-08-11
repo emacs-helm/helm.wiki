@@ -1,12 +1,12 @@
 * Developing with the Helm Framework					:TOC:
-   - [[#introduction][Introduction]]
-   - [[#creating-a-helm-buffer][Creating a Helm buffer]]
-   - [[#helm-attributes][Helm attributes]]
-   - [[#creating-a-source][Creating a Source]]
-   - [[#creating-a-class][Creating a Class]]
-   - [[#writing-actions][Writing actions]]
-   - [[#writing-persistent-actions][Writing persistent actions]]
-   - [[#conventions][Conventions]]
+  - [[#introduction][Introduction]]
+  - [[#creating-a-helm-buffer][Creating a Helm buffer]]
+  - [[#helm-attributes][Helm attributes]]
+  - [[#creating-a-source][Creating a Source]]
+  - [[#creating-a-class][Creating a Class]]
+  - [[#writing-actions][Writing actions]]
+  - [[#writing-persistent-actions][Writing persistent actions]]
+  - [[#conventions][Conventions]]
 
 ** Introduction
 The best way to learn how to create a custom Helm command is to [[http://blog.codinghorror.com/learn-to-read-the-source-luke/][read the
@@ -180,17 +180,28 @@ To give a specific help to your Helm source, create a variable
 
 *** Pre-filtering lines in a buffer
 
-Here's an example of an in-buffer source that pre-filters lines to those matching a certain regular expression.  Then the pre-filtered lines are narrowed as the user types.  This uses [[https://github.com/tarsius/hl-todo][hl-todo-mode]].  The =:init= function switches to the automatically created buffer, which is returned by ~(helm-candidate-buffer 'global)~, then it deletes uninteresting lines, after which Helm presents the remaining lines to the user.  The =:get-line= function is changed to =buffer-substring= so that the face properties are preserved.
+Here's an example of an in-buffer source that pre-filters lines to
+those matching a certain regular expression.  Then the pre-filtered
+lines are narrowed as the user types.  This uses [[https://github.com/tarsius/hl-todo][hl-todo-mode]] which
+provide =hl-todo-regexp= but you could use any regexp to do the same
+thing.  The =:init= function switches to the automatically created
+buffer, which is returned by ~(helm-candidate-buffer 'global)~, then
+it deletes uninteresting lines, after which Helm presents the
+remaining lines to the user.  The =:get-line= function is changed to
+=buffer-substring= so that the properties are preserved in the
+=helm-buffer=.
 
 #+begin_src emacs-lisp
 (defun helm-hl-todo-items ()
-    "Show `hl-todo'-keyword items in buffer."
-    (helm :sources (helm-build-in-buffer-source "hl-todo items"
-                     :init (lambda ()
-                             (with-current-buffer (helm-candidate-buffer 'global)
-                               (goto-char (point-min))
-                               (delete-non-matching-lines hl-todo-regexp)))
-                     :get-line #'buffer-substring)))
+  "Show `hl-todo'-keyword items in buffer."
+  (helm :sources (helm-build-in-buffer-source "hl-todo items"
+                   :init (lambda ()
+                           (with-current-buffer (helm-candidate-buffer 'global)
+                             (insert (with-helm-current-buffer (buffer-string)))
+                             (goto-char (point-min))
+                             (delete-non-matching-lines hl-todo-regexp)))
+                   :get-line #'buffer-substring)
+        :buffer "*helm hl-todo*"))
 #+end_src
 
 ** Creating a Class

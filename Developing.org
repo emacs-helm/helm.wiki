@@ -204,6 +204,21 @@ remaining lines to the user.  The =:get-line= function is changed to
         :buffer "*helm hl-todo*"))
 #+end_src
 
+And it could be also written using the =:data= slot:
+
+#+begin_src emacs-lisp
+(defun helm-hl-todo-items ()
+  "Show `hl-todo'-keyword items in buffer."
+  (helm :sources (helm-build-in-buffer-source "hl-todo items"
+                   :data (current-buffer)
+                   :candidate-transformer (lambda (candidates)
+                                            (cl-loop for c in candidates
+                                                     when (string-match hl-todo-regexp c)
+                                                     collect c))
+                   :get-line #'buffer-substring)
+        :buffer "*helm hl-todo*"))
+#+end_src
+
 ** Creating a Class
 
 *** Create your own class inheriting from one of the main classes

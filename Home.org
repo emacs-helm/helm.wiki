@@ -161,7 +161,7 @@ Because the =<tab>= key is so ingrained in the muscle memory of long-time Emacs 
 - A conscious visual adjustment to look at the completion window, and
 - A conscious mental adjustment to avoid using the =<tab>= key for completion
   and go straight to =<RET>= key to select a candidate. Helm's approach to
-  completion is provides better visual cues, takes fewer keystrokes, and is
+  completion provides better visual cues, takes fewer keystrokes, and is
   much faster.
 
 * General Helm Commands

@@ -17,6 +17,7 @@
   - [[#can-you-modify-the-emacs-vanilla-helmized-command-to-behave-differently][Can you modify the emacs vanilla helmized command to behave differently?]]
   - [[#most-actions-are-customizable-but-can-i-add-actions-depending-on-context][Most actions are customizable but can I add actions depending on context?]]
   - [[#what-are-all-these-helm-buffers-around][What are all these helm buffers around?]]
+  - [[#why-next-error-and-previous-error-not-implemented-in-helm][Why next-error and previous-error not implemented in helm?]]
 
 ** Errors with helm-adaptive-mode
 
@@ -217,4 +218,12 @@ display your buffer list with ~helm-buffers-list~ or ~helm-mini~.
 Same as with helm buffers, these buffers are unuseful without helm
 activated so just ignore them.
 
- 
+** Why next-error and previous-error not implemented in helm? 
+
+Most of the emacs functions based on cycling make the user blind and
+are considered deprecated and inefficient from the helm side except
+when the amount of candidate is very small, say five candidates
+maximum.
+Using ~next-error~ in a grep or (m)occur buffer would defeat the purpose
+of helm and such a workflow would be particularly inefficient compared
+to a ~helm-resume~ session.

@@ -1,20 +1,22 @@
 * Frequently Asked Questions (FAQ). 					:TOC:
-   - [[#errors-with-helm-adaptive-mode][Errors with helm-adaptive-mode]]
-   - [[#errors-when-running-make][Errors when running make]]
-   - [[#where-is-helm-documentation][Where is Helm documentation?]]
-   - [[#why-does-melpa-update-give-errors][Why does MELPA update give errors?]]
-   - [[#why-is-calling-helm-m-x-with-a-prefix-argument-giving-an-error][Why is calling ~helm-M-x~ with a prefix argument giving an error?]]
-   - [[#how-do-i-get-helm-and-popwin-to-play-nice][How do I get Helm and Popwin to play nice?]]
-   - [[#what-happened-to-the-grep-and-multi-occur-commands][What happened to the =grep= and =multi-occur= commands?]]
-   - [[#why-cant-i-exit-completing-read-with-an-empty-string][Why can't I exit ~completing-read~ with an empty string?]]
-   - [[#why-am-i-getting-warnings-when-compiling-with-emacs-2431][Why am I getting warnings when compiling with emacs-24.3.1?]]
-   - [[#why-is-function-put-void][Why is ~function-put~ void?]]
-   - [[#why-is-a-customizable-helm-source-nil][Why is a customizable Helm source ~nil~?]]
-   - [[#why-did-the-debugger-enter-lisp-error-when-using-sessionel][Why did the debugger enter Lisp error when using session.el?]]
-   - [[#why-helm-mode-is-so-long-to-startup][Why helm-mode is so long to startup?]]
-   - [[#helm-mode-conflict-with-ido-everywhere][helm-mode conflict with ido-everywhere]]
-   - [[#why-after-enabling-helm-mode-m-x-and-c-x-c-f-are-not-helmized][Why after enabling helm-mode =M-x= and =C-x C-f= are not helmized?]]
-   - [[#can-you-modify-the-emacs-vanilla-helmized-command-to-behave-differently][Can you modify the emacs vanilla helmized command to behave differently?]]
+  - [[#errors-with-helm-adaptive-mode][Errors with helm-adaptive-mode]]
+  - [[#errors-when-running-make][Errors when running make]]
+  - [[#where-is-helm-documentation][Where is Helm documentation?]]
+  - [[#why-does-melpa-update-give-errors][Why does MELPA update give errors?]]
+  - [[#why-is-calling-helm-m-x-with-a-prefix-argument-giving-an-error][Why is calling ~helm-M-x~ with a prefix argument giving an error?]]
+  - [[#how-do-i-get-helm-and-popwin-to-play-nice][How do I get Helm and Popwin to play nice?]]
+  - [[#what-happened-to-the-grep-and-multi-occur-commands][What happened to the =grep= and =multi-occur= commands?]]
+  - [[#why-cant-i-exit-completing-read-with-an-empty-string][Why can't I exit ~completing-read~ with an empty string?]]
+  - [[#why-am-i-getting-warnings-when-compiling-with-emacs-2431][Why am I getting warnings when compiling with emacs-24.3.1?]]
+  - [[#why-is-function-put-void][Why is ~function-put~ void?]]
+  - [[#why-is-a-customizable-helm-source-nil][Why is a customizable Helm source ~nil~?]]
+  - [[#why-did-the-debugger-enter-lisp-error-when-using-sessionel][Why did the debugger enter Lisp error when using session.el?]]
+  - [[#why-helm-mode-is-so-long-to-startup][Why helm-mode is so long to startup?]]
+  - [[#helm-mode-conflict-with-ido-everywhere][helm-mode conflict with ido-everywhere]]
+  - [[#why-after-enabling-helm-mode-m-x-and-c-x-c-f-are-not-helmized][Why after enabling helm-mode =M-x= and =C-x C-f= are not helmized?]]
+  - [[#can-you-modify-the-emacs-vanilla-helmized-command-to-behave-differently][Can you modify the emacs vanilla helmized command to behave differently?]]
+  - [[#most-actions-are-customizable-but-can-i-add-actions-depending-on-context][Most actions are customizable but can I add actions depending on context?]]
+  - [[#what-are-all-these-helm-buffers-around][What are all these helm buffers around?]]
 
 ** Errors with helm-adaptive-mode
 
@@ -184,3 +186,35 @@ and slower for =M-x=), remove them from =helm-completing-read-handlers-alist=.
 No, helm uses a generic function for helmizing emacs vanilla commands
 and should behave exactly like them except for the completion model.
 When available use instead its native helm counterpart.
+** Most actions are customizable but can I add actions depending on context?
+
+Yes if source is defined at run time and with its own class, see [[https://github.com/emacs-helm/helm/wiki/FAQ#why-is-a-customizable-helm-source-nil][here]]
+and [[https://github.com/thierryvolpiatto/emacs-tv-config/blob/master/init-helm-thierry.el#L284][My config]] for examples.
+
+Otherwise when writing your own sources you can use the
+~:action-transformer~ slot to define such actions.
+
+** What are all these helm buffers around?
+
+Each helm session create a buffer which stays around for further use
+when you want to resume previous session, so it is important to not
+kill these buffers if you want to be able to resume your last helm
+session later.
+
+These buffers are unuseful without helm activated so just ignore them.
+
+*** Yes but what are these other helm buffers starting with a space?
+
+Generally helm store its candidates in a list, it uses in this case
+sources build with the ~helm-source-sync~ class, but when it is needed
+it uses sources build with ~helm-source-in-buffer~, in this case
+candidates are stored in a buffer for fast access when matching and
+are not used for displaying candidates (an other helm buffer is
+created for this purpose).
+Same as with helm buffers, the candidates buffer are hidden when you
+display your buffer list with ~helm-buffers-list~ or ~helm-mini~.
+
+Same as with helm buffers, these buffers are unuseful without helm
+activated so just ignore them.
+
+ 

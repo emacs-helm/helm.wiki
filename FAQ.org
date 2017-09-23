@@ -209,10 +209,15 @@ These buffers are unuseful without helm activated so just ignore them.
 Generally helm store its candidates in a list, it uses in this case
 sources build with the ~helm-source-sync~ class, but when it is needed
 it uses sources build with ~helm-source-in-buffer~, in this case
-candidates are stored in a buffer for fast access when matching and
-are not used for displaying candidates (an other helm buffer is
-created for this purpose).
-Same as with helm buffers, the candidates buffer are hidden when you
+raw candidates are stored in a buffer used only for fast access when matching,
+but not for displaying candidates (helm buffer is created for this
+purpose).
+
+So you will see two buffers for this kind of sources, one helm-buffer
+used for displaying candidate by helm session and one used for parsing
+candidates.
+
+Same as with helm buffers, the candidate buffers are hidden when you
 display your buffer list with ~helm-buffers-list~ or ~helm-mini~.
 
 Same as with helm buffers, these buffers are unuseful without helm

@@ -18,6 +18,7 @@
   - [[#most-actions-are-customizable-but-can-i-add-actions-depending-on-context][Most actions are customizable but can I add actions depending on context?]]
   - [[#what-are-all-these-helm-buffers-around][What are all these helm buffers around?]]
   - [[#why-next-error-and-previous-error-not-implemented-in-helm][Why next-error and previous-error not implemented in helm?]]
+  - [[#org-tag-completion-is-not-working][Org tag completion is not working]]
 
 ** Errors with helm-adaptive-mode
 
@@ -232,3 +233,5 @@ maximum.
 Using ~next-error~ in a grep or (m)occur buffer would defeat the purpose
 of helm and such a workflow would be particularly inefficient compared
 to a ~helm-resume~ session.
+** Org tag completion is not working
+Disable [[http://orgmode.org/guide/Setting-tags.html#Setting-tags][Org fast tag selection]], see [[https://github.com/emacs-helm/helm/issues/1890][issue 1890]].

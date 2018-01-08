@@ -14,6 +14,8 @@ support fuzzy matching:
 - `helm-imenu`: set `helm-imenu-fuzzy-match` to `t`.
 - `helm-apropos`: set `helm-apropos-fuzzy-match` to `t`.
 - `helm-lisp-completion-at-point`: set `helm-lisp-fuzzy-completion` to `t`.
+- `helm-source-session`: set `helm-session-fuzzy-match` to `t`.
+- `helm-etags-select`: set `helm-etags-fuzzy-match` to `t`.
 
 To globally enable fuzzy matching for `helm-mode`:
 - set `helm-mode-fuzzy-match` to `t`.

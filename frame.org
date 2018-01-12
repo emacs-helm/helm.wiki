@@ -1,0 +1,26 @@
+** Display helm in a separate frame
+
+It is possible to display `helm-buffer` in its own frame.
+
+** Allow commands using with-helm-show-completion displaying helm in a frame
+
+    ~(setq helm-show-completion-display-function #'helm-display-buffer-in-own-frame)~
+
+This will affect commands such `helm-lisp-completion-at-point`,
+`helm-dabbrev` etc...
+
+** Specify which command have to display its helm buffer in a frame
+
+Add your command to `helm-commands-using-frame` with customize
+interface (~customize-variable~) or in your init file e.g.
+
+    ~(add-to-list 'helm-commands-using-frame 'completion-at-point)~
+
+*** Let helm actions use frame if initial command was using a frame
+
+    ~(setq helm-actions-inherit-frame-settings t)~
+
+** Specify the size of frame
+
+Set variables `helm-display-buffer-width` and
+`helm-display-buffer-height`.

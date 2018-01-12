@@ -2,6 +2,10 @@
 
 It is possible to display `helm-buffer` in its own frame.
 
+** Enable globally frame for all helm sessions
+
+    ~(setq helm-display-function #'helm-display-buffer-in-own-frame)~
+
 ** Allow commands using with-helm-show-completion displaying helm in a frame
 
     ~(setq helm-show-completion-display-function #'helm-display-buffer-in-own-frame)~

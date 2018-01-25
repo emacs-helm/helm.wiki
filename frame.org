@@ -1,6 +1,9 @@
-** Display helm in a separate frame
-
-It is possible to display `helm-buffer` in its own frame.
+** Display helm in a separate frame                                     :toc:
+  - [[#enable-globally-frame-for-all-helm-sessions][Enable globally frame for all helm sessions]]
+  - [[#allow-commands-using-with-helm-show-completion-displaying-helm-in-a-frame][Allow commands using with-helm-show-completion displaying helm in a frame]]
+  - [[#specify-which-command-have-to-display-its-helm-buffer-in-a-frame][Specify which command have to display its helm buffer in a frame]]
+  - [[#specify-the-size-of-frame][Specify the size of frame]]
+  - [[#quickly-make-a-helm-form-using-frame][Quickly make a helm form using frame]]
 
 ** Enable globally frame for all helm sessions
 
@@ -28,3 +31,11 @@ interface (~customize-variable~) or in your init file e.g.
 
 Set variables `helm-display-buffer-width` and
 `helm-display-buffer-height`.
+** Quickly make a helm form using frame
+
+#+begin_src elisp
+(with-helm-in-frame
+  (helm :sources (helm-build-sync-source "test"
+                   :candidates '("foo" "bar" "baz"))
+        :buffer "*helm test*"))
+#+end_src

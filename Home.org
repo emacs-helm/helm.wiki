@@ -132,7 +132,7 @@ To try Helm with a default configurations in a minimal Emacs, run the provided =
 
 * Helm Completion v.s. Emacs Completion
 
-This different has tripped up new users in ways involving
+Differences between the two often trip up new users.
 
 Emacs completion is based on the *minibuffer*. Helm completion is based on the *completion window*.
 

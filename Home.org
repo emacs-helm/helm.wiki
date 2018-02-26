@@ -60,6 +60,10 @@ Then go to the resulting Helm directory and run
 #+BEGIN_SRC sh
   make
 #+END_SRC
+and
+#+BEGIN_SRC sh
+  sudo make install 
+#+END_SRC
 
 NOTE:
 Since helm version 2.7.0, [[https://github.com/emacs-helm/helm/wiki/FAQ#errors-when-running-make][helm wont compile]] with just =make= if you

@@ -92,7 +92,7 @@ If installed via the Emacs package manager, add the following to your init file:
 If installed from source, add the following:
 
 #+BEGIN_SRC emacs-lisp
-  (add-to-list 'load-path "/path/to/helm/directory")
+  (add-to-list 'load-path "/path/to/helm/directory") ; facultative when installed with make install
   (require 'helm-config)
 #+END_SRC
 

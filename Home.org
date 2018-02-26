@@ -111,6 +111,7 @@ not, helm is much more powerful than that.
 - Helm allows executing an unlimited number of actions on candidates.
 - Helm allows marking candidates to execute chosen action against this
   set of candidates.
+- Helm can display its completion buffer in different window layouts and in separate frame.
 
 However Helm is divided in two distinct categories of commands, the *helm
 natives commands* that provide a feature not existing in Emacs or a new

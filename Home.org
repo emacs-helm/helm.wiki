@@ -60,6 +60,10 @@ Then go to the resulting Helm directory and run
 #+BEGIN_SRC sh
   make
 #+END_SRC
+and
+#+BEGIN_SRC sh
+  sudo make install 
+#+END_SRC
 
 NOTE:
 Since helm version 2.7.0, [[https://github.com/emacs-helm/helm/wiki/FAQ#errors-when-running-make][helm wont compile]] with just =make= if you
@@ -88,7 +92,7 @@ If installed via the Emacs package manager, add the following to your init file:
 If installed from source, add the following:
 
 #+BEGIN_SRC emacs-lisp
-  (add-to-list 'load-path "/path/to/helm/directory")
+  (add-to-list 'load-path "/path/to/helm/directory") ; facultative when installed with make install
   (require 'helm-config)
 #+END_SRC
 
@@ -107,6 +111,7 @@ not, helm is much more powerful than that.
 - Helm allows executing an unlimited number of actions on candidates.
 - Helm allows marking candidates to execute chosen action against this
   set of candidates.
+- Helm can display its completion buffer in different window layouts and in separate frame.
 
 However Helm is divided in two distinct categories of commands, the *helm
 natives commands* that provide a feature not existing in Emacs or a new
@@ -132,7 +137,7 @@ To try Helm with a default configurations in a minimal Emacs, run the provided =
 
 * Helm Completion v.s. Emacs Completion
 
-This different has tripped up new users in ways involving
+Differences between the two often trip up new users.
 
 Emacs completion is based on the *minibuffer*. Helm completion is based on the *completion window*.
 

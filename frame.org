@@ -4,6 +4,7 @@
   - [[#specify-which-command-have-to-display-its-helm-buffer-in-a-frame][Specify which command have to display its helm buffer in a frame]]
   - [[#specify-the-size-of-frame][Specify the size of frame]]
   - [[#quickly-make-a-helm-form-using-frame][Quickly make a helm form using frame]]
+  - [[#tip][Tip]]
 
 ** Enable globally frame for all helm sessions
 
@@ -39,3 +40,9 @@ Set variables `helm-display-buffer-width` and
                    :candidates '("foo" "bar" "baz"))
         :buffer "*helm test*"))
 #+end_src
+
+** Tip
+
+Bind some keys to the functions provided by your window manager to
+resize helm frame to the left, right, top and bottom.
+For example xfce allows this with its mosaics functions.

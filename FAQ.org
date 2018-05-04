@@ -3,7 +3,7 @@
   - [[#errors-when-running-make][Errors when running make]]
   - [[#where-is-helm-documentation][Where is Helm documentation?]]
   - [[#why-does-melpa-update-give-errors][Why does MELPA update give errors?]]
-  - [[#why-is-calling-helm-m-x-with-a-prefix-argument-giving-an-error][Why is calling ~helm-M-x~ with a prefix argument giving an error?]]
+  - [[#when-using-a-prefix-argument-with-helm-m-x][When using a prefix argument with ~helm-M-x~?]]
   - [[#how-do-i-get-helm-and-popwin-to-play-nice][How do I get Helm and Popwin to play nice?]]
   - [[#what-happened-to-the-grep-and-multi-occur-commands][What happened to the =grep= and =multi-occur= commands?]]
   - [[#why-cant-i-exit-completing-read-with-an-empty-string][Why can't I exit ~completing-read~ with an empty string?]]
@@ -19,6 +19,7 @@
   - [[#what-are-all-these-helm-buffers-around][What are all these helm buffers around?]]
   - [[#why-next-error-and-previous-error-not-implemented-in-helm][Why next-error and previous-error not implemented in helm?]]
   - [[#org-tag-completion-is-not-working][Org tag completion is not working]]
+  - [[#how-do-i-save-my-variables-persistently][How do I save my variables persistently]]
 
 ** Errors with helm-adaptive-mode
 
@@ -77,7 +78,7 @@ If problem persists, [[https://github.com/emacs-helm/helm/issues][report an issu
 - [[https://github.com/jwiegley/emacs-async][emacs-async]] is available as [[https://melpa.org/#/async][async]] in MELPA.
 - Async compilation of packages can be disabled per package or globally in =async-bytecomp.el=. If you do so, don't complain if you have errors after upgrading Helm or Helm modules.
 
-** Why is calling ~helm-M-x~ with a prefix argument giving an error?
+** When using a prefix argument with ~helm-M-x~?
 
 *Use prefix args after starting helm-M-x, not before*.
 
@@ -235,3 +236,5 @@ of helm and such a workflow would be particularly inefficient compared
 to a ~helm-resume~ session.
 ** Org tag completion is not working
 Disable [[http://orgmode.org/guide/Setting-tags.html#Setting-tags][Org fast tag selection]], see [[https://github.com/emacs-helm/helm/issues/1890][issue 1890]].
+** How do I save my variables persistently
+Use [[https://github.com/thierryvolpiatto/psession][psession]]

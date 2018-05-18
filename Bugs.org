@@ -11,6 +11,19 @@ This is useful for debugging, and easier than starting Emacs with =emacs -Q= and
 
 If Helm is installed via MELPA, the =emacs-helm.sh= script should be located at =~/.emacs.d/elpa/helm-<version>/emacs-helm.sh=.
 
+Of course you have to cd to your helm directory and run the script
+from there, an alternative is symlinking it to somewhere in your =PATH=
+e.g. "~/bin" (See note at bottom for those that have installed from
+source with =make=).
+
+You can use the -h argument for help:
+
+    $ helm -h
+    Usage: helm [-P} Emacs path [-h} help [--] EMACS ARGS
+
+If your emacs binary is not in a standard place i.e. "emacs", you can
+specify the path with "-P".
+
 ~Note~:
 If you have installed Helm from Git and used =make && sudo make install= you can run directly =helm= at command line
 from any place i.e. no need to cd to helm directory.

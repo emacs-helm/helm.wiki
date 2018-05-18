@@ -2,6 +2,7 @@
   - [[#introduction][Introduction]]
   - [[#creating-a-helm-buffer][Creating a Helm buffer]]
   - [[#helm-attributes][Helm attributes]]
+  - [[#customizing-action-lists][Customizing Action Lists]]
   - [[#creating-a-source][Creating a Source]]
   - [[#creating-a-class][Creating a Class]]
   - [[#writing-actions][Writing actions]]
@@ -86,6 +87,23 @@ The name of the buffer should be prefixed with =helm= (e.g. =*helm
 Info*=). This is not mandatory, but it is good practice. It will, among other
 things, allow Helm to automatically hide the buffer.
 
+** Customizing Action Lists
+
+It's possible to change the default list of actions for various
+existing Helm commands. The actions are typically held in variables
+called ~helm-type-foo-actions~, for instance ~helm-type-file-actions~,
+so search apropos for those. Each action in the list is the usual cons
+of action label and action function.
+
+Another higher-level approach is to use a pre-defined function such as
+~helm-add-action-to-source~ or ~helm-add-action-to-source-if~. These
+functions accept an action label, action function, the source to
+modify (as a class symbol name, such as 'helm-source-ffiles), and for
+the latter, a predicate which determines if the action should be made
+available for the candidate under point.
+
+Also see ~helm-delete-action-from-source~, and
+~helm-source-add-action-to-source-if~.
 ** Creating a Source
 
 Even if you can still create source with alists, helm provides convenient
@@ -218,7 +236,6 @@ And it could be also written using the =:data= slot:
                    :get-line #'buffer-substring)
         :buffer "*helm hl-todo*"))
 #+end_src
-
 ** Creating a Class
 
 *** Create your own class inheriting from one of the main classes

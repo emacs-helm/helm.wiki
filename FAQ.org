@@ -1,20 +1,21 @@
 * Frequently Asked Questions (FAQ). 					:TOC:
-   - [[#errors-with-helm-adaptive-mode][Errors with helm-adaptive-mode]]
-   - [[#errors-when-running-make][Errors when running make]]
-   - [[#where-is-helm-documentation][Where is Helm documentation?]]
-   - [[#why-does-melpa-update-give-errors][Why does MELPA update give errors?]]
-   - [[#why-is-calling-helm-m-x-with-a-prefix-argument-giving-an-error][Why is calling ~helm-M-x~ with a prefix argument giving an error?]]
-   - [[#how-do-i-get-helm-and-popwin-to-play-nice][How do I get Helm and Popwin to play nice?]]
-   - [[#what-happened-to-the-grep-and-multi-occur-commands][What happened to the =grep= and =multi-occur= commands?]]
-   - [[#why-cant-i-exit-completing-read-with-an-empty-string][Why can't I exit ~completing-read~ with an empty string?]]
-   - [[#why-am-i-getting-warnings-when-compiling-with-emacs-2431][Why am I getting warnings when compiling with emacs-24.3.1?]]
-   - [[#why-is-function-put-void][Why is ~function-put~ void?]]
-   - [[#why-is-a-customizable-helm-source-nil][Why is a customizable Helm source ~nil~?]]
-   - [[#why-did-the-debugger-enter-lisp-error-when-using-sessionel][Why did the debugger enter Lisp error when using session.el?]]
-   - [[#why-helm-mode-is-so-long-to-startup][Why helm-mode is so long to startup?]]
-   - [[#helm-mode-conflict-with-ido-everywhere][helm-mode conflict with ido-everywhere]]
-   - [[#why-after-enabling-helm-mode-m-x-and-c-x-c-f-are-not-helmized][Why after enabling helm-mode =M-x= and =C-x C-f= are not helmized?]]
-   - [[#can-you-modify-the-emacs-vanilla-helmized-command-to-behave-differently][Can you modify the emacs vanilla helmized command to behave differently?]]
+  - [[#errors-with-helm-adaptive-mode][Errors with helm-adaptive-mode]]
+  - [[#errors-when-running-make][Errors when running make]]
+  - [[#where-is-helm-documentation][Where is Helm documentation?]]
+  - [[#why-does-melpa-update-give-errors][Why does MELPA update give errors?]]
+  - [[#why-is-calling-helm-m-x-with-a-prefix-argument-giving-an-error][Why is calling ~helm-M-x~ with a prefix argument giving an error?]]
+  - [[#how-do-i-get-helm-and-popwin-to-play-nice][How do I get Helm and Popwin to play nice?]]
+  - [[#what-happened-to-the-grep-and-multi-occur-commands][What happened to the =grep= and =multi-occur= commands?]]
+  - [[#why-cant-i-exit-completing-read-with-an-empty-string][Why can't I exit ~completing-read~ with an empty string?]]
+  - [[#why-am-i-getting-warnings-when-compiling-with-emacs-2431][Why am I getting warnings when compiling with emacs-24.3.1?]]
+  - [[#why-is-function-put-void][Why is ~function-put~ void?]]
+  - [[#why-is-a-customizable-helm-source-nil][Why is a customizable Helm source ~nil~?]]
+  - [[#why-did-the-debugger-enter-lisp-error-when-using-sessionel][Why did the debugger enter Lisp error when using session.el?]]
+  - [[#why-helm-mode-is-so-long-to-startup][Why helm-mode is so long to startup?]]
+  - [[#helm-mode-conflict-with-ido-everywhere][helm-mode conflict with ido-everywhere]]
+  - [[#why-after-enabling-helm-mode-m-x-and-c-x-c-f-are-not-helmized][Why after enabling helm-mode =M-x= and =C-x C-f= are not helmized?]]
+  - [[#can-you-modify-the-emacs-vanilla-helmized-command-to-behave-differently][Can you modify the emacs vanilla helmized command to behave differently?]]
+  - [[#slow-frame-and-window-popup-in-emacs-26][Slow frame and window popup in emacs-26]]
 
 ** Errors with helm-adaptive-mode
 
@@ -181,3 +182,9 @@ and slower for =M-x=), remove them from =helm-completing-read-handlers-alist=.
 No, helm uses a generic function for helmizing emacs vanilla commands
 and should behave exactly like them except for the completion model.
 When available use instead its native helm counterpart.
+** Slow frame and window popup in emacs-26
+This is an emacs bug which have been fixed in emacs-27 (development
+version), to fix it in emacs-26, use 
+=(setq x-wait-for-event-timeout nil)= 
+see [[https://github.com/emacs-helm/helm/issues/1976][Issue #1976]].
+There is no slowdown in emacs-25

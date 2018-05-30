@@ -3,7 +3,11 @@
   - [[#errors-when-running-make][Errors when running make]]
   - [[#where-is-helm-documentation][Where is Helm documentation?]]
   - [[#why-does-melpa-update-give-errors][Why does MELPA update give errors?]]
+<<<<<<< HEAD
   - [[#why-is-calling-helm-m-x-with-a-prefix-argument-giving-an-error][Why is calling ~helm-M-x~ with a prefix argument giving an error?]]
+=======
+  - [[#when-using-a-prefix-argument-with-helm-m-x][When using a prefix argument with ~helm-M-x~?]]
+>>>>>>> 4133ef53c99e0b571f566bb52716b88f546405e5
   - [[#how-do-i-get-helm-and-popwin-to-play-nice][How do I get Helm and Popwin to play nice?]]
   - [[#what-happened-to-the-grep-and-multi-occur-commands][What happened to the =grep= and =multi-occur= commands?]]
   - [[#why-cant-i-exit-completing-read-with-an-empty-string][Why can't I exit ~completing-read~ with an empty string?]]
@@ -15,6 +19,11 @@
   - [[#helm-mode-conflict-with-ido-everywhere][helm-mode conflict with ido-everywhere]]
   - [[#why-after-enabling-helm-mode-m-x-and-c-x-c-f-are-not-helmized][Why after enabling helm-mode =M-x= and =C-x C-f= are not helmized?]]
   - [[#can-you-modify-the-emacs-vanilla-helmized-command-to-behave-differently][Can you modify the emacs vanilla helmized command to behave differently?]]
+  - [[#most-actions-are-customizable-but-can-i-add-actions-depending-on-context][Most actions are customizable but can I add actions depending on context?]]
+  - [[#what-are-all-these-helm-buffers-around][What are all these helm buffers around?]]
+  - [[#why-next-error-and-previous-error-not-implemented-in-helm][Why next-error and previous-error not implemented in helm?]]
+  - [[#org-tag-completion-is-not-working][Org tag completion is not working]]
+  - [[#how-do-i-save-my-variables-persistently][How do I save my variables persistently]]
   - [[#slow-frame-and-window-popup-in-emacs-26][Slow frame and window popup in emacs-26]]
 
 ** Errors with helm-adaptive-mode
@@ -25,6 +34,9 @@ M-x helm-reset-adaptive-history.
 See [[https://github.com/emacs-helm/helm/issues/1764][Issue #1764]] for more infos.
 
 ** Errors when running make
+
+When installing Helm from sources you may have such error when
+compiling with make:
 
 #+begin_src sh
 helm.el:32:1:Error: Cannot open load file: aucun fichier ou dossier de ce type, async
@@ -40,8 +52,8 @@ like this:
 EMACSLOADPATH="/path/to/emacs-async:" make
 #+end_src
 
-Or even better install [[https://github.com/jwiegley/emacs-async][emacs-async]] from sources with =make= and =make
-install= and use only =make= to compile helm.
+Or even better install [[https://github.com/jwiegley/emacs-async][emacs-async]] from sources with =make= and =make install= 
+or from (M)ELPA.
 
 See [[https://github.com/emacs-helm/helm/wiki#from-source][Installation]] for more details.
 
@@ -71,7 +83,7 @@ If problem persists, [[https://github.com/emacs-helm/helm/issues][report an issu
 - [[https://github.com/jwiegley/emacs-async][emacs-async]] is available as [[https://melpa.org/#/async][async]] in MELPA.
 - Async compilation of packages can be disabled per package or globally in =async-bytecomp.el=. If you do so, don't complain if you have errors after upgrading Helm or Helm modules.
 
-** Why is calling ~helm-M-x~ with a prefix argument giving an error?
+** When using a prefix argument with ~helm-M-x~?
 
 *Use prefix args after starting helm-M-x, not before*.
 
@@ -182,9 +194,61 @@ and slower for =M-x=), remove them from =helm-completing-read-handlers-alist=.
 No, helm uses a generic function for helmizing emacs vanilla commands
 and should behave exactly like them except for the completion model.
 When available use instead its native helm counterpart.
+<<<<<<< HEAD
 ** Slow frame and window popup in emacs-26
 This is an emacs bug which have been fixed in emacs-27 (development
 version), to fix it in emacs-26, use 
 =(setq x-wait-for-event-timeout nil)= 
 see [[https://github.com/emacs-helm/helm/issues/1976][Issue #1976]].
 There is no slowdown in emacs-25
+=======
+** Most actions are customizable but can I add actions depending on context?
+
+Yes if source is defined at run time and with its own class, see [[https://github.com/emacs-helm/helm/wiki/FAQ#why-is-a-customizable-helm-source-nil][here]]
+and [[https://github.com/thierryvolpiatto/emacs-tv-config/blob/master/init-helm-thierry.el#L284][My config]] for examples.
+
+Otherwise when writing your own sources you can use the
+~:action-transformer~ slot to define such actions.
+
+** What are all these helm buffers around?
+
+Each helm session create a buffer which stays around for further use
+when you want to resume previous session, so it is important to not
+kill these buffers if you want to be able to resume your last helm
+session later.
+
+These buffers are unuseful without helm activated so just ignore them.
+
+*** Yes but what are these other helm buffers starting with a space?
+
+Generally helm store its candidates in a list, it uses in this case
+sources build with the ~helm-source-sync~ class, but when it is needed
+it uses sources build with ~helm-source-in-buffer~, in this case
+raw candidates are stored in a buffer used only for fast access when matching,
+but not for displaying candidates (helm buffer is created for this
+purpose).
+
+So you will see two buffers for this kind of sources, one helm-buffer
+used for displaying candidate by helm session and one used for parsing
+candidates.
+
+Same as with helm buffers, the candidate buffers are hidden when you
+display your buffer list with ~helm-buffers-list~ or ~helm-mini~.
+
+Same as with helm buffers, these buffers are unuseful without helm
+activated so just ignore them.
+
+** Why next-error and previous-error not implemented in helm? 
+
+Most of the emacs functions based on cycling make the user blind and
+are considered deprecated and inefficient from the helm side except
+when the amount of candidate is very small, say five candidates
+maximum.
+Using ~next-error~ in a grep or (m)occur buffer would defeat the purpose
+of helm and such a workflow would be particularly inefficient compared
+to a ~helm-resume~ session.
+** Org tag completion is not working
+Disable [[http://orgmode.org/guide/Setting-tags.html#Setting-tags][Org fast tag selection]], see [[https://github.com/emacs-helm/helm/issues/1890][issue 1890]].
+** How do I save my variables persistently
+Use [[https://github.com/thierryvolpiatto/psession][psession]]
+>>>>>>> 4133ef53c99e0b571f566bb52716b88f546405e5

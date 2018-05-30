@@ -43,23 +43,33 @@ Helm needs [[https://github.com/jwiegley/emacs-async][emacs-async]] and [[https:
 somewhere in your ~load-path~.
 
 NOTE: When installing [[https://github.com/jwiegley/emacs-async][emacs-async]] from sources you should install it
-using make and make install to ensure helm will find it when running
+using =make= and =make install= to ensure helm will find it when running
 make, otherwise you will have to specify its location from the command
 line, see below.
 
-To install Helm, get the files from the [[https://github.com/emacs-helm/helm][helm git repo]] (see the [[https://github.com/emacs-helm/helm/tags][tagged
-releases]] for older versions) with ~git~ (see command below) or by
-downloading and archive and decompressing it.
+To install Helm, get the files from the [[https://github.com/emacs-helm/helm][helm git repo]] (see the
+[[https://github.com/emacs-helm/helm/tags][tagged releases]] for older versions) with ~git~ (see command below) 
+or by downloading an archive and decompressing it.
 
 #+BEGIN_SRC sh
   git clone https://github.com/emacs-helm/helm
 #+END_SRC
 
-Since helm version 2.7.0, helm wont compile with just =make= if you
-don't specify where [[https://github.com/jwiegley/emacs-async][emacs-async]] live on the command line, unless you
-have installed it in a standard location using ~make install~. There is
-several way to do this, the simplest is specifying the emacs-async
-path in the ~EMACSLOADPATH~ environment variable.
+Then go to the resulting Helm directory and run
+
+#+BEGIN_SRC sh
+  make
+#+END_SRC
+and
+#+BEGIN_SRC sh
+  sudo make install 
+#+END_SRC
+
+NOTE:
+Since helm version 2.7.0, [[https://github.com/emacs-helm/helm/wiki/FAQ#errors-when-running-make][helm wont compile]] with just =make= if you
+have installed [[https://github.com/jwiegley/emacs-async][emacs-async]] in a non standard location, in that case
+you will have to specify where [[https://github.com/jwiegley/emacs-async][emacs-async]] live on the command line,
+with the ~EMACSLOADPATH~ environment variable.
 
 So after downloading, go to the resulting Helm directory and run
 
@@ -70,14 +80,6 @@ EMACSLOADPATH="/path/to/emacs-async:" make
 Don't forget the final ":" to not override other load-paths and use an
 absolute path not abbreviated, i.e =/home/you/foo/bar:= and not
 =~/foo/bar:= to specify =EMACSLOADPATH=. 
-
-NOTE: If [[https://github.com/jwiegley/emacs-async][emacs-async]] is installed to a standard location i.e somewhere in
-default =load-path= [1], you can run directly =make= without specifying
-=EMACSLOADPATH=.
-
-[1] Default =load-path= is the value of =load-path= you have when evaled
-from emacs-q.
-
 
 * Configure
 
@@ -90,7 +92,7 @@ If installed via the Emacs package manager, add the following to your init file:
 If installed from source, add the following:
 
 #+BEGIN_SRC emacs-lisp
-  (add-to-list 'load-path "/path/to/helm/directory")
+  (add-to-list 'load-path "/path/to/helm/directory") ; facultative when installed with make install
   (require 'helm-config)
 #+END_SRC
 
@@ -104,13 +106,14 @@ People often think helm is just something like ido but displaying
 completion in a vertical layout instead of an horizontal one, it is
 not, helm is much more powerful than that.
 
-- Helm is able to complete multiple lists dispatched in differents
+- Helm is able to complete multiple lists dispatched in different
   sources against a pattern.
-- Helm allow executing an unlimited number of actions on candidates.
-- Helm allow marking candidates to execute choosen action against this
+- Helm allows executing an unlimited number of actions on candidates.
+- Helm allows marking candidates to execute chosen action against this
   set of candidates.
+- Helm can display its completion buffer in different window layouts and in separate frame.
 
-However Helm is divided in two distincts categories of commands, the *helm
+However Helm is divided in two distinct categories of commands, the *helm
 natives commands* that provide a feature not existing in Emacs or a new
 implementation of an existing Emacs feature and the *helmized commands*
 that are Emacs native commands modified by helm-mode to provide helm
@@ -130,11 +133,11 @@ To try Helm with a default configurations in a minimal Emacs, run the provided =
 =emacs-helm.sh= should also be used when [[https://github.com/emacs-helm/helm/wiki/Bugs][reporting bugs]].
 
 *Note*: for convenience, consider creating a symlink of
-=emacs-helm.sh= to e.g ~~/bin~.
+=emacs-helm.sh= to e.g =~/bin=.
 
 * Helm Completion v.s. Emacs Completion
 
-This different has tripped up new users in ways involving
+Differences between the two often trip up new users.
 
 Emacs completion is based on the *minibuffer*. Helm completion is based on the *completion window*.
 
@@ -163,7 +166,7 @@ Because the =<tab>= key is so ingrained in the muscle memory of long-time Emacs 
 - A conscious visual adjustment to look at the completion window, and
 - A conscious mental adjustment to avoid using the =<tab>= key for completion
   and go straight to =<RET>= key to select a candidate. Helm's approach to
-  completion is provides better visual cues, takes fewer keystrokes, and is
+  completion provides better visual cues, takes fewer keystrokes, and is
   much faster.
 
 * General Helm Commands

@@ -1,6 +1,6 @@
 The ~helm-buffers-list~ command is Helm's version of ~switch-to-buffer~ or ~list-buffers~. By default, it is bound to =<helm-prefix> C-x C-b=.
 
-The ~helm-mini~ command displays buffers and recently visited files. It may be more useful that ~helm-buffers-list~.
+The ~helm-mini~ command displays buffers and recently visited files. It may be more useful than ~helm-buffers-list~.
 
 *** Tip
 - Use ~helm-mini~ instead of ~helm-buffers-list~.

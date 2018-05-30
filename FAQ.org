@@ -3,11 +3,7 @@
   - [[#errors-when-running-make][Errors when running make]]
   - [[#where-is-helm-documentation][Where is Helm documentation?]]
   - [[#why-does-melpa-update-give-errors][Why does MELPA update give errors?]]
-<<<<<<< HEAD
-  - [[#why-is-calling-helm-m-x-with-a-prefix-argument-giving-an-error][Why is calling ~helm-M-x~ with a prefix argument giving an error?]]
-=======
   - [[#when-using-a-prefix-argument-with-helm-m-x][When using a prefix argument with ~helm-M-x~?]]
->>>>>>> 4133ef53c99e0b571f566bb52716b88f546405e5
   - [[#how-do-i-get-helm-and-popwin-to-play-nice][How do I get Helm and Popwin to play nice?]]
   - [[#what-happened-to-the-grep-and-multi-occur-commands][What happened to the =grep= and =multi-occur= commands?]]
   - [[#why-cant-i-exit-completing-read-with-an-empty-string][Why can't I exit ~completing-read~ with an empty string?]]
@@ -194,14 +190,7 @@ and slower for =M-x=), remove them from =helm-completing-read-handlers-alist=.
 No, helm uses a generic function for helmizing emacs vanilla commands
 and should behave exactly like them except for the completion model.
 When available use instead its native helm counterpart.
-<<<<<<< HEAD
-** Slow frame and window popup in emacs-26
-This is an emacs bug which have been fixed in emacs-27 (development
-version), to fix it in emacs-26, use 
-=(setq x-wait-for-event-timeout nil)= 
-see [[https://github.com/emacs-helm/helm/issues/1976][Issue #1976]].
-There is no slowdown in emacs-25
-=======
+
 ** Most actions are customizable but can I add actions depending on context?
 
 Yes if source is defined at run time and with its own class, see [[https://github.com/emacs-helm/helm/wiki/FAQ#why-is-a-customizable-helm-source-nil][here]]
@@ -251,4 +240,10 @@ to a ~helm-resume~ session.
 Disable [[http://orgmode.org/guide/Setting-tags.html#Setting-tags][Org fast tag selection]], see [[https://github.com/emacs-helm/helm/issues/1890][issue 1890]].
 ** How do I save my variables persistently
 Use [[https://github.com/thierryvolpiatto/psession][psession]]
->>>>>>> 4133ef53c99e0b571f566bb52716b88f546405e5
+
+** Slow frame and window popup in emacs-26
+This is an emacs bug which have been fixed in emacs-27 (development
+version), to fix it in emacs-26, use 
+=(setq x-wait-for-event-timeout nil)= 
+see [[https://github.com/emacs-helm/helm/issues/1976][Issue #1976]].
+There is no slowdown in emacs-25

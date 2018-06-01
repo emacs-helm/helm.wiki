@@ -91,7 +91,7 @@ things, allow Helm to automatically hide the buffer.
 
 The value for the ~:input~ keyword is used to pre-fill the input of the helm window.
 
-E.g. if the user is using helm to autocomplete and runs the autocomplete command, you could get the word at point and set ~:input~ to that word.
+E.g. if the user is using helm to autocomplete and runs the autocomplete command, you could get the word at point and set ~:input~ to that word. That word will then be pre-filled in the minibuffer.
 
 ```
 (defun my-autocomplete-command ()

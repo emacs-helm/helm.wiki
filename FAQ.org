@@ -20,6 +20,7 @@
   - [[#why-next-error-and-previous-error-not-implemented-in-helm][Why next-error and previous-error not implemented in helm?]]
   - [[#org-tag-completion-is-not-working][Org tag completion is not working]]
   - [[#how-do-i-save-my-variables-persistently][How do I save my variables persistently]]
+  - [[#slow-frame-and-window-popup-in-emacs-26][Slow frame and window popup in emacs-26]]
 
 ** Errors with helm-adaptive-mode
 
@@ -189,6 +190,7 @@ and slower for =M-x=), remove them from =helm-completing-read-handlers-alist=.
 No, helm uses a generic function for helmizing emacs vanilla commands
 and should behave exactly like them except for the completion model.
 When available use instead its native helm counterpart.
+
 ** Most actions are customizable but can I add actions depending on context?
 
 Yes if source is defined at run time and with its own class, see [[https://github.com/emacs-helm/helm/wiki/FAQ#why-is-a-customizable-helm-source-nil][here]]
@@ -238,3 +240,10 @@ to a ~helm-resume~ session.
 Disable [[http://orgmode.org/guide/Setting-tags.html#Setting-tags][Org fast tag selection]], see [[https://github.com/emacs-helm/helm/issues/1890][issue 1890]].
 ** How do I save my variables persistently
 Use [[https://github.com/thierryvolpiatto/psession][psession]]
+
+** Slow frame and window popup in emacs-26
+This is an emacs bug which have been fixed in emacs-27 (development
+version), to fix it in emacs-26, use 
+=(setq x-wait-for-event-timeout nil)= 
+see [[https://github.com/emacs-helm/helm/issues/1976][Issue #1976]].
+There is no slowdown in emacs-25

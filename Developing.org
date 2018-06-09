@@ -87,6 +87,20 @@ The name of the buffer should be prefixed with =helm= (e.g. =*helm
 Info*=). This is not mandatory, but it is good practice. It will, among other
 things, allow Helm to automatically hide the buffer.
 
+**** ~:input~
+
+The value for the ~:input~ keyword is used to pre-fill the input of the helm window.
+
+E.g. if the user is using helm to autocomplete and runs the autocomplete command, you could get the word at point and set ~:input~ to that word. That word will then be pre-filled in the minibuffer.
+
+```
+(defun my-autocomplete-command ()
+  (interactive)
+  (helm :sources 'my-source
+        :input (word-at-point)
+        :buffer "*helm my autocomplete command*"))
+```
+
 ** Customizing Action Lists
 
 It's possible to change the default list of actions for various

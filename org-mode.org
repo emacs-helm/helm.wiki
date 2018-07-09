@@ -38,12 +38,10 @@ added as tag in your org header.
 
 **** Multiple tags
 
-If you want to add more tag to your org header, add a [fn:comma] after
+If you want to add more tag to your org header, add a separator[1] after
 your tag and write a new tag or hit TAB to find another existing
 tag, and so on until you have all the tags you want
 e.g \"foo,bar,baz\" then press RET to finally add the tags to your
 org header.
 
-* Footnotes
-
-[fn:coma] A separator can be a comma, a colon i.e. [,:] or a space. 
+Note: [1] A separator can be a comma, a colon i.e. [,:] or a space. 

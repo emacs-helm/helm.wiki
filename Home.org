@@ -306,7 +306,7 @@ MELPA and other repositories have many useful extensions, some of which are redu
 
 ** linum-relative
 
-~(helm-linum-relative-mode 1)~ enables ~linum-relative~ in Helm. Helm buffers then display nine numbered candidates before and after the current candidate (highlighted line). =C-x <n>= jumps to =n= lines before, before, and =C-c <n>= jumps to =n= lines after, the current candidate.
+~(helm-linum-relative-mode 1)~ enables ~linum-relative~ in Helm. Helm buffers then display line numbered candidates before and after the current candidate (highlighted line). =C-x <n>= jumps to =n= lines before, before, and =C-c <n>= jumps to =n= lines after, the current candidate.
 
 * Helm Workflow for Files, Directories and Buffers
 

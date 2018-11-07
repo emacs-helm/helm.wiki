@@ -85,7 +85,7 @@ absolute path not abbreviated, i.e =/home/you/foo/bar:= and not
 =~/foo/bar:= to specify =EMACSLOADPATH=. 
 
 * Upgrade or recompile
-** From Melpa
+** Melpa
 *** Upgrade
 The only thing you have to do is to upgrade from package manager, Helm
 comes with convenient interface to package.el, see
@@ -107,12 +107,12 @@ all packages async for safety.
 *** Recompile
 To recompile Helm (or whatever packages), always recompile from a
 clean environment, that is from outside you current Emacs, for this
-use helm-list-elisp-packages-no-fetch, go to installed packages with
-M-I and use the recompile package action, from Lisp you can use
-directly async-byte-recompile-directory, if you installed from source
+use ~helm-list-elisp-packages-no-fetch~, go to installed packages with
+~M-I~ and use the recompile package action, from Lisp you can use
+directly ~async-byte-recompile-directory~, if you installed from source
 use make. And then RESTART Emacs.
 
-** From Sources
+** Sources
 
 Use ~make~ or ~make && sudo make install~ and RESTART Emacs.
 

@@ -81,6 +81,38 @@ Don't forget the final ":" to not override other load-paths and use an
 absolute path not abbreviated, i.e =/home/you/foo/bar:= and not
 =~/foo/bar:= to specify =EMACSLOADPATH=. 
 
+* Upgrade or recompile
+** From Melpa
+*** Upgrade
+The only thing you have to do is to upgrade from package manager, Helm
+comes with convenient interface to package.el, see
+~helm-list-elisp-packages-no-fetch~ and ~helm-list-elisp-packages~.
+Be sure to RESTART Emacs.
+
+NOTE: Helm is using async package to compile itself from Melpa, the
+~async-bytecomp-package-mode~ is enabled by default with the default
+values of ~async-bytecomp-allowed-packages~, this to prevent packages
+listed in ~async-bytecomp-allowed-packages~ to be compiled in your
+current working Emacs which is an unclean environment to (re)compile
+packages. You are strongly advised to NOT disable
+~async-bytecomp-package-mode~ and to not remove Helm from
+~async-bytecomp-allowed-packages~.  Even better is to use in your
+config ~(setq async-bytecomp-allowed-packages '(all))~,this to compile
+all packages async for safety.
+
+
+*** Recompile
+To recompile Helm (or whatever packages), always recompile from a
+clean environment, that is from outside you current Emacs, for this
+use helm-list-elisp-packages-no-fetch, go to installed packages with
+M-I and use the recompile package action, from Lisp you can use
+directly async-byte-recompile-directory, if you installed from source
+use make. And then RESTART Emacs.
+
+** From Sources
+
+Use ~make~ or ~make && sudo make install~ and RESTART Emacs.
+
 * Configure
 
 If installed via the Emacs package manager, add the following to your init file:

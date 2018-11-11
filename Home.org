@@ -212,7 +212,7 @@ Helm's functionality needs only a few general key bindings as shown below. These
 
 - =C-j= or =C-z= invokes the persistent action
 
-- =M-SPC= or =C-SPC= marks a candidate
+- =M-SPC= or =C-SPC= or =C-@= marks a candidate
 
 - =C-h m= displays the embeded help in an org buffer without quitting helm session.
 

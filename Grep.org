@@ -6,7 +6,7 @@ Features include:
 - Recursive
 - Supports wildcards
 - Allow multi matching
-- Respects ~grep-fine-ignored-files~ and ~grep-find-ignored-directories~ variables
+- Respects ~grep-find-ignored-files~ and ~grep-find-ignored-directories~ variables
 - Faster than Emacs =grep=
 
 ** Usage

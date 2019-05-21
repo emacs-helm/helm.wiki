@@ -40,7 +40,17 @@ Helm upgrades from MELPA encountered errors because of the way the Emacs package
 
 To get around these errors, Helm has [[https://github.com/jwiegley/emacs-async][emacs-async]] as a dependency. =emacs-async= forces compilation in a clean environment, which resolves the compilation errors.
 
+When some changes are made in Helm-core and those changes are used in
+Helm, package.el may install first Helm before Helm-core which may
+create errors depending on the change on Helm-core e.g. New macro,
+renaming function or macro etc...
+In this case you have better time to uninstall all (Helm+Helm-core),
+restart Emacs and reinstall Helm.
+Installing from source doesn't suffer from this problem.
+ 
 ** From source
+
+This is the safest way to install Helm.
 
 Helm needs [[https://github.com/jwiegley/emacs-async][emacs-async]] and [[https://github.com/auto-complete/popup-el][popup-el]] as dependencies, install them
 somewhere in your ~load-path~.
@@ -83,6 +93,15 @@ EMACSLOADPATH="/path/to/emacs-async:" make
 Don't forget the final ":" to not override other load-paths and use an
 absolute path not abbreviated, i.e =/home/you/foo/bar:= and not
 =~/foo/bar:= to specify =EMACSLOADPATH=. 
+
+When installing from source with make && sudo make install, helm files
+are installed in "${PREFIX}share/emacs/site-lisp/helm/" where PREFIX is
+"/usr/local/" by default, if your emacs is installed somewhere else
+specify PREFIX on command line.
+
+As a benefit of installing from source, make install create a symlink
+called =helm= in "${PREFIX}bin which allow you to call the script
+emacs-helm.sh from anywhere i.e. no need to cd in Helm directory.
 
 * Upgrade or recompile
 ** Melpa

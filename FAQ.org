@@ -194,7 +194,7 @@ When available use instead its native helm counterpart.
 ** Most actions are customizable but can I add actions depending on context?
 
 Yes if source is defined at run time and with its own class, see [[https://github.com/emacs-helm/helm/wiki/FAQ#why-is-a-customizable-helm-source-nil][here]]
-and [[https://github.com/thierryvolpiatto/emacs-tv-config/blob/master/init-helm-thierry.el#L284][My config]] for examples.
+and [[https://github.com/thierryvolpiatto/emacs-tv-config/blob/master/init-helm.el#L345][My config]] for examples.
 
 Otherwise when writing your own sources you can use the
 ~:action-transformer~ slot to define such actions.

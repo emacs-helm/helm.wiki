@@ -21,6 +21,7 @@
   - [[#org-tag-completion-is-not-working][Org tag completion is not working]]
   - [[#how-do-i-save-my-variables-persistently][How do I save my variables persistently]]
   - [[#slow-frame-and-window-popup-in-emacs-26][Slow frame and window popup in emacs-26]]
+  - [[#arrow-keys-behavior-have-changed][Arrow keys behavior have changed]]
 
 ** Errors with helm-adaptive-mode
 
@@ -247,3 +248,31 @@ version), to fix it in emacs-26, use
 =(setq x-wait-for-event-timeout nil)= 
 see [[https://github.com/emacs-helm/helm/issues/1976][Issue #1976]].
 There is no slowdown in emacs-25
+** Arrow keys behavior have changed
+
+The default is now left-char and right-char as in Emacs vanilla.
+
+You can retrieve the previous behavior with:
+
+(define-key helm-map (kbd "<left>") 'helm-previous-source)
+(define-key helm-map (kbd "<right>") 'helm-next-source)
+
+And for helm-find-files:
+
+(customize-set-variable 'helm-ff-lynx-style-map t)
+
+For helm-imenu
+
+(customize-set-variable 'helm-imenu-lynx-style-map t)
+
+For semantic
+
+(customize-set-variable 'helm-semantic-lynx-style-map t)
+
+For helm-occur
+
+(customize-set-variable 'helm-occur-use-ioccur-style-keys t)
+
+For helm-grep
+
+(customize-set-variable 'helm-grep-use-ioccur-style-keys t)

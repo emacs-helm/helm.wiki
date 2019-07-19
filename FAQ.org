@@ -35,7 +35,7 @@ See [[https://github.com/emacs-helm/helm/issues/1764][Issue #1764]] for more inf
 When installing Helm from sources you may have such error when
 compiling with make:
 
-#+begin_src sh
+#+begin_src elisp sh
 helm.el:32:1:Error: Cannot open load file: aucun fichier ou dossier de ce type, async
 #+end_src
 
@@ -45,7 +45,7 @@ can't find it, so you have to specify where to find it with
 =EMACSLOADPATH= environment variable. Specify it on the command line
 like this:
 
-#+begin_src sh
+#+begin_src elisp sh
 EMACSLOADPATH="/path/to/emacs-async:" make
 #+end_src
 
@@ -254,25 +254,38 @@ The default is now left-char and right-char as in Emacs vanilla.
 
 You can retrieve the previous behavior with:
 
+#+begin_src elisp
 (define-key helm-map (kbd "<left>") 'helm-previous-source)
 (define-key helm-map (kbd "<right>") 'helm-next-source)
 
+#+end_src
 And for helm-find-files:
 
+#+begin_src elisp
 (customize-set-variable 'helm-ff-lynx-style-map t)
 
+#+end_src
 For helm-imenu
 
+#+begin_src elisp
 (customize-set-variable 'helm-imenu-lynx-style-map t)
 
+#+end_src
 For semantic
 
+#+begin_src elisp
 (customize-set-variable 'helm-semantic-lynx-style-map t)
 
+#+end_src
 For helm-occur
 
+#+begin_src elisp
 (customize-set-variable 'helm-occur-use-ioccur-style-keys t)
 
+#+end_src
 For helm-grep
 
+#+begin_src elisp
 (customize-set-variable 'helm-grep-use-ioccur-style-keys t)
+
+#+end_src

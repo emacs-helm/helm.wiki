@@ -111,6 +111,14 @@ comes with convenient interface to package.el, see
 ~helm-list-elisp-packages-no-fetch~ and ~helm-list-elisp-packages~.
 Be sure to RESTART Emacs.
 
+Note that when you upgrade from something else that
+~helm-list-elisp-packages~ e.g. ~list-packages~ you may have errors
+either at compile time or later at running time due to wrong order of
+package to upgrade, ~helm-list-elisp-packages~ is handling these
+situations e.g.  helm-core have a new macro foo and helm use now this
+macro, ~list-packages~ will try to install and compile first helm and
+then helm-core resulting in an error like "void function foo...".
+ 
 NOTE: Helm is using async package to compile itself from Melpa, the
 ~async-bytecomp-package-mode~ is enabled by default with the default
 values of ~async-bytecomp-allowed-packages~, this to prevent packages

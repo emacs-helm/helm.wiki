@@ -184,9 +184,11 @@ When both are provided e.g ~switch-to-buffer~ vs ~helm-buffers-list~
 you will prefer the native helm commands generally more featured (more
 than one action, allows marking candidates, better display etc...).
 
-* Quick Try
+* Quick Try with emacs-helm.sh
 
-To try Helm with a default configurations in a minimal Emacs, run the provided =emacs-helm.sh= script in Helm's installation directory. If installed through the Emacs package manager,
+To try Helm with a default configurations in a minimal Emacs, run the
+provided =emacs-helm.sh= script in Helm's installation directory. 
+If installed through the Emacs package manager,
 
 #+BEGIN_SRC sh
   ~/.emacs.d/elpa/helm-<VERSION>/emacs-helm.sh
@@ -194,8 +196,10 @@ To try Helm with a default configurations in a minimal Emacs, run the provided =
 
 =emacs-helm.sh= should also be used when [[https://github.com/emacs-helm/helm/wiki/Bugs][reporting bugs]].
 
-*Note*: for convenience, consider creating a symlink of
-=emacs-helm.sh= to e.g =~/bin=.
+*Note*: If you have installed from Melpa, for convenience, consider
+creating a symlink of =emacs-helm.sh= to e.g =~/bin=, if you have
+installed from source (make && sudo make install) a symlink named
+=helm= have already been created.
 
 * Helm Completion v.s. Emacs Completion
 

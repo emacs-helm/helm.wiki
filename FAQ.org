@@ -252,40 +252,28 @@ There is no slowdown in emacs-25
 
 The default is now left-char and right-char as in Emacs vanilla.
 
-You can retrieve the previous behavior with:
+You can restore the ability to change source with the following keybinds:
 
 #+begin_src elisp
 (define-key helm-map (kbd "<left>") 'helm-previous-source)
 (define-key helm-map (kbd "<right>") 'helm-next-source)
-
 #+end_src
-And for helm-find-files:
+
+You'll also need to restore the behaviour on the specific tools you use, as shown below. Note that you *must* use ~customize-set-variable~ for this - ~setq~ will not have any effect.
 
 #+begin_src elisp
+;; for helm-find-files
 (customize-set-variable 'helm-ff-lynx-style-map t)
 
-#+end_src
-For helm-imenu
-
-#+begin_src elisp
+;; for helm-imenu
 (customize-set-variable 'helm-imenu-lynx-style-map t)
 
-#+end_src
-For semantic
-
-#+begin_src elisp
+;; for semantic
 (customize-set-variable 'helm-semantic-lynx-style-map t)
 
-#+end_src
-For helm-occur
-
-#+begin_src elisp
+;; for helm-occur
 (customize-set-variable 'helm-occur-use-ioccur-style-keys t)
 
-#+end_src
-For helm-grep
-
-#+begin_src elisp
+;; for helm-grep
 (customize-set-variable 'helm-grep-use-ioccur-style-keys t)
-
 #+end_src

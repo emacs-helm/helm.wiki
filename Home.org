@@ -99,8 +99,8 @@ are installed in "${PREFIX}share/emacs/site-lisp/helm/" where PREFIX is
 "/usr/local/" by default, if your emacs is installed somewhere else
 specify PREFIX on command line.
 
-As a benefit of installing from source, make install create a symlink
-called =helm= in "${PREFIX}bin which allow you to call the script
+As a benefit of installing from source, make install creates a symlink
+called =helm= in "${PREFIX}bin which allows you to call the script
 emacs-helm.sh from anywhere i.e. no need to cd in Helm directory.
 
 * Upgrade or recompile

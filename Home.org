@@ -32,33 +32,31 @@ Helm is available on two major =package.el= community-maintained repos: [[http:/
 
 Install Helm with =M-x package-install RET helm RET=.
 
-*Note*: always restart Emacs after reinstalling Helm (or other packages) for the updates to take effect.
+*Note*: always restart Emacs after reinstalling Helm (or other packages) for updates to take effect.
 
 *** Potential issues
 
-Helm upgrades from MELPA encountered errors because of the way the Emacs package manager fetched and compiled updates for existing packages.
+Helm upgrades from MELPA encountered errors because of the way the Emacs package manager fetches and compiles updates for existing packages.
 
 To get around these errors, Helm has [[https://github.com/jwiegley/emacs-async][emacs-async]] as a dependency. =emacs-async= forces compilation in a clean environment, which resolves the compilation errors.
 
 When some changes are made in Helm-core and those changes are used in
-Helm, package.el may install first Helm before Helm-core which may
-create errors depending on the change on Helm-core e.g. New macro,
+Helm, package.el may install Helm before Helm-core which may
+create errors depending on changes on Helm-core e.g. New macro,
 renaming function or macro etc...
-In this case you have better time to uninstall all (Helm+Helm-core),
-restart Emacs and reinstall Helm.
+In this case you will have a better time uninstalling all (Helm+Helm-core),
+restarting Emacs and reinstalling Helm.
 Installing from source doesn't suffer from this problem.
  
 ** From source
 
 This is the safest way to install Helm.
 
-Helm needs [[https://github.com/jwiegley/emacs-async][emacs-async]] and [[https://github.com/auto-complete/popup-el][popup-el]] as dependencies, install them
-somewhere in your ~load-path~.
+Helm needs [[https://github.com/jwiegley/emacs-async][emacs-async]] and [[https://github.com/auto-complete/popup-el][popup-el]] as dependencies, install them somewhere in your ~load-path~.
 
 NOTE: When installing [[https://github.com/jwiegley/emacs-async][emacs-async]] from sources you should install it
 using =make= and =make install= to ensure helm will find it when running
-make, otherwise you will have to specify its location from the command
-line, see below.
+make, otherwise you will have to specify its location from the command line, see below.
 
 To install Helm, get the files from the [[https://github.com/emacs-helm/helm][helm git repo]] (see the
 [[https://github.com/emacs-helm/helm/tags][tagged releases]] for older versions) with ~git~ (see command below) 

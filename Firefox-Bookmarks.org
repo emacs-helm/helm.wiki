@@ -1,4 +1,4 @@
-You will have to set Firefox to import bookmarks in the file =book-marks.html=. 
+You will have to set Firefox to export bookmarks to the file =book-marks.html=. 
 
 In Firefox 3.0 and above, open =about:config= and change the bookmark exporting preference to =true=. That is, change:
 

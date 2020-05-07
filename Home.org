@@ -161,9 +161,9 @@ This will do same basic preparation (load autoloads for example), but it will no
 For further configuration like changing bindings in the =helm-map= you
 will likely want to use a delayed method like =with-eval-after-load=
 to avoid loading all of Helm at startup.
-You can also use `use-package` for each helm file you want configure.
-NOTE: A common pitfall is using `(use-package helm)` which is only
-loading helm.el file, no more, this is due to the name `use-package`
+You can also use =use-package= for each helm file you want configure.
+NOTE: A common pitfall is using =(use-package helm)= which is only
+loading ~helm.el~ file, no more, this is due to the name =use-package=
 which is misleading i.e. it consider each ".el" file as a package.
 
 As example you can have a look at the maintainer helm config [[https://github.com/thierryvolpiatto/emacs-tv-config/blob/master/init-helm.el][here]].

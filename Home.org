@@ -168,6 +168,8 @@ which is misleading i.e. it consider each ".el" file as a package.
 
 As example you can have a look at the maintainer helm config [[https://github.com/thierryvolpiatto/emacs-tv-config/blob/master/init-helm.el][here]].
 
+To setup specific variables from the helm session you are in use =C-h c=.
+
 * General concept
 
 People often think helm is just something like ido but displaying

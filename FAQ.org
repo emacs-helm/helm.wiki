@@ -239,8 +239,24 @@ of helm and such a workflow would be particularly inefficient compared
 to a ~helm-resume~ session.
 ** Org tag completion is not working
 Disable [[http://orgmode.org/guide/Setting-tags.html#Setting-tags][Org fast tag selection]], see [[https://github.com/emacs-helm/helm/issues/1890][issue 1890]].
+** Use setq or customize?
+You can find specific customizable variable for each helm session with
+=C-h c= and customize from the customize interface, this is the
+easiest way to do.
+Many users prefer configure variables in their own init file, if you
+do so, keep in mind many customizable variables have a :set function
+that will NOT work when using =setq=, so use instead
+=customize-set-variable=.
+Also, most of these users are reluctant using customize interface
+because customize write in their init file which is indeed annoying,
+you can prevent this by making customize write in its own file by
+adding on top of your init file 
+=(setq custom-file "/path/to/.emacs-custom.el")=
+and load this file (ensure it exists if never used it).
+
 ** How do I save my variables persistently
-Use [[https://github.com/thierryvolpiatto/psession][psession]]
+When you have variables that contain data and are constantly modified
+like history variables, bookmarks etc... Use [[https://github.com/thierryvolpiatto/psession][psession]] or desktop.el.
 
 ** Slow frame and window popup in emacs-26
 This is an emacs bug which have been fixed in emacs-27 (development

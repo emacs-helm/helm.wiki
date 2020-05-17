@@ -1,13 +1,14 @@
 * Table of Contents :TOC:
+- [[#requirements][Requirements]]
 - [[#install][Install]]
   - [[#from-melpa][From MELPA]]
   - [[#from-source][From source]]
 - [[#upgrade-or-recompile][Upgrade or recompile]]
-  - [[#from-melpa][From Melpa]]
-  - [[#from-sources][From Sources]]
+  - [[#melpa][Melpa]]
+  - [[#sources][Sources]]
 - [[#configure][Configure]]
 - [[#general-concept][General concept]]
-- [[#quick-try][Quick Try]]
+- [[#quick-try-with-emacs-helmsh][Quick Try with emacs-helm.sh]]
 - [[#helm-completion-vs-emacs-completion][Helm Completion v.s. Emacs Completion]]
   - [[#helm-interaction-model][Helm interaction model]]
 - [[#general-helm-commands][General Helm Commands]]
@@ -24,6 +25,12 @@
 - [[#useful-links][Useful links]]
 - [[#contributing-to-the-wiki][Contributing to the Wiki]]
 
+* Requirements
+Helm require an emacs version >= 25.1 starting from version 3.6.2.
+Helm uses few dependencies, actually only emacs-async (mandatory) and
+popup (facultative) but if you install from [[http://melpa.org/#/helm][Melpa ]]you should not care
+of this.
+
 * Install
 
 ** From MELPA
@@ -34,6 +41,10 @@ Install Helm with =M-x package-install RET helm RET=.
 
 *Note*: always restart Emacs after reinstalling Helm (or other packages) for updates to take effect.
 
+NOTE: On Windows Emacs package.el fails when using https because
+gnutls support is broken (not on old emacs, but you will hit other problems on
+those) so use http for setting you Melpa archive url.
+ 
 *** Potential issues
 
 Helm upgrades from MELPA encountered errors because of the way the Emacs package manager fetches and compiles updates for existing packages.
@@ -100,6 +111,10 @@ specify PREFIX on command line.
 As a benefit of installing from source, make install creates a symlink
 called =helm= in "${PREFIX}bin which allows you to call the script
 emacs-helm.sh from anywhere i.e. no need to cd in Helm directory.
+
+NOTE: make install will NOT work on Windows system, but you can move
+your helm directory to your =load-path= e.g. /site-lisp and run =make=
+there.
 
 * Upgrade or recompile
 ** Melpa
@@ -208,6 +223,17 @@ If installed through the Emacs package manager,
 creating a symlink of =emacs-helm.sh= to e.g =~/bin=, if you have
 installed from source (make && sudo make install) a symlink named
 =helm= have already been created.
+
+NOTE: For people using a non standard Elpa directory emacs-helm.sh may
+fail because it doesn't find its dependency (emacs-async), this happen
+with people installing their packages with [[https://github.com/raxod502/straight.el][Straight]], here how you can
+do:
+
+#+BEGIN_SRC sh
+cd ~/.emacs.d/straight/repos/helm
+make # If not already done.
+EMACSLOADPATH="../emacs-async:" ./emacs-helm.sh 
+#+END_SRC
 
 * Helm Completion v.s. Emacs Completion
 

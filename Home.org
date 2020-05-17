@@ -40,10 +40,6 @@ Helm is available on two major =package.el= community-maintained repos: [[http:/
 Install Helm with =M-x package-install RET helm RET=.
 
 *Note*: always restart Emacs after reinstalling Helm (or other packages) for updates to take effect.
-
-NOTE: On Windows Emacs package.el fails when using https because
-gnutls support is broken (not on old emacs, but you will hit other problems on
-those) so use http for setting you Melpa archive url.
  
 *** Potential issues
 

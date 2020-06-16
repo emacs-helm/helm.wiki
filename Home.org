@@ -36,7 +36,7 @@ of this.
 ** From Straight package manager
 
 Add this to your init file =(straight-use-package 'helm)=, 
-see https://github.com/raxod502/straight.el#getting-started for more info.
+see [[https://github.com/raxod502/straight.el#getting-started][Straight getting started]] for more info.
 
 ** From source
 
@@ -245,7 +245,7 @@ Differences between the two often trip up new users.
 
 Emacs completion is based on the *minibuffer*. Helm completion is based on the *completion window*.
 
-- [[Https://github.com/emacs-helm/helm/issues/495][Different way of invoking commands]]
+- [[https://github.com/emacs-helm/helm/issues/495][Different way of invoking commands]]
 - [[https://github.com/emacs-helm/helm/issues/222][Lack of tab completion]]
 - [[https://groups.google.com/forum/#!topic/emacs-helm/zaBbg2tFAuM][Finding files]]
 

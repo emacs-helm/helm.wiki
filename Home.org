@@ -1,8 +1,9 @@
 * Table of Contents :TOC:
 - [[#requirements][Requirements]]
 - [[#install][Install]]
-  - [[#from-melpa][From MELPA]]
+  - [[#from-straight-package-manager][From Straight package manager]]
   - [[#from-source][From source]]
+  - [[#from-melpa][From MELPA]]
 - [[#upgrade-or-recompile][Upgrade or recompile]]
   - [[#melpa][Melpa]]
   - [[#sources][Sources]]

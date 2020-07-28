@@ -159,6 +159,10 @@ use make. And then RESTART Emacs.
 
 Use ~make~ or ~make && sudo make install~ and RESTART Emacs.
 
+** Straight
+Once you have called =straight-pull-package= of =straight-pull-all=,
+restart Emacs, straight will rebuild helm for you.
+
 * Configure
 ** If installed from emacs package manager (package.el)
 

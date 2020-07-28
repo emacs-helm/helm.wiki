@@ -147,7 +147,6 @@ packages. You are strongly advised to NOT disable
 config ~(setq async-bytecomp-allowed-packages '(all))~,this to compile
 all packages async for safety.
 
-
 *** Recompile
 To recompile Helm (or whatever packages), always recompile from a
 clean environment, that is from outside you current Emacs, for this
@@ -161,33 +160,44 @@ use make. And then RESTART Emacs.
 Use ~make~ or ~make && sudo make install~ and RESTART Emacs.
 
 * Configure
+** If installed from emacs package manager (package.el)
 
-If installed via the Emacs package manager, add the following to your init file:
+You should have nothing to do, most commands should be autoloaded.
 
-#+BEGIN_SRC emacs-lisp
-  (require 'helm-config)
-#+END_SRC
+** If installed from straight
 
-If installed from source, add the following:
+Not much to do either, you need a straight or use-package declaration:
+#+begin_src emacs-lisp
+  (straigth-use-package 'helm)
+#+end_src
+
+Or
+#+begin_src emacs-lisp
+  (use-package helm :straight t)
+#+end_src
+
+** If installed from source
+
+add the following:
 
 #+BEGIN_SRC emacs-lisp
   (add-to-list 'load-path "/path/to/helm/directory") ; facultative when installed with make install
   (require 'helm-config)
 #+END_SRC
 
-This will do same basic preparation (load autoloads for example), but it will not load Helm or turn on the Helm minor mode.
+or even better use =use-package=:
+#+begin_src emacs-lisp
+  (use-package helm)
+#+end_src
+In this case you don't need to require helm-config.
 
 For further configuration like changing bindings in the =helm-map= you
 will likely want to use a delayed method like =with-eval-after-load=
-to avoid loading all of Helm at startup.
-You can also use =use-package= for each helm file you want configure.
-NOTE: A common pitfall is using =(use-package helm)= which is only
-loading ~helm.el~ file, no more, this is due to the name =use-package=
-which is misleading i.e. it consider each ".el" file as a package.
+or =use-package= to avoid loading all of Helm at startup.
 
 As example you can have a look at the maintainer helm config [[https://github.com/thierryvolpiatto/emacs-tv-config/blob/master/init-helm.el][here]].
 
-To setup specific variables from the helm session you are in use =C-h c=.
+To setup specific variables from the helm session you are in, use =C-h c=.
 
 * General concept
 

@@ -1,4 +1,12 @@
-The ~helm-browse-projects~ command can be used to browse projects. It supports version control (VC) systems like [[https://git-scm.com/][Git]] and [[https://www.mercurial-scm.org/][Mercurial]] (Hg).
+The ~helm-browse-projects~ command can be used to browse projects. It
+supports version control (VC) systems like [[https://git-scm.com/][Git]] and [[https://www.mercurial-scm.org/][Mercurial]] (Hg).
+
+When you work only with git, you don't need to install extra project
+management packages (e.g. projectile), you have everything you need with a
+single command ~helm-browse-project~, each time you browse a project,
+it is recorded in ~helm-browse-project-history~ and accessible from the
+command ~helm-projects-history~.
+See [[https://github.com/emacs-helm/helm-ls-git#features][helm-ls-git features]].
 
 ** Usage
 Install the following extensions as necessary:

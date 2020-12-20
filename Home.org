@@ -46,6 +46,8 @@ or
 
 see [[https://github.com/raxod502/straight.el#getting-started][Straight getting started]] for more info.
 
+This the best alternative to the standard Emacs package manager with installation from source (see below).
+
 ** From source
 
 This is the safest way to install Helm.
@@ -107,6 +109,8 @@ there.
 
 This is not the recommended way as package.el is not the best package
 manager around here, but it is still the more popular...
+See [[https://github.com/raxod502/straight.el#advantages-of-straightel][advantages of straight]]
+
 
 Helm is available on two major =package.el= community-maintained repos: [[http://melpa.org/#/helm][MELPA]] and [[http://stable.melpa.org/#/helm][MELPA Stable]]. Follow the [[https://melpa.org/#/getting-started][instructions]] to set up the MELPA (Stable) repository.
 

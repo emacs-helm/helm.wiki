@@ -35,7 +35,15 @@ of this.
 * Install
 ** From Straight package manager
 
-Add this to your init file =(straight-use-package 'helm)=, 
+Add this to your init file =(straight-use-package 'helm)=,
+or
+#+BEGIN_SRC elisp
+  (use-package helm
+  :straight t
+  :config
+  [...])
+#+END_SRC
+
 see [[https://github.com/raxod502/straight.el#getting-started][Straight getting started]] for more info.
 
 ** From source

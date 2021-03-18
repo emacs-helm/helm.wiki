@@ -61,8 +61,7 @@ Mark some files and select the =Rename file(s)= action in the action menu. If th
 
 ** Serial rename
 
-Most of the time you will not need this and prefer [[Query replace on filenames][Query replace on
-filenames]] or [[Open a wdired buffer with marked files for edit][wdired]].
+Most of the time you will not need this and prefer [[https://github.com/emacs-helm/helm/wiki/Find-Files#query-replace-on-filenames][Query replace on filenames]] or [[https://github.com/emacs-helm/helm/wiki/Find-Files#open-a-wdired-buffer-with-marked-files-for-edit][wdired]].
 
 You can rename files with a prefix and incremental numbering. Marked files will be renamed with the prefix and number starting at the one given.
 

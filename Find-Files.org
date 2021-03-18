@@ -127,11 +127,20 @@ To do this, mark some files and hit ~C-x C-q~, to switch to wdired hit
 again ~C-x C-q~ (a shortcut is to use a prefix arg on first ~C-x C-q~
 hit).
 
-** Copy
+** Copy/rename
 
-With ~helm-find-files~, you can mark files in different directories and copy them to a target directory.
+With ~helm-find-files~, you can mark files in different directories
+and copy or rename them to a target directory.
 
-Mark some files in various directories and select the =Copy file(s)= action in the action menu. This creates a new ~helm-find-files~ session where you can choose the target directory.
+Mark some files in various directories and select the =Copy file(s)=
+or =Rename file(s)= action in the action menu.
+
+** Copy with Rsync
+
+If you have a system compatible with Rsync and Rsync is installed you
+can use Rsync to sync files, it is recommended to use this for large
+files (e.g. movies, images etc...), see embeded helm-find-files
+documentation for more infos.
 
 ** Symlink
 

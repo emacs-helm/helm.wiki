@@ -61,6 +61,9 @@ Mark some files and select the =Rename file(s)= action in the action menu. If th
 
 ** Serial rename
 
+Most of the time you will not need this and prefer [[Query replace on filenames][Query replace on
+filenames]] or [[Open a wdired buffer with marked files for edit][wdired]].
+
 You can rename files with a prefix and incremental numbering. Marked files will be renamed with the prefix and number starting at the one given.
 
 *Tip*:
@@ -115,6 +118,15 @@ e.g Rename recursively all files with ~.JPG~ extension to ~.jpg~:
 Use the ~helm-file-globstar~ feature described in previous section by
 entering at end of ~helm-find-files~ pattern ~**.JPG~, then hit ~M-%~,
 at first prompt enter ~JPG~, at second ~jpg~ and hit ~RET~.
+
+** Open a wdired buffer with marked files for edit
+
+When you want to rename a set of files (marked) you can open a dired
+buffer with only those files, you can then edit these files as wanted
+by switching to wdired and use query-replace or iedit etc...
+To do this, mark some files and hit ~C-x C-q~, to switch to wdired hit
+again ~C-x C-q~ (a shortcut is to use a prefix arg on first ~C-x C-q~
+hit).
 
 ** Copy
 

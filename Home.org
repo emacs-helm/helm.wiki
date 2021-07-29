@@ -7,7 +7,11 @@
 - [[#upgrade-or-recompile][Upgrade or recompile]]
   - [[#melpa][Melpa]]
   - [[#sources][Sources]]
+  - [[#straight][Straight]]
 - [[#configure][Configure]]
+  - [[#if-installed-from-emacs-package-manager-packageel][If installed from emacs package manager (package.el)]]
+  - [[#if-installed-from-straight][If installed from straight]]
+  - [[#if-installed-from-source][If installed from source]]
 - [[#general-concept][General concept]]
 - [[#quick-try-with-emacs-helmsh][Quick Try with emacs-helm.sh]]
 - [[#helm-completion-vs-emacs-completion][Helm Completion v.s. Emacs Completion]]
@@ -23,6 +27,7 @@
 - [[#helm-with-other-emacs-extensions][Helm With Other Emacs Extensions]]
   - [[#linum-relative][linum-relative]]
 - [[#helm-workflow-for-files-directories-and-buffers][Helm Workflow for Files, Directories and Buffers]]
+- [[#basic-scripting-with-emacs-helmsh][Basic scripting with emacs-helm.sh]]
 - [[#useful-links][Useful links]]
 - [[#contributing-to-the-wiki][Contributing to the Wiki]]
 
@@ -436,6 +441,23 @@ When using [[https://github.com/emacs-helm/helm-ls-git][helm-ls-git]] and [[http
 - =C-c h= to access the full history of files (~file-name-history~)
 
 - =C-x C-f= switches back to ~helm-find-files~
+
+* Basic scripting with emacs-helm.sh
+
+Use emacs-helm.sh as a advanced ~cd~ command similar to ~broot~:
+
+#+begin_src sh
+hcd () {
+    helm --chdir $(pwd) -nw --eval "(progn (helm-set-local-variable 'helm-full-frame t) \
+(setq helm-ff-auto-update-initial-value t) \
+(let ((file (read-file-name \"File: \"))) \
+(if (file-directory-p file) (kill-emacs (format \"cd '%s'\" file)) (find-file file))))"
+#+end_src
+    }
+
+Add this function to .bashrc.
+NOTE: ~helm~ is available when installing from source (with make
+install).
 
 * Useful links
 

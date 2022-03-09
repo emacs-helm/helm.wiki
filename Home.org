@@ -219,7 +219,7 @@ For further configuration like changing bindings in the =helm-map= you
 will likely want to use a delayed method like =with-eval-after-load=
 or =use-package= to avoid loading all of Helm at startup.
 
-As example you can have a look at the maintainer helm config [[https://github.com/thierryvolpiatto/emacs-tv-config/blob/master/init-helm.el][here]].
+As example you can have a look at the maintainer helm config [[https://github.com/thierryvolpiatto/emacs-config/blob/main/init-helm.el][here]].
 
 To setup specific variables from the helm session you are in, use =C-h c=.
 

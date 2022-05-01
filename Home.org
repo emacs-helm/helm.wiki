@@ -189,7 +189,7 @@ You should have nothing to do, most commands should be autoloaded.
 
 Not much to do either, you need a straight or use-package declaration:
 #+begin_src emacs-lisp
-  (straigth-use-package 'helm)
+  (straight-use-package 'helm)
 #+end_src
 
 Or

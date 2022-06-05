@@ -35,7 +35,7 @@
 Helm require an emacs version >= 25.1 starting from version 3.6.2.
 Helm uses few dependencies, actually only emacs-async (mandatory) and
 popup (facultative) but if you install from [[http://melpa.org/#/helm][Melpa ]]you should not care
-of this.
+about this.
 
 * Install
 ** From Straight package manager
@@ -191,7 +191,7 @@ require helm with either require or use-package.
 
 Not much to do either, you need a straight or use-package declaration:
 #+begin_src emacs-lisp
-  (straigth-use-package 'helm)
+  (straight-use-package 'helm)
 #+end_src
 
 Or
@@ -227,7 +227,7 @@ For further configuration like changing bindings in the =helm-map= you
 will likely want to use a delayed method like =with-eval-after-load=
 or =use-package= to avoid loading all of Helm at startup.
 
-As example you can have a look at the maintainer helm config [[https://github.com/thierryvolpiatto/emacs-tv-config/blob/master/init-helm.el][here]].
+As example you can have a look at the maintainer helm config [[https://github.com/thierryvolpiatto/emacs-config/blob/main/init-helm.el][here]].
 
 To setup specific variables from the helm session you are in, use =C-h c=.
 

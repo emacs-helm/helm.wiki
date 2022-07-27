@@ -469,8 +469,9 @@ hcd () {
 (setq helm-ff-auto-update-initial-value t) \
 (let ((file (read-file-name \"File: \"))) \
 (if (file-directory-p file) (kill-emacs (format \"cd '%s'\" file)) (find-file file))))"
+}
 #+end_src
-    }
+    
 
 Add this function to .bashrc.
 NOTE: ~helm~ is available when installing from source (with make

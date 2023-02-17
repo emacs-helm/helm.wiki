@@ -173,6 +173,13 @@ Once you have called =straight-pull-package= of =straight-pull-all=,
 restart Emacs, straight will rebuild helm for you.
 
 * Configure
+
+Note:
+In the past we had a file called "helm-config.el" that was needed for installation 
+from source only (most people were requiring it with an installation from package 
+which was unuseful) the file doesn't exists anymore, therefore if you try to require
+it you will have an error. 
+
 ** If installed from emacs package manager (package.el)
 
 You should have nothing to do, most commands should be autoloaded.

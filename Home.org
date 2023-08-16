@@ -115,11 +115,24 @@ Install Helm with =M-x package-install RET helm RET=.
 
 *Note*: always restart Emacs after reinstalling Helm (or other packages) for updates to take effect.
  
+* Upgrade or recompile
+** Melpa
+*** Upgrade
+
+The only thing you have to do is to upgrade from package manager.
+Be sure to RESTART Emacs.
+ 
 *** Potential issues
 
 Helm upgrades from MELPA encountered errors because of the way the Emacs package manager fetches and compiles updates for existing packages.
 
 To get around these errors, Helm has [[https://github.com/jwiegley/emacs-async][emacs-async]] as a dependency. =emacs-async= forces compilation in a clean environment, which resolves the compilation errors.
+
+You are strongly advised to NOT disable
+~async-bytecomp-package-mode~ and to not remove Helm from
+~async-bytecomp-allowed-packages~.  Even better is to use in your
+config ~(setq async-bytecomp-allowed-packages '(all))~, this to compile
+all packages async for safety.
 
 When some changes are made in Helm-core and those changes are used in
 Helm, package.el may install Helm before Helm-core which may
@@ -127,42 +140,7 @@ create errors depending on changes on Helm-core e.g. New macro,
 renaming function or macro etc...
 In this case you will have a better time uninstalling all (Helm+Helm-core),
 restarting Emacs and reinstalling Helm.
-Installing from source doesn't suffer from this problem.
-
-* Upgrade or recompile
-** Melpa
-*** Upgrade
-The only thing you have to do is to upgrade from package manager, Helm
-comes with convenient interface to package.el, see
-~helm-list-elisp-packages-no-fetch~ and ~helm-list-elisp-packages~.
-Be sure to RESTART Emacs.
-
-Note that when you upgrade from something else that
-~helm-list-elisp-packages~ e.g. ~list-packages~ you may have errors
-either at compile time or later at running time due to wrong order of
-package to upgrade, ~helm-list-elisp-packages~ is handling these
-situations e.g.  helm-core have a new macro foo and helm use now this
-macro, ~list-packages~ will try to install and compile first helm and
-then helm-core resulting in an error like "void function foo...".
- 
-NOTE: Helm is using async package to compile itself from Melpa, the
-~async-bytecomp-package-mode~ is enabled by default with the default
-values of ~async-bytecomp-allowed-packages~, this to prevent packages
-listed in ~async-bytecomp-allowed-packages~ to be compiled in your
-current working Emacs which is an unclean environment to (re)compile
-packages. You are strongly advised to NOT disable
-~async-bytecomp-package-mode~ and to not remove Helm from
-~async-bytecomp-allowed-packages~.  Even better is to use in your
-config ~(setq async-bytecomp-allowed-packages '(all))~,this to compile
-all packages async for safety.
-
-*** Recompile
-To recompile Helm (or whatever packages), always recompile from a
-clean environment, that is from outside you current Emacs, for this
-use ~helm-list-elisp-packages-no-fetch~, go to installed packages with
-~M-I~ and use the recompile package action, from Lisp you can use
-directly ~async-byte-recompile-directory~, if you installed from source
-use make. And then RESTART Emacs.
+Installing/upgrading from source doesn't suffer from this problem.
 
 ** Sources
 

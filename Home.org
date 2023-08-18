@@ -33,7 +33,7 @@
 
 * Requirements
 Helm require an emacs version >= 25.1 starting from version 3.6.2.
-Helm uses few dependencies, actually only emacs-async (mandatory) and
+Helm uses few dependencies, actually only emacs-async (mandatory), wfnames and
 popup (facultative) but if you install from [[http://melpa.org/#/helm][Melpa ]]you should not care
 about this.
 

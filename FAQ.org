@@ -199,7 +199,9 @@ and slower for =M-x=), remove them from =helm-completing-read-handlers-alist=.
 ** Can you modify the emacs vanilla helmized command to behave differently?
 No, helm uses a generic function for helmizing emacs vanilla commands
 and should behave exactly like them except for the completion model.
-When available use instead its native helm counterpart.
+When available use instead its native helm counterpart which is more featured.
+That said you can change the aspect of the source, with more infos, colors
+etc... by setting =completions-detailed= to t.
 
 ** Most actions are customizable but can I add actions depending on context?
 

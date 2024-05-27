@@ -194,7 +194,7 @@ add the following:
   (require 'helm-autoloads)
 #+END_SRC
 
-or even better use =use-package=:
+or with =use-package=:
 #+begin_src emacs-lisp
   (add-to-list 'load-path "/path/to/helm/directory") ; facultative when installed with make install
   (use-package helm :config (require 'helm-autoloads))

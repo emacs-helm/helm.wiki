@@ -33,9 +33,8 @@
 
 * Requirements
 Helm require an emacs version >= 25.1 starting from version 3.6.2.
-Helm uses few dependencies, actually only emacs-async (mandatory), wfnames and
-popup (facultative) but if you install from [[http://melpa.org/#/helm][Melpa ]]you should not care
-about this.
+Helm uses few dependencies, actually only emacs-async (mandatory) and
+[[https://github.com/thierryvolpiatto/wfnames][wfnames]] but if you install from [[http://melpa.org/#/helm][Melpa]] you should not care about this.
 
 * Install
 ** From Straight package manager
@@ -53,7 +52,8 @@ see [[https://github.com/raxod502/straight.el#getting-started][Straight getting 
 
 ** From source
 
-Helm needs [[https://github.com/jwiegley/emacs-async][emacs-async]] and [[https://github.com/auto-complete/popup-el][popup-el]] as dependencies, install them somewhere in your ~load-path~.
+Helm needs [[https://github.com/jwiegley/emacs-async][emacs-async]] and [[https://github.com/thierryvolpiatto/wfnames][wfnames]] (not mandatory) as dependencies,
+install them somewhere in your ~load-path~.
 
 NOTE: When installing [[https://github.com/jwiegley/emacs-async][emacs-async]] from sources you should install it
 using =make= and =make install= to ensure helm will find it when running

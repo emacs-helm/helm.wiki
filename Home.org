@@ -122,7 +122,8 @@ Install Helm with =M-x package-install RET helm RET=.
 *** Upgrade
 
 The only thing you have to do is to upgrade from package manager.
-Be sure to RESTART Emacs.
+Be sure to RESTART Emacs once upgraded.
+You can use M-x helm-packages which is easy to use, asynchronous etc...
  
 *** Potential issues
 

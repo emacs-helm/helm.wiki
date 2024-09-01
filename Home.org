@@ -33,8 +33,10 @@
 
 * Requirements
 Helm require an emacs version >= 25.1 starting from version 3.6.2.
-Helm uses few dependencies, actually only emacs-async (mandatory) and
+Helm uses few dependencies, actually only [[https://github.com/jwiegley/emacs-async][emacs-async]] (mandatory) and
 [[https://github.com/thierryvolpiatto/wfnames][wfnames]] but if you install from [[http://melpa.org/#/helm][Melpa]] you should not care about this.
+For a better experience, it is good to install [[https://github.com/domtronn/all-the-icons.el][all-the-icons]] and [[https://github.com/rougier/svg-lib][svg-lib]] but it is not mandatory.
+Also it is a good idea to install a good grep program like [[https://github.com/BurntSushi/ripgrep][RipGrep]]  
 
 * Install
 ** From Straight package manager
@@ -120,7 +122,8 @@ Install Helm with =M-x package-install RET helm RET=.
 *** Upgrade
 
 The only thing you have to do is to upgrade from package manager.
-Be sure to RESTART Emacs.
+Be sure to RESTART Emacs once upgraded.
+You can use M-x helm-packages which is easy to use, asynchronous etc...
  
 *** Potential issues
 
@@ -194,7 +197,7 @@ add the following:
   (require 'helm-autoloads)
 #+END_SRC
 
-or even better use =use-package=:
+or with =use-package=:
 #+begin_src emacs-lisp
   (add-to-list 'load-path "/path/to/helm/directory") ; facultative when installed with make install
   (use-package helm :config (require 'helm-autoloads))

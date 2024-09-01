@@ -18,7 +18,7 @@
   - [[#helm-interaction-model][Helm interaction model]]
 - [[#general-helm-commands][General Helm Commands]]
   - [[#yanking-text][Yanking text]]
--  [[#preconfigured-helm-commands][Preconfigured Helm Commands]]
+- [[#preconfigured-helm-commands][Preconfigured Helm Commands]]
 - [[#show-helm-commands][Show Helm Commands]]
 - [[#browse-other-tools][Browse Other Tools]]
 - [[#helm-mode][~helm-mode~]]
@@ -464,16 +464,6 @@ install).
 * Contributing to the Wiki
 
 1. Prefer using [[http://orgmode.org/][Org mode]] for Wiki pages.
-2. Install the [[https://github.com/snosov1/toc-org][toc-org]] package to automatically generate tables of contents.
+2. Install the [[https://github.com/thierryvolpiatto/toc][toc]] package to automatically generate tables of contents.
 3. Edit the Wiki.
-4. Before saving, run =toc-org-insert-toc=.
-   - Consider adding something like the following to =before-save-hook= to do
-     this automatically:
-
-#+BEGIN_SRC emacs-lisp
-  (defun *-org-insert-toc ()
-    "Create table of contents (TOC) if current buffer is in
-  `org-mode'."
-    (when (= major-mode 'org-mode)
-      toc-org-insert-toc))
-#+END_SRC
+4. Before saving, run =toc-toc=.

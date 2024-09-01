@@ -1,7 +1,15 @@
 ** Delete minibuffer contents
 While in a Helm session, you can delete minibuffer all contents with =C-k= (~helm-delete-minibuffer-contents~).
 
-When the customizable variable ~helm-delete-minibuffer-contents-from-point~ is non-nil, ~helm-delete-minibuffer-contents~ deletes from point to the end of the minibuffer.
+When the customizable variable
+~helm-delete-minibuffer-contents-from-point~ is non-nil,
+~helm-delete-minibuffer-contents~ deletes from point to the end of the
+minibuffer. When using a prefix arg this behavior is reverted.
+When using a prefix arg when at end of minibuffer, delete all but also
+preselect current candidate if it is not beyond ~helm-candidate-number-limit~.
+
 
 ** Mark, copy, and kill in minibuffer
-Helm does not provide a way to mark/copy/kill a region in the minibuffer. The [[https://github.com/thierryvolpiatto/zop-to-char][zop-to-char]] package provides a way to do this.
+You can use [[https://www.gnu.org/software/emacs/manual/html_node/emacs/Shift-Selection.html][shift selection]] to mark text and copy/kill it.
+
+

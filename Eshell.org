@@ -1,3 +1,12 @@
+* Table of Contents :TOC:
+- [[#eshell-in-helm][Eshell in Helm]]
+  - [[#completion][Completion]]
+    - [[#pcomplete][pcomplete]]
+    - [[#fix-sudo-completion][Fix SUDO completion]]
+    - [[#custom-pcomplete-functions][Custom pcomplete functions]]
+  - [[#history][History]]
+
+* Eshell in Helm
 [[http://www.gnu.org/software/emacs/manual/html_mono/eshell.html][Eshell]] is a shell-like command interpreter implemented in Emacs Lisp. It invokes no external processes except for those requested by the user.
 
 ** Completion

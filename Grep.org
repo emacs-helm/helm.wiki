@@ -1,3 +1,24 @@
+* Table of Contents :TOC:
+- [[#helm-grep][Helm-grep]]
+  - [[#usage][Usage]]
+    - [[#single-file][Single file]]
+    - [[#marked-files][Marked files]]
+    - [[#recursive][Recursive]]
+    - [[#persistent-action][Persistent action]]
+    - [[#save-session][Save session]]
+    - [[#highlight-results][Highlight results]]
+      - [[#grep][Grep]]
+      - [[#ack-grep][Ack-grep]]
+      - [[#git-grep][Git-grep]]
+      - [[#ag-silver-searcher][Ag (silver-searcher)]]
+      - [[#rg-ripgrep][Rg (ripgrep)]]
+  - [[#other-search-tools][Other search tools]]
+  - [[#tramp][TRAMP]]
+  - [[#platforms][Platforms]]
+    - [[#os-x][OS X]]
+    - [[#windows][Windows]]
+
+* Helm-grep
 Helm =grep= is a Helm implementation of the [[https://en.wikipedia.org/wiki/Grep][grep]] command, which searches a text file for lines matching a regular expression.
 
 Features include:

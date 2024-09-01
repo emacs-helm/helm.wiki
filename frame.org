@@ -1,10 +1,14 @@
-** Display helm in a separate frame                                     :toc:
+* Table of Contents :TOC:
+- [[#display-helm-in-a-separate-frame][Display helm in a separate frame]]
   - [[#enable-globally-frame-for-all-helm-sessions][Enable globally frame for all helm sessions]]
   - [[#allow-commands-using-with-helm-show-completion-displaying-helm-in-a-frame][Allow commands using with-helm-show-completion displaying helm in a frame]]
   - [[#specify-which-command-have-to-display-its-helm-buffer-in-a-frame][Specify which command have to display its helm buffer in a frame]]
+    - [[#let-helm-actions-use-frame-if-initial-command-was-using-a-frame][Let helm actions use frame if initial command was using a frame]]
   - [[#specify-the-size-of-frame][Specify the size of frame]]
   - [[#quickly-make-a-helm-form-using-frame][Quickly make a helm form using frame]]
   - [[#tip][Tip]]
+
+* Display helm in a separate frame
 
 ** Enable globally frame for all helm sessions
 

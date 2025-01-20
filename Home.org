@@ -132,18 +132,18 @@ You can use M-x helm-packages which is easy to use, asynchronous etc...
 
 Helm upgrades from MELPA encountered errors because of the way the Emacs package manager fetches and compiles updates for existing packages.
 
-To get around these errors, Helm has [[https://github.com/jwiegley/emacs-async][emacs-async]] as a dependency. =emacs-async= forces compilation in a clean environment, which resolves the compilation errors.
+To get around these errors, you are adviced to upgrade your packages
+asynchronously, doing this will ensure compilation is done in a clean
+environment.  To do so please use the ~helm-packages~ interface (M-x
+~helm-packages~) which by default upgrade/install packages asynchronously.
 
-You are strongly advised to NOT disable
-~async-bytecomp-package-mode~ and to not remove Helm from
-~async-bytecomp-allowed-packages~.  Even better is to use in your
-config ~(setq async-bytecomp-allowed-packages '(all))~, this to compile
-all packages async for safety.
+If you don't use the helm-packages interface, you are strongly advised to use
+~async-bytecomp-package-mode~ this to compile all packages async for safety.
 
 When some changes are made in Helm-core and those changes are used in
 Helm, package.el may install Helm before Helm-core which may
 create errors depending on changes on Helm-core e.g. New macro,
-renaming function or macro etc...
+renaming function or macro, changing a macro in function and vice versa etc...
 In this case you will have a better time uninstalling all (Helm+Helm-core),
 restarting Emacs and reinstalling Helm.
 Installing/upgrading from source doesn't suffer from this problem.

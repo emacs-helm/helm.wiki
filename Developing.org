@@ -399,6 +399,83 @@ foo function is an action function called with one arg candidate."
 
 Then you bind your new persistent action to something else than =C-j/z=.
 
+** Writing candidate transformers
+*** Use candidate-transformer or filtered-candidate-transformer?
+
+The difference is that candidate-transformer transforms the whole list
+of candidates at startup whereas filtered-candidate-transformer
+transforms the list on demand while you type in minibuffer, that is
+only the candidates matching pattern are transformed up to a limit of
+candidate-number-limit which can be defined by source or globally.
+See docstring of `helm-source` (use M-x helm-apropos to have a well
+formatted help buffer) for more infos.
+
+*** transformers may modify by side effect the initial list of candidates
+
+When using a named variable as :candidates and depending of what your
+transformer does, your variable may be modified, it may be a problem
+if for some reasons you want to keep this variable value intact.  For
+example making a helm source for recentf using `recentf-list` directly
+as :candidates may be a problem if the order of candidates is changed
+or even worst if text properties are added to elemnts of the list, in
+this case recentf will not be able to write its list to a file, the
+elements of the list beeing unprintable.
+Here an example:
+
+#+begin_src elisp
+(defvar tv/test '("a" "b" "c" "d"))
+("a" "b" "c" "d")
+
+(helm :sources (helm-build-sync-source "helm test"
+                 :candidates (lambda () tv/test)
+                 :filtered-candidate-transformer
+                 (lambda (cands _s)
+                   (cl-loop for c in cands collect
+                            (progn
+                              (add-text-properties 0 (length c) `(display ,(format "hello %s" c)) c)
+                              c))))
+      :buffer "*helm test*")
+
+tv/test
+(#("a" 0 1 (display #("hello a" 6 7 ...))) #("b" 0 1 (display #("hello b" 6 7 ...))) #("c" 0 1 (display #("hello c" 6 7 ...))) #("d" 0 1 (display #("hello d" 6 7 ...))))
+#+end_src
+
+As you can see the value of `tv/test` is modified and unprintable.
+To avoid this you have to modify a copy of each element of the list
+instead of modifying directly the elements of the list, you can either
+use as :candidates a list with each of the elements copied or modify a
+copy of each elements in the transformer:
+
+#+begin_src elisp
+(helm :sources (helm-build-sync-source "helm test"
+                 :candidates (lambda () (helm-copy-sequence tv/test))
+                 :filtered-candidate-transformer
+                 (lambda (cands _s)
+                   (cl-loop for c in cands collect
+                            (progn
+                              (add-text-properties 0 (length c) `(display ,(format "hello %s" c)) c)
+                              c))))
+      :buffer "*helm test*") 
+#+end_src
+
+or
+
+#+begin_src elisp
+(helm :sources (helm-build-sync-source "helm test"
+                 :candidates (lambda () tv/test)
+                 :filtered-candidate-transformer
+                 (lambda (cands _s)
+                   (cl-loop for c in cands collect
+                            (let ((str (propertize c 'test "hello")))
+                              (cons str c)))))
+      :buffer "*helm test*")
+#+end_src
+
+*** Other transformers
+See docstring of `helm-source` with M-x helm-apropos for more infos on
+other transformers that are less used than candidate-transformer and
+filtered-candidate-transformer.
+
 ** Conventions
 
 *** TODO Class names

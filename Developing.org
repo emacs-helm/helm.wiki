@@ -315,7 +315,7 @@ class but with one or more attributes of this class slightly modified
 for your needs.
 You may think that you only need to create your new class inheriting
 from the class inheriting itself from the ~helm-type-*~ class, but
-this is not enough.
+this is not enough [1].
  
 Here how to do, reusing the example above we modify
 the actions predefined by helm-type-file:

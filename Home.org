@@ -118,6 +118,8 @@ Helm is available on 3 major =package.el= community-maintained repos:
 
 Install Helm with =M-x package-install RET helm RET=.
 
+*Note*: Helm installation is _not_ possible with =package-vc=.
+
 *Note*: always restart Emacs after reinstalling Helm (or other packages) for updates to take effect.
  
 * Upgrade or recompile

@@ -471,9 +471,6 @@ don't work anymore.
 * Useful links
 
 - [[https://github.com/emacs-helm/helm][Helm on GitHub]]
-- [[http://tuhdo.github.io/helm-intro.html][Tuhdo's Helm tutorial]]
-- [[https://groups.google.com/group/emacs-helm?hl%3Den][Helm mailing list]] (Google Group)
-- [[http://dir.gmane.org/gmane.emacs.helm.user][Helm Gmane]] (=gmane.emacs.helm.user=)
 
 * Contributing to the Wiki
 

@@ -462,6 +462,12 @@ Add this function to .bashrc.
 NOTE: ~helm~ is available when installing from source (with make
 install).
 
+UPDATE: This is no more working on recent emacs i.e.
+#+begin_src elisp
+(kill-emacs (format \"cd '%s'\" file))
+#+end_src
+don't work anymore.
+
 * Useful links
 
 - [[https://github.com/emacs-helm/helm][Helm on GitHub]]

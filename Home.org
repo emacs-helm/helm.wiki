@@ -462,11 +462,27 @@ Add this function to .bashrc.
 NOTE: ~helm~ is available when installing from source (with make
 install).
 
-UPDATE: This is no more working on recent emacs i.e.
+UPDATE: This is no more working i.e.
 #+begin_src elisp
 (kill-emacs (format \"cd '%s'\" file))
 #+end_src
-don't work anymore.
+don't work anymore on recent systems due to a restriction in kernel
+which prevent a security issue.
+
+Here an alternative using a temp file:
+#+begin_src sh 
+hcd () {
+    TMP_FILE="/tmp/hcd.txt"
+    helm --chdir "$(pwd)" -nw --eval "(progn (helm-set-local-variable 'helm-full-frame t) \
+    (setq helm-ff-auto-update-initial-value t) \
+    (load-theme 'manoj-dark) \
+    (let ((file (read-file-name \"File: \"))) \
+    (with-temp-file \"$TMP_FILE\" \
+      (insert (if (file-directory-p file) file (file-name-directory file)))) \
+    (kill-emacs)))"
+    [[ -f "$TMP_FILE" ]] && cd $(cat "$TMP_FILE") && rm "$TMP_FILE"
+    }
+#+end_src
 
 * Useful links
 
